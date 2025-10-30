@@ -1,0 +1,99 @@
+<div class="row px-2 pb-3 d-flex">
+    <div class="col-md-3  px-2 d-flex">
+        <mat-card style="width: 100%;padding: 0; background-color: transparent;box-shadow: none !important;">
+            <mat-card style="width: 100%;padding: 0">
+                <mat-card-title class="pl-3 pt-3 pb-2" style="font-size: 18px; color:#326690" translate>listAccountPersonnel</mat-card-title>
+                <div class="pl-1 pr-1">
+                    <form [formGroup]="formGroup" *ngIf="formGroup">
+                        <component-input [type]="''" [input]="formGroup.controls.account" [label]="'searchAccountPersonnel'"></component-input>
+                    </form>
+                </div>
+                <mat-card-content style="height: 69vh; max-height: 100%;">
+
+                    <component-loading-basic *ngIf="loadingAccount"></component-loading-basic>
+                    <div class="custom-scrollbar position-relative " style="height: 100%; overflow-y: scroll;padding-bottom: 45px;" *ngIf="!loadingAccount">
+                        <mat-list role="list" style="border: none;">
+                            <div class="rounded mb-2" style="cursor: pointer;border: none;" *ngFor="let item of dataList; let i = index" class="hover-item pl-3 pr-3" [ngClass]="{'active': item['id'] == account['id'], 'bg-light': i % 2}" (click)="selectedCustomer(item)">
+                                <div class="py-1">
+                                    <div matListItemTitle *ngIf="item['user_nm']" class="matListItem sub__title  code-object" style="font-size: smaller; ">
+                                        {{ item['user_nm'] }} <span *ngIf="item['permission_level'] == '1'" style="border-radius: 5px;" translate class="alert-danger pl-2 pr-2 pt-1 pb-1">Admin</span></div>
+                                    <div matListItemTitle *ngIf="!item['user_nm']" class="matListItem sub__title text-danger font-italic code-object" style="font-size: smaller; ">
+                                        {{ 'notEmail' |translate }}</div>
+                                    <div matListItemLine class="matListItem " style="font-weight: 500;">{{ item['name'] }}</div>
+                                </div>
+                            </div>
+                            <div *ngIf="dataList.length == 0" class="text-danger text-center py-4">
+                                {{'emptyData' | translate}}
+                            </div>
+                        </mat-list>
+
+                    </div>
+                    <div class="d-flex align-items-center px-3 position-absolute" style="padding: 8px 0; bottom: 0;  background-color: #ddeffd;  width: 100%; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">
+                        <span style="font-weight: 500;" translate>total</span>:
+                        <span class="mx-2"> {{dataList.length}}/{{total}} </span>
+                        <component-button [disabled]="dataList.length <= total" [class]="'border-0'" [tooltip]="'loadMore'" [icon]="'last_page'" [type]="'icon'">last_page</component-button>
+                    </div>
+
+                </mat-card-content>
+            </mat-card>
+        </mat-card>
+    </div>
+    <div class="col-md-9 px-2 ">
+        <mat-card class="mb-2">
+            <app-header-mat [title]="'infoAccountPersonnel'"></app-header-mat>
+            <mat-card-content>
+                <div class=" bg-white" *ngIf="account">
+
+                    <div style="font-weight: 500;" class=" mb-2">
+                        <span style="font-weight: 500;font-size: 18px; color:#326690 ;padding-top: 3px;" class="">{{
+                            account['name'] }}</span>
+                    </div>
+
+                    <div style="font-size: 15px;" class="d-inline-flex align-items-center mr-3" *ngIf="account['email']">
+                        <mat-icon style="font-size:18px; color:#326690 ;padding-top: 3px;" class=" mr-1">mark_email_read
+                        </mat-icon>
+                        <span>{{account['email']}}</span>
+                    </div>
+
+                    <div style="font-size: 15px;" class="d-inline-flex align-items-center  mr-3" *ngIf="account['user_nm']">
+                        <mat-icon style="font-size:18px; color:#326690 ;padding-top: 3px;" class=" mr-1 ">receipt</mat-icon>
+                        <span>{{ account['user_nm'] }}</span>
+                    </div>
+
+                    <div style="font-size: 15px;" class="d-inline-flex align-items-center mr-3 " *ngIf="account['phone']">
+                        <mat-icon style="font-size:18px; color:#326690;padding-top: 3px;" class=" mr-1 ">phone</mat-icon>
+                        <span>{{ account['phone'] }}</span>
+                    </div>
+
+                    <div style="font-size: 15px;" class="d-flex " *ngIf="account['address'] ">
+                        <mat-icon style="font-size:18px; color:#326690" class=" mr-1 ">where_to_vote</mat-icon>
+                        <span>{{ account['address'] }}</span>
+                    </div>
+
+                </div>
+                <div class="" *ngIf="!account['']" class="text-danger d-flex justify-content-center align-items-center" style="height: 100%;">
+                    <span translate>pleaseAccountPersonnel</span>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card-content>
+            <div class="" style="margin: 2px;">
+                <div class="row px-2" *ngIf="account['permission_level'] != '1'">
+                    <div class="col-4 px-1 mb-2" *ngFor="let item of dataListGroupPermission">
+                        <component-permission-module [accountID]="account['id'] || 0" (click_checkbox)="configPermissionAccount($event)" [data]="item"></component-permission-module>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center align-items-center mt-5" *ngIf="account['permission_level'] == '1'">
+                    <div translate class="p-5 text-center font-weight-bold alert-success" style="border-radius: 5px;">accountIsAdmin</div>
+                </div>
+            </div>
+        </mat-card-content>
+
+    </div>
+</div>
+
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

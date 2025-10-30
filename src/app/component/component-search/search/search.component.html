@@ -1,0 +1,61 @@
+<div [ngClass]="{ 'component-input': outline }" style="position: relative">
+  <form class="example-form">
+    <mat-form-field appearance="{{ outline ? 'outline' : '' }}" class="w-100">
+      <mat-label translate>{{ label }} </mat-label>
+      <input
+        d-debounce-time-key-search-input
+        (keyup_event_debounce_time)="onChangeValueSearch($event)"
+        #viewChild
+        d-input-scan
+        [qr]="true"
+        [disabled]="disabled"
+        [required]="validator.required"
+        (focus)="isFocus = true"
+        (keydown)="isAutoComplete = true"
+        (e_data_scan)="scanQR($event)"
+        [style.fontSize]="fontSize + ' !important'"
+        (focusout)="isFocus = false"
+        type="text"
+        [placeholder]="placeholder"
+        [(ngModel)]="search"
+        [ngModelOptions]="{ standalone: true }"
+        [displayWith]="displayFn"
+        [matAutocomplete]="auto"
+        class="example-input"
+        matInput
+      />
+    </mat-form-field>
+    <small *ngIf="code" class="note-input text-success">{{ code }}</small>
+
+    <mat-autocomplete
+      #auto="matAutocomplete"
+      class="component-search"
+      (optionSelected)="onOptionSelected($event)"
+    >
+      <mat-option
+        style="line-height: 20px"
+        *ngFor="let data of data_list"
+        [value]="data.value"
+      >
+        <div class="p-0">
+          <small>{{ data.name }}</small>
+        </div>
+        <small
+          class="d-block mx-1 d-flex"
+          style="font-size: 12px; justify-content: space-between"
+        >
+          <span class="text-success">{{ data.code }}</span>
+        </small>
+      </mat-option>
+
+      <mat-option *ngIf="flagLoading && isCalled">
+        <component-loading-basic></component-loading-basic>
+      </mat-option>
+      <mat-option
+        *ngIf="!flagLoading && data_list.length == 0 && search && isCalled"
+      >
+        <p translate>notFound</p>
+      </mat-option>
+    </mat-autocomplete>
+  </form>
+</div>

@@ -1,0 +1,235 @@
+<div *ngIf="!loading; else Loading">
+  <div mat-dialog-title>
+    <h2 class="text-2xl font-bold text-indigo-600 mb-6">Chi tiết Công Việc</h2>
+  </div>
+  <div mat-dialog-content>
+    <div class="row gy-3" *ngIf="dataLoad; else Loading">
+      <!-- Cột trái -->
+      <div class="col-md-8">
+        <div class="row">
+          <!-- Cột bên trái -->
+          <div class="col-md-6">
+            <table class="table">
+              <!-- table-borderless -->
+              <tr>
+                <td>Code:</td>
+                <td>{{ dataLoad.code }}</td>
+              </tr>
+              <tr>
+                <td>Tiêu đề:</td>
+                <td style="color: orange; font-size: 21px; font-weight: 500">
+                  {{ dataLoad.name }}
+                </td>
+              </tr>
+              <tr>
+                <td>Tên dự án:</td>
+                <td>{{ dataLoad.project_name }}</td>
+              </tr>
+              <tr>
+                <td>Loại:</td>
+                <td>{{ dataLoad.type_task_name }}</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Cột bên phải -->
+          <div class="col-md-6">
+            <table class="table">
+              <!-- table-borderless -->
+              <tr>
+                <td>Trạng thái:</td>
+                <td>
+                  <component-label
+                    [class]="
+                      'd-block w-100 mb-0 py-1 ' +
+                        ColorStatusTask[dataLoad.status] ||
+                      'bg-secondary text-white'
+                    "
+                    [value]="dataLoad.status_content"
+                  ></component-label>
+                </td>
+              </tr>
+              <tr>
+                <td>Nhân viên phụ trách:</td>
+                <td>{{ dataLoad.admin_account_staff_name }}</td>
+              </tr>
+              <tr>
+                <td>Ngày bắt đầu:</td>
+                <td>{{ formatDate(dataLoad.start_date) }}</td>
+              </tr>
+              <tr>
+                <td>Ngày kết thúc:</td>
+                <td>{{ formatDate(dataLoad.expected_date) }}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-gray-700 mb-2">Bước thực hiện:</h3>
+        <div class="d-flex flex-wrap gap-2">
+          <div
+            *ngFor="let item of listStep"
+            class="p-2 border rounded shadow-sm mr-2 d-flex flex-column align-items-start justify-content-center + {{
+              StatusStepColor[+item.status]
+            }}"
+            style="
+              cursor: move;
+              font-size: 14px;
+              color: rgba(0, 0, 0, 0.87);
+              white-space: normal;
+            "
+          >
+            <small>{{ item.name }}</small>
+            <p>{{ item.staff_name || " ---" }}</p>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-gray-700 mb-2">Nội dung:</h3>
+        <div
+          class="p-3 rounded bg-gray-100 border text-gray-700"
+          style="white-space: pre-line; min-height: 80px"
+        >
+          <div [innerHTML]="dataLoad.note | sanitizeHtml"></div>
+        </div>
+
+        <h3 class="font-semibold text-gray-700 mt-2 mb-2">Giải pháp:</h3>
+        <div
+          class="p-3 rounded bg-gray-100 border text-gray-700"
+          style="white-space: pre-line; min-height: 80px"
+        >
+          {{ dataLoad.solution || "Chưa có giải pháp" }}
+        </div>
+
+        <h3 class="font-semibold text-gray-700 mt-2 mb-2">
+          Tài liệu đính kèm:
+        </h3>
+        <div
+          *ngFor="let item of dataLoad.files"
+          class="mb-2 p-2 border rounded bg-white hover:bg-gray-50 shadow-sm"
+        >
+          <div class="d-flex align-items-center gap-2">
+            <img
+              src="''"
+              alt="file"
+              style="width: 35px; height: 35px"
+              (error)="errorEventLoadImageError($event, item)"
+            />
+            <span
+              class="text-file-name text-primary cursor-pointer"
+              (click)="clickEventOpenFile(item)"
+            >
+              {{ item.name || "Tệp không tên" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Lich su -->
+        <h3 class="font-semibold text-gray-700 mb-2">Lịch sử:</h3>
+        <div class="w-100">
+          <div
+            *ngFor="let item of listHistory"
+            class="p-2 border rounded shadow-sm mb-2 w-100"
+            style="
+              cursor: move;
+              font-size: 14px;
+              color: rgba(0, 0, 0, 0.87);
+              white-space: normal;
+            "
+          >
+            <p class="mb-1">{{ item.process_step_name }}</p>
+            <p class="mb-1">{{ item.staff_name || "---" }}</p>
+            <p class="mb-1">
+              {{ item.note }}
+            </p>
+
+            <p class="mb-1">{{ item.process_step_assignee_step_name }}</p>
+            <p class="mb-1">{{ item.staff_step_assignee_name || "---" }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải -->
+      <div class="col-md-4">
+        <div
+          class="border rounded p-3 bg-white d-flex flex-column"
+          style="height: 63vh"
+        >
+          <h3 class="fw-semibold text-dark mb-3">Bình luận</h3>
+
+          <!-- Danh sách bình luận có thanh cuộn -->
+
+          <div
+            class="flex-grow-1 overflow-auto"
+            style="max-height: 100%; overflow-y: auto; overflow-x: hidden"
+          >
+            <div
+              *ngFor="let comment of dataComment"
+              class="mb-2 p-3 border rounded shadow-sm bg-light text-dark"
+              style="min-height: 60px"
+            >
+              <p
+                class="mb-2"
+                style="
+                  white-space: pre-line;
+                  word-wrap: break-word;
+                  word-break: break-word;
+                  overflow-wrap: break-word;
+                "
+              >
+                {{ comment.content }}
+              </p>
+              <div
+                class="text-muted small d-flex justify-content-between flex-wrap"
+              >
+                <span>Người tạo: {{ comment.user_name }}</span>
+                <span>
+                  Thời gian:
+                  {{
+                    formatDateTime(comment.create_time)
+                      | date : "HH:mm dd/MM/yyyy"
+                  }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nhập bình luận -->
+          <div class="d-flex flex-column mt-2">
+            <mat-form-field appearance="fill" class="w-100">
+              <textarea
+                [(ngModel)]="newComment"
+                (keydown.enter)="addComment(); $event.preventDefault()"
+                matInput
+                cdkTextareaAutosize
+                #autosize="cdkTextareaAutosize"
+                cdkAutosizeMinRows="1"
+                placeholder="Nhập nội dung..."
+              ></textarea>
+            </mat-form-field>
+
+            <!-- <button
+              class="btn btn-primary"
+              (click)="addComment()"
+              [disabled]="!newComment.trim()"
+            >
+              Gửi
+            </button> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- NÚT ĐÓNG -->
+  <div mat-dialog-actions class="mt-1 col-md-12">
+    <div class="d-flex justify-content-end w-100">
+      <component-button
+        (click)="dialogRef.close(false)"
+        [action]="'close'"
+      ></component-button>
+    </div>
+  </div>
+</div>
+<!-- LOADING -->
+<ng-template #Loading>
+  <component-loading-basic></component-loading-basic>
+</ng-template>

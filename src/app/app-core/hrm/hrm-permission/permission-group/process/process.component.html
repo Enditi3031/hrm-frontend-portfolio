@@ -1,0 +1,18 @@
+<div class="">
+    <form [formGroup]="fm" *ngIf="fm && !loading">
+        <div mat-dialog-title>
+            <h2>{{id == 0 ? ('add' | translate): ('update' | translate)}} {{'generalSettingPermissionGroup' | translate}}</h2>
+        </div>
+        <div mat-dialog-content>
+            <component-input [input]="fm.controls.code" [label]="title.code"></component-input>
+            <component-input [input]="fm.controls.name" [label]="title.name" [type]="'text'"></component-input>
+        </div>
+        <div mat-dialog-actions class="mt-3">
+            <div class="d-flex justify-content-end" style="gap: 10px;">
+                <component-button class="border rounded" (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+                <component-button [loading]="submit" [disabled]="fm.invalid " [label]="'save'" action="save" color="success" (click)="onProcess()"></component-button>
+            </div>
+        </div>
+    </form>
+    <component-loading-basic *ngIf="loading"></component-loading-basic>
+</div>

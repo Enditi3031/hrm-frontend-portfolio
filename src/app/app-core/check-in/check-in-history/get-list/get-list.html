@@ -1,0 +1,98 @@
+<mat-card>
+  <div
+    class="d-flex align-items-end justify-content-between mb-3 calendar_chips"
+  >
+    <mat-card-header>
+      <mat-card-title translate>historyCheckIn</mat-card-title>
+    </mat-card-header>
+    <div class="d-flex align-items-center">
+      <!-- Staff Search -->
+      <div class="d-inline-flex mr-2" style="height: 40px"></div>
+
+      <div class="btn-group mr-2" style="height: 40px">
+        <button
+          class="btn border border-right-0 d-flex align-items-center justify-content-center"
+          style="width: 39px; height: 40px"
+          (click)="onPreviousMonth()"
+        >
+          &lt;
+        </button>
+
+        <div class="d-flex align-items-center px-4 border" style="height: 40px">
+          <h4 class="mb-0">{{ getDisplayMonthYear() }}</h4>
+        </div>
+
+        <button
+          class="btn border d-flex align-items-center justify-content-center"
+          style="width: 39px; height: 40px"
+          (click)="onNextMonth()"
+        >
+          &gt;
+        </button>
+      </div>
+
+      <button
+        class="btn border btn-mwlCalendarToday"
+        style="height: 40px; margin-right: 12px; margin-right: 3px"
+        (click)="onToday()"
+      >
+        <span>{{ "Today" | translate }}</span>
+      </button>
+
+      <div
+        class="d-inline-flex mx-1 mb-1"
+        style="margin-bottom: 0px !important"
+      >
+        <component-button
+          (click)="excel.export()"
+          [tooltip]="'exportExcel'"
+          [icon]="'download'"
+          [class]="'border border-success btn-outline-success'"
+          [color]="'green'"
+          [type]="'icon-custom'"
+          [label]="'exportExcel'"
+        >
+        </component-button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="table; else Loading">
+    <component-table-checkin
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [lastId]="table.lastId"
+      [sendParams]="sendParams"
+      (changeData)="getList($event)"
+      [loading]="isLoading"
+      [filterDate]="false"
+      [class]="'border-column'"
+      [showLegend]="false"
+    >
+    </component-table-checkin>
+  </div>
+</mat-card>
+
+<ng-template #Loading>
+  <mat-card>
+    <component-loading-basic></component-loading-basic>
+  </mat-card>
+</ng-template>
+
+<ng-template #CustomFilter>
+  <component-input
+    style="margin-bottom: -1.5rem"
+    [disabled]="isLoading"
+    [input]="dateFilter"
+    [type]="'date'"
+  ></component-input>
+  <component-button
+    (e_click)="getList({})"
+    [type]="'icon'"
+    [icon]="'refresh'"
+    style="margin-top: 1.2rem; margin-left: 0.5rem"
+    [color]="'green'"
+  >
+  </component-button>
+</ng-template>

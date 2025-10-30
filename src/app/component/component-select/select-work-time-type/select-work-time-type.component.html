@@ -1,0 +1,23 @@
+<div class="component-input">
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>{{
+      (label && label !== "" ? label : "workShift") | translate
+    }}</mat-label>
+    <mat-select
+      [disabled]="disabled"
+      [formControl]="object"
+      [required]="validator.required"
+    >
+      <mat-option
+        *ngFor="let row of dataList"
+        [value]="row.id"
+        (click)="e_output.emit(row)"
+      >
+        {{ row.nameWorkTimeType }}: {{ formatTime(row.start_time) }} - {{ formatTime(row.end_time) }}
+      </mat-option>
+    </mat-select>
+    <mat-error>
+      {{ "messageRequired" | translate }}
+    </mat-error>
+  </mat-form-field>
+</div>

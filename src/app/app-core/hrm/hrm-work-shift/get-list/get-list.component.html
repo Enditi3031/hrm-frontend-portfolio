@@ -1,0 +1,157 @@
+<!-- <mat-card>
+    <div *ngIf="!loading; else Loading">
+        Filter trạng thái
+        <div class="d-flex align-items-center w-100" style="gap: 10px">
+            <app-header-mat [title]="'listCalendarWorkShift'"></app-header-mat>
+            <div class="d-flex align-items-center ml-auto" style="gap: 10px;">
+                 <mat-form-field appearance="outline" style="width: 200px;height: 60px">
+                <mat-label>{{ 'status' | translate }}</mat-label>
+                <mat-select [(value)]="table.params.status" (selectionChange)="getList({ status: $event.value })">
+                    <mat-option value="all">{{ 'all' | translate }}</mat-option>
+                    <mat-option value="0"> {{ 'waitingApproved' | translate }}</mat-option>
+                    <mat-option value="1">{{ 'approved' | translate }}</mat-option>
+                    <mat-option value="2">{{ 'rejected' | translate }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <div class="d-inline-flex mr-2 mt-3">
+                <mat-form-field style="width: 200px; height: 56px;"[matTooltip]="labelSearch | translate">
+                    <mat-label translate>{{ 'search' | translate }}</mat-label>
+                    <input d-debounce-time-key-search-input matInput autocomplete="off" matInput
+                        [value]="table.valueSearch" (paste)="keyUpEventFilter($event)"
+                        (keyup)="keyUpEventFilter($event)" />
+                </mat-form-field>
+            </div>
+            </div>
+           
+        </div>
+
+        <component-table [titleList]="''" [labelSearch]="'searchNameCode'" (changeData)="getList($event)" [header] ="false"
+            [lastId]="table.lastId" [cols]="table.cols" [data]="table.data" [total]="table.total" [filterDate]="false"
+            [isFilter]="true" [sendParams]="table.params" [isShowSetupCol]="false">
+            <ng-template #templateCustomizeColumn let-col="col" let-item="item">
+                <div [(ngSwitch)]="col['field']" *ngIf="item.status === '0'">
+                    <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+
+                    </div>
+                </div>
+            </ng-template>
+        </component-table>
+    </div>
+</mat-card>
+
+<component-button (e_click)="onProcess({})" [action]="'add'" [type]="'mat-fab'"></component-button>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template> -->
+
+
+
+<mat-card>
+   <div class=" d-flex align-items-center justify-content-between mb-3 calendar_chips">
+      <mat-card-header>
+         <mat-card-title translate>world_calendar</mat-card-title>
+      </mat-card-header>
+
+      <div class="d-flex align-items-center justify-content-between  ">
+         <mat-form-field class="mr-2 mt-" appearance="outline" style="width: 200px;height: 50px">
+            <mat-label>{{ 'status' | translate }}</mat-label>
+            <mat-select [(value)]="table.params.status" (selectionChange)="getList({ status: $event.value })">
+               <mat-option value="all">{{ 'all' | translate }}</mat-option>
+               <mat-option value="0"> {{ 'waitingApproved' | translate }}</mat-option>
+               <mat-option value="1">{{ 'approved' | translate }}</mat-option>
+               <mat-option value="2">{{ 'rejected' | translate }}</mat-option>
+            </mat-select>
+         </mat-form-field>
+         <mat-form-field appearance="outline" style="width: 200px;height: 50px">
+            <mat-label>Chọn View</mat-label>
+            <mat-select [(value)]="view">
+               <mat-option [value]="CalendarView.Month">Tháng</mat-option>
+               <mat-option [value]="CalendarView.Week">Tuần</mat-option>
+               <mat-option [value]="CalendarView.Day">Ngày</mat-option>
+            </mat-select>
+         </mat-form-field>
+         <div class="btn-group mr-2">
+            <button class="btn border border-right-0" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+               (click)="call()">
+               <mat-icon> navigate_before </mat-icon>
+            </button>
+            <div class="d-flex align-items-center px-4 border">
+               <h4 class="mb-0">{{ moment(viewDate).format('MM - YYYY') }}</h4>
+            </div>
+            <button class="btn border" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate" (click)="call()">
+               <mat-icon> navigate_next </mat-icon>
+            </button>
+         </div>
+         <button class="btn border btn-mwlCalendarToday" mwlCalendarToday [(viewDate)]="viewDate" (click)="call()">
+            <span> {{ "Today" | translate }}</span>
+         </button>
+      </div>
+   </div>
+
+
+
+
+   <div [ngSwitch]="view">
+      <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [locale]="locale" [viewDate]="viewDate"
+         [events]="event.data || []" [cellTemplate]="customCellTemplate" [refresh]="refresh"
+         (dayClicked)="isSelectedEvent($event)"></mwl-calendar-month-view>
+      <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="event.list || []" [hourSegmentTemplate]="customHourSegment"
+  [eventTemplate]="customEventTemplate"[locale]="locale"[refresh]="refresh">
+      </mwl-calendar-week-view>
+      <!-- View theo ngày (theo giờ) -->
+      <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events">
+      </mwl-calendar-day-view>
+
+   </div>
+   <mat-card-actions>
+      <!-- <div class="d-flex">
+         <div class="w-50">
+            <component-button [label]="'settingBreakTime'" [icon]="'add'" [color]="'green'"
+               ></component-button>
+         </div>
+         <div class="w-50">
+            <component-button [label]="'settingWorkShift'" [icon]="'add'" [color]="'green'"
+             ></component-button>
+         </div>
+      </div> -->
+   </mat-card-actions>
+</mat-card>
+<ng-template #customCellTemplate let-day="day" let-locale="locale">
+   <div class="cal-cell-top custom-background position-relative" [ngClass]="{
+         'bg-warning text-black': dateList.includes(moment(day.date).format('YYYYMMDD')),
+         'cell-active': day.isFuture}" [style.opacity]="day.inMonth ? 1 : 0.4"
+      [matTooltip]="(dateList.includes(moment(day.date).format('YYYYMMDD')) ? 'unChoose' : (!day.isFuture ? '' : 'choose')) | translate">
+      <span class="cal-day-number">{{ day.date | calendarDate : "monthViewDayNumber" : locale }}
+      </span>
+      <div class="cell align-content-end h-100" *ngIf="day.events && day.events.length > 0">
+         <div class="" *ngFor="let row of day.events; let i = index">
+            <div class="cell-work position-relative w-100 overflow-auto"
+               [style.background-color]="$any(row).type == '0' ? 'yellow' : $any(row).type == '1' ? 'green' : 'red'">
+               <span class="cell-title workshift text-wrap align-text-bottom "> Ca làm việc: {{ $any(row).title
+                  }}</span>
+            </div>
+         </div>
+      </div>
+   </div>
+</ng-template>
+<!-- Template custom từng segment giờ -->
+<ng-template #customHourSegment let-segment="segment" let-date="date">
+  <div class="custom-hour-segment">
+    {{ date | date:'HH:mm' }}
+  </div>
+</ng-template>
+
+<!-- Template custom event hiển thị theo status -->
+<ng-template #customEventTemplate let-event="event">
+  <div
+    class="custom-event"
+    *ngFor=" let ev of event"
+  >
+    <b>{{ ev.title }}</b><br />
+    Ca: {{ ev.start | date: 'HH:mm' }} - {{ ev.end | date: 'HH:mm' }}
+  </div>
+</ng-template>
+<ng-template #Loading>
+   <component-loading-basic></component-loading-basic>
+</ng-template>

@@ -1,0 +1,60 @@
+<div class="row px-2 mb-3">
+    <div class="col-md-5 px-2">
+        <mat-card class="mb-3">
+            <div class="row px-2 pt-3">
+                <div class="col-4 px-2">
+                    <component-select-biz-api [input]="biz"></component-select-biz-api>
+                </div>
+                <div class="col-4 px-2">
+                    <component-search-object-api [input]="object"></component-search-object-api>
+                </div>
+                <div class="col-4 px-2">
+                    <component-input [input]="action_type" [label]="'Action Type'" [type]="'select'"
+                        [dataList]="actionTypes"></component-input>
+                </div>
+                <div class="col-6 px-2">
+                    <component-input [input]="key_search" [label]="'biz, object or funct'"
+                        icon="search"></component-input>
+                </div>
+                <div class="col-6 px-2">
+                    <component-button color="green" [action]="'search'" label="search" [type]="''"
+                        icon="search"></component-button>
+                </div>
+            </div>
+        </mat-card>
+        <mat-card class="mb-3">
+            <div *ngIf="!loading; else Loading">
+                <component-table [titleList]="'List API'" [cols]="table.cols" [data]="table.data" [total]="table.total"
+                    [lastId]="table.lastId" [sendParams]="params" (changeData)="getList($event)" [search]="false"
+                    [filterDate]="false" [footer]="true" [type]>
+                    <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                        <div [(ngSwitch)]="col['field']">
+                            <div *ngSwitchCase="'check_permission'">
+                                <div *ngIf="item['check_permission'] === '1'">{{ 'Check' | translate}}</div>
+                                <div *ngIf="item['check_permission'] === '0'">{{ 'Not check' | translate}}</div>
+                            </div>
+
+                            <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+                                <component-button [action]="'edit'" [type]="'icon'"
+                                    (e_click)="onProcess(item)"></component-button>
+                                <component-button [action]="'delete'" [type]="'icon'"
+                                    (e_click)="clickDelete(item, index)"></component-button>
+                                <component-button [icon]="'bug_report'" [type]="'icon'"
+                                    (e_click)="get(item)"></component-button>
+                            </div>
+                        </div>
+                    </ng-template>
+                </component-table>
+            </div>
+        </mat-card>
+    </div>
+    <div class="col-md-7 px-2">
+        <mat-card class="mb-3">
+            <config-send-api [biz]="send.biz" [object]="send.object" [functNm]="send.functNm"></config-send-api>
+        </mat-card>
+    </div>
+</div>
+<component-button [action]="'add'" [type]="'mat-fab'" [tooltip]="'null'" (e_click)="onProcess('')"></component-button>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

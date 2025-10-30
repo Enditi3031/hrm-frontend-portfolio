@@ -1,0 +1,318 @@
+<div class="container" *ngIf="!loading; else Loading">
+  <form [formGroup]="formGroup" *ngIf="formGroup">
+    <mat-card class="mb-3">
+      <mat-card-header class="mb-2 mx-1 justify-content-between">
+        <mat-card-title translate>
+          {{ id > 0 ? " updateHumanResource" : "addHumanResource" }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="row px-2">
+          <div class="col-md-3 px-2">
+            <div class="row px-2">
+              <div class="col-md-12 px-2">
+                <div class="header">
+                  <div class="avatar-container" (click)="fileInput.click()">
+                    <img
+                      [src]="
+                        previewUrl ||
+                        (dataStaff?.face_img
+                          ? getImg + dataStaff.face_img
+                          : 'assets/img/avatar_default.jpg')
+                      "
+                      alt="Avatar"
+                      class="avatar"
+                    />
+                    <div class="overlay">
+                      <mat-icon>camera</mat-icon>
+                    </div>
+                    <input
+                      type="file"
+                      #fileInput
+                      accept="image/*"
+                      hidden
+                      (change)="onFileSelected($event)"
+                    />
+                  </div>
+
+                  <!-- Overlay cho camera (full-screen modal) -->
+                  <div *ngIf="showCamera" class="camera-overlay">
+                    <video #video autoplay playsinline muted></video>
+                    <div class="camera-controls">
+                      <button (click)="captureImage()" class="btn-capture">
+                        Chụp ảnh
+                      </button>
+                      <button (click)="closeCamera()" class="btn-close">
+                        Đóng
+                      </button>
+                    </div>
+                    <canvas #canvas hidden></canvas>
+                    <!-- Canvas ẩn để vẽ ảnh -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <component-select-position
+                  [isAddNull]="true"
+                  [input]="formGroup.controls.position_id"
+                ></component-select-position>
+              </div>
+              <div class="col-md-12">
+                <component-select-department
+                  [isAddNull]="true"
+                  [input]="formGroup.controls.department_id"
+                ></component-select-department>
+              </div>
+              <div class="col-md-12">
+                <component-input
+                  [input]="formGroup.controls.startWorkingDate"
+                  [type]="'date'"
+                  [label]="'startWorkingDate'"
+                ></component-input>
+              </div>
+              <div class="col-md-12">
+                <component-input
+                  [input]="formGroup.controls.actualWorkingDate"
+                  [type]="'date'"
+                  [label]="'actualWorkingDate'"
+                ></component-input>
+              </div>
+              <div class="col-md-12">
+                <component-input
+                  [input]="formGroup.controls.note"
+                  [type]="'textarea'"
+                  [label]="'note'"
+                ></component-input>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-9 px-2">
+            <div class="row">
+              <div class="col-md-12 px-2 pb-2">
+                <div class="info-item">
+                  <div class="info-label">Thông tin cá nhân</div>
+                </div>
+              </div>
+              <div class="col-md-4 px-2" *ngIf="!this.dataStaff">
+                <div class="d-flex align-items-center">
+                  <component-input
+                    [label]="'staffCode'"
+                    [input]="formGroup.controls.code"
+                    class="flex-grow-1"
+                  ></component-input>
+
+                  <button
+                    mat-icon-button
+                    color="primary"
+                    type="button"
+                    (click)="generateStaffCode()"
+                    matTooltip="Tạo mã tự động"
+                    class="icon-suffix"
+                    style="margin-bottom: 15px"
+                  >
+                    <mat-icon>autorenew</mat-icon>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                [class]="!this.dataStaff ? 'col-md-8 px-2' : 'col-md-12 px-2'"
+              >
+                <component-input
+                  translate
+                  [label]="'fullName'"
+                  [input]="formGroup.controls.name"
+                ></component-input>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4 px-2">
+                <component-input
+                  translate
+                  [input]="formGroup.controls.email"
+                  [label]="'email'"
+                ></component-input>
+              </div>
+              <div class="col-md-2 px-2">
+                <component-input
+                  [input]="formGroup.controls.phone"
+                  [type]="'number'"
+                  [label]="'phone'"
+                ></component-input>
+              </div>
+              <div class="col-md-3 px-2">
+                <component-input
+                  [input]="formGroup.controls.birthday"
+                  [type]="'date'"
+                  [label]="'birthDate'"
+                ></component-input>
+              </div>
+              <div class="col-md-3 px-2">
+                <component-input
+                  class="d-block mt-2"
+                  [input]="formGroup.controls.gender"
+                  [type]="'radio'"
+                  [label]="'gender'"
+                  [dataList]="genderList"
+                  [color]="'primary'"
+                ></component-input>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 px-2 pb-2">
+                <div class="info-item">
+                  <div class="info-label">Thông tin căn cước</div>
+                </div>
+              </div>
+
+              <div class="col-md-4 px-2">
+                <component-input
+                  translate
+                  [label]="'idno'"
+                  [input]="formGroup.controls.idNo"
+                ></component-input>
+              </div>
+              <div class="col-md-4 px-2">
+                <component-input
+                  [input]="formGroup.controls.idNoPlace"
+                  [label]="'idnoPlace'"
+                ></component-input>
+              </div>
+              <div class="col-md-4 px-2">
+                <component-input
+                  [input]="formGroup.controls.idNoIssuedDate"
+                  [type]="'date'"
+                  [label]="'idnoIssuedDate'"
+                ></component-input>
+              </div>
+              <div class="col-md-12 px-2">
+                <component-input
+                  [input]="formGroup.controls.address"
+                  [type]="'textarea'"
+                  [label]="'address'"
+                ></component-input>
+              </div>
+            </div>
+            <!-- <div
+              class="row px-3 py-2"
+              style="
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+                margin-bottom: 18px;
+              "
+            >
+              <div class="col-md-6 col-12" style="padding-left: 0px">
+                <div class="upload-frame" (click)="backInput.click()">
+                  <ng-container *ngIf="backPreviewUrl; else frontPlaceholder">
+                    <img
+                      [src]="backPreviewUrl"
+                      alt="CCCD Mặt trước"
+                      class="upload-img"
+                    />
+                    <div class="overlay-cardid">
+                      <mat-icon>camera</mat-icon>
+                    </div>
+                  </ng-container>
+
+                  <ng-template #frontPlaceholder>
+                    <div class="placeholder-content">
+                      <mat-icon>upload</mat-icon>
+                      <p>Upload CCCD Mặt trước</p>
+                    </div>
+                  </ng-template>
+
+                  <input
+                    type="file"
+                    #backInput
+                    accept="image/*"
+                    hidden
+                    (change)="onFrontSelected($event)"
+                  />
+                </div>
+              </div>
+
+              <div class="col-md-6 col-12" style="padding-right: 0px">
+                <div class="upload-frame" (click)="backInput.click()">
+                  <ng-container *ngIf="backPreviewUrl; else backPlaceholder">
+                    <img
+                      [src]="backPreviewUrl"
+                      alt="CCCD Mặt trước"
+                      class="upload-img"
+                    />
+                    <div class="overlay-cardid">
+                      <mat-icon>camera</mat-icon>
+                    </div>
+                  </ng-container>
+
+                  <ng-template #backPlaceholder>
+                    <div class="placeholder-content">
+                      <mat-icon>upload</mat-icon>
+                      <p>Upload CCCD Mặt sau</p>
+                    </div>
+                  </ng-template>
+                  <input
+                    type="file"
+                    #backInput
+                    accept="image/*"
+                    hidden
+                    (change)="onBackSelected($event)"
+                  />
+                </div>
+              </div>
+            </div> -->
+            <div class="row">
+              <div class="col-md-12 px-2 pb-2">
+                <div class="info-item">
+                  <div class="info-label">Thông tin ngân hàng</div>
+                </div>
+              </div>
+              <div class="col-md-4 px-2">
+                <component-select-bank
+                  [isAddNull]="true"
+                  [input]="formGroup.controls.bankId"
+                ></component-select-bank>
+              </div>
+              <div class="col-md-4 px-2">
+                <component-input
+                  [input]="formGroup.controls.accountBank"
+                  [label]="'NameAccountBank'"
+                ></component-input>
+              </div>
+              <div class="col-md-4 px-2">
+                <component-input
+                  [input]="formGroup.controls.numberBank"
+                  [type]="'number'"
+                  [label]="'account_number'"
+                ></component-input>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="d-flex justify-content-end mb-2">
+          <div class="mx-2">
+            <component-button
+              [routerLink]="'../'"
+              [action]="'back'"
+            ></component-button>
+          </div>
+          <div>
+            <component-button
+              [disabled]="!formGroup.valid"
+              [loading]="loadingBrn"
+              [label]="'save'"
+              [icon]="'save'"
+              [color]="'green'"
+              (click)="submit()"
+            ></component-button>
+          </div>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>
+
+<ng-template #Loading>
+  <component-loading-basic></component-loading-basic>
+</ng-template>

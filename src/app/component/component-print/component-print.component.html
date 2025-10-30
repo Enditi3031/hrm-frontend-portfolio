@@ -1,0 +1,76 @@
+<div class="mb-3 container">
+    <div class="mb-3 d-flex justify-content-between align-items-baseline">
+        <div>
+            <app-header-mat [type]="'dialog'" [title]="title"></app-header-mat>
+        </div>
+        <div class="d-flex justify-content-end align-items-baseline">
+            <div class="mr-2" [style.minWidth]="'150px'">
+                <ng-container *ngTemplateOutlet="selectTemplate"> </ng-container>
+            </div>
+            <div class="d-flex screen-print-none px-2" style="gap:20px">
+                <component-select-template-print [style.minWidth]="'400px'" [code]="codePrint" [validator]="{required:true}"  (e_output)="changeTemplatePrint($event)"></component-select-template-print>
+                <component-select-language [input]="lang" (e_output)="changeLang($event)"></component-select-language>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mb-2">
+        <ng-container *ngTemplateOutlet="templateBottomHeader"> </ng-container>
+    </div>
+    <mat-dialog-content>
+        <div *ngIf=" data && getQRcode(data)" style="display: none;">
+            <ngx-qrcode [value]="getQRcode(data)" [id]="renderIdQrcode(data)" errorCorrectionLevel="L" [cssClass]="'custom-qrcode-'+widthQR">
+            </ngx-qrcode>
+            <div>{{getQRcode(data)}}</div>
+        </div>
+
+        <ng-container *ngIf="data">
+            <div *ngFor="let item of (data.list_detail || [])" style="display: none;">
+                <div *ngIf="getQRcode(item)">
+                    <ngx-qrcode [value]="getQRcode(item)" [id]="renderIdQrcode(item)" errorCorrectionLevel="L" [cssClass]="'custom-qrcode-'+widthQR">
+                    </ngx-qrcode>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="data">
+            <div *ngFor="let item of (data.list_array || [])" style="display: none;">
+                <div *ngIf="getQRcode(item)">
+                    <ngx-qrcode [value]="getQRcode(item)" [id]="renderIdQrcode(item)+'_array'" errorCorrectionLevel="L" [cssClass]="'custom-qrcode-'+widthQRArray">
+                    </ngx-qrcode>
+                </div>
+            </div>
+        </ng-container>
+
+
+        <div *ngFor="let item of list_qr; let index = index; trackBy: trackByFn" style="display: none;">
+            <ngx-qrcode [value]="item" [id]="'print_qr_'+item" errorCorrectionLevel="L" >
+            </ngx-qrcode>
+        </div>
+        
+
+        <div class="bg-white d-flex justify-content-center">
+            <!-- <app-form-inner [event_send_mail$]="$event_send_mail.asObservable()" [event_print$]="$event_print.asObservable()" (e_template_inner)="e_template_inner.emit($event)" (e_template)="template=$event" [keys]="keys"  [inner]="form" [data]="dataPrint"></app-form-inner> -->
+            <div [class]="class" style="width: 794px; padding: 20px;  border-radius: 5px;">
+                <div #template_element ></div>
+                <div #template_element_quotation >
+                    <app-print-quotation *ngIf="isShowPrintOtherQuotation" [data]="data" ></app-print-quotation>
+                  </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div class="d-flex justify-content-end mt-3 w-100" style="margin:0; gap: 8px;">
+            <ng-container *ngTemplateOutlet="template_btn"></ng-container>
+            <component-button icon="close" [label]="'close'" (e_click)="e_close.emit(true)"></component-button>
+            <component-button icon="print" [label]="'print'" (click)="detectPrint()" color="success"></component-button>
+        </div>
+    </mat-dialog-actions>
+</div>
+
+<div #qrContainer></div>
+
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>
+

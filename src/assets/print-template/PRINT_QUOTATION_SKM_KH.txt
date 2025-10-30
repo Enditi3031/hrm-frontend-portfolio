@@ -1,0 +1,67 @@
+<div style="text-align: center;"><strong contenteditable="true"><span style="font-size:22px;">御 見 積 書</span></strong></div>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0">
+</table>
+
+<table style="width: 100%;">
+	<tbody>
+		<tr>
+			<td>&nbsp;</td>
+			<td>
+			<p contenteditable="true" style="text-align: right;"><strong><span style="font-size:14px;">No: {{quotation_code}}<br />
+			{{year}} 年&nbsp; &nbsp;{{month}}&nbsp;月&nbsp; &nbsp;{{day}} 日</span></strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td><span style="font-size:14px;"><strong><span style="font-family:Times New Roman,Times,serif;">{{customer_name}}&nbsp;御中</span></strong></span><br />
+			<span contenteditable="true" style="font-size:14px;"><strong>下記のとおりお見積り申し上げます。</strong><br />
+			<span contenteditable="true" style="font-family:Times New Roman,Times,serif;">受渡場所：貴社指定場所<br />
+			取引方法：従来通り</span><br />
+			有効期限：１ヶ月<br />
+			件名: <b>{{personal_create}}</b></span></td>
+			<td>
+			<p contenteditable="true" style="text-align: right;"><span style="font-size:14px;"><strong><span style="font-family:Times New Roman,Times,serif;">SKMVIETNAM Co.,Ltd.</span></strong></span><br />
+			<strong><span style="font-size: 14px;">Lot I-3, Road N1, Nam Tan Uyen Industrial Park,</span><br />
+			<span style="font-size: 14px;">Khanh Binh Ward, Binh Duong Province, Viet Nam</span></strong><br />
+			<br />
+			<br />
+			<span style="font-size: 14px;">&nbsp;&nbsp;</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse; width:100%">
+	<thead>
+		<tr>
+			<th colspan="8" contenteditable="true" style="width: 7%; text-align: left;"><span style="font-size:12px;">合計金額：{{total_ex}}</span></th>
+		</tr>
+		<tr>
+			<th colspan="2" rowspan="1" style="width:25%"><span style="font-size:12px;"><span contenteditable="true" style="font-family:Times New Roman,Times,serif;">図 番/&nbsp;</span></span><span style="font-size:12px;"><span contenteditable="true" style="font-family:Times New Roman,Times,serif;">品 名</span></span></th>
+			<th style="width:10%"><span style="font-size:12px;"><span contenteditable="true" style="font-family:Times New Roman,Times,serif;">数量</span></span></th>
+			<th style="width:10%"><span style="font-size:12px;"><span contenteditable="true" style="font-family:Times New Roman,Times,serif;">単価</span></span></th>
+			<th style="width:15%"><span style="font-size:12px;"><span contenteditable="true" style="font-family:Times New Roman,Times,serif;">金額({{currencyCode}})</span></span></th>
+			<th style="width:20%"><span style="font-size:12px;"><span contenteditable="true" style="font-family:Times New Roman,Times,serif;">備考</span></span></th>
+		</tr>
+	</thead>
+	<tbody data-table="list_detail" row-group="0-1-5">
+		<tr>
+			<td style="border-right: 1px solid rgb(0, 0, 0) !important; text-align: center;"><span style="font-size:12px;">{{draw_code}}</span></td>
+			<td style="border-right: 1px solid rgb(0, 0, 0) !important; text-align: center;"><span style="font-size:12px;">{{name}}</span></td>
+			<td style="border-right:1px solid #000000 !important; text-align:center"><span style="font-size:12px;">{{amount}}</span></td>
+			<td contenteditable="true" style="border-right: 1px solid rgb(0, 0, 0) !important; text-align: right;"><span style="font-size:12px;">{{price}}</span></td>
+			<td contenteditable="true" style="border-right: 1px solid rgb(0, 0, 0) !important; text-align: right;"><span style="font-size:12px;">{{detail_total_ex}}</span></td>
+			<td style="text-align: left;"><span style="font-size:12px;"><font contenteditable="true" face="Times New Roman, Times, serif">{{note}}</font></span></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="1" style="border-right:1px solid #000000 !important; text-align:center"><span style="font-size:12px;"><span style="font-family:Times New Roman,Times,serif;">合計</span></span></td>
+			<td style="border-right:1px solid #000000 !important">&nbsp;</td>
+			<td style="border-right:1px solid #000000 !important; text-align:center">{{total_amount}}</td>
+			<td contenteditable="true" style="border-right:1px solid #000000 !important; text-align:right">&nbsp;</td>
+			<td contenteditable="true" style="border-right: 1px solid rgb(0, 0, 0) !important; text-align: right;"><span style="font-size:12px;">{{total_ex}}</span></td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-size:14px;"><span style="font-family: &quot;Times New Roman&quot;, Times, serif;">*　備考: {{note}}</span></span></p>

@@ -1,0 +1,61 @@
+<mat-card>
+    <div *ngIf="!loading; else Loading">
+        <!-- Filter trạng thái -->
+        <div class="d-flex align-items-center w-100" style="gap: 10px">
+            <app-header-mat [title]="'listCalendarWorkShift'"></app-header-mat>
+            <div class="d-flex align-items-center ml-auto" style="gap: 10px;">
+                <!-- <mat-form-field appearance="outline" style="width: 200px;height: 60px">
+                    <mat-label>{{ 'status' | translate }}</mat-label>
+                    <mat-select [(value)]="table.params.status" (selectionChange)="getList({ status: $event.value })">
+                        <mat-option value="all">{{ 'all' | translate }}</mat-option>
+                        <mat-option value="0"> {{ 'waitingApproved' | translate }}</mat-option>
+                        <mat-option value="1">{{ 'approved' | translate }}</mat-option>
+                        <mat-option value="2">{{ 'rejected' | translate }}</mat-option>
+                    </mat-select>
+                </mat-form-field> -->
+                <div class="d-inline-flex mr-2 mt-3">
+                    <mat-form-field style="width: 200px; height: 56px;" [matTooltip]="labelSearch | translate">
+                        <mat-label translate>{{ 'search' | translate }}</mat-label>
+                        <input d-debounce-time-key-search-input matInput autocomplete="off" matInput
+                            [value]="table.valueSearch" (keyup)="onSearch($event)" />
+                    </mat-form-field>
+                </div>
+            </div>
+
+        </div>
+
+        <component-table [titleList]="''" [labelSearch]="'searchNameCode'" (changeData)="getList($event)"
+            [header]="false" [lastId]="table.lastId" [cols]="table.cols" [data]="table.data" [total]="table.total"
+            [filterDate]="false" [isFilter]="true" [sendParams]="table.params" [isShowSetupCol]="false">
+            <ng-template #templateCustomizeColumn let-col="col" let-item="item">
+                <div [(ngSwitch)]="col['field']">
+                    <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+
+                        <component-button (e_click)="onAgree(item)" [action]="'confirm'" [disabled]="item.status === '0' ? false : true"
+                            [type]="'icon'"></component-button>
+                        <component-button (e_click)="onReject(item)" [action]="'reject'" [disabled]="item.status === '0' ? false : true"
+                            [class]="'border border-danger btn-outline-danger'" [type]="'icon'"></component-button>
+                        <component-button (click)="onOpenPopupConfirmDelete(item)" [action]="'delete'"
+                                [type]="'mat-menu-item'" [class]="border - 0"></component-button>
+                        <component-button [action]="'menu'" [matMenuTriggerFor]="menu" [disabled]="item.status === '0' ? false : true"
+                            [type]="'icon'"></component-button>
+                        <mat-menu #menu="matMenu" style="min-width: 150px">
+                            <component-button (e_click)="onProcessChangeStaff(item)" [action]="'change_staff'"
+                                [type]="'mat-menu-item'" [class]="border - 0"></component-button>
+                            <component-button (click)="onProcess(item)" [action]="'edit'" [type]="'mat-menu-item'"
+                                [class]="border - 0"></component-button>
+                            <!-- <component-button (click)="onOpenPopupConfirmDelete(item)" [action]="'delete'"
+                                [type]="'mat-menu-item'" [class]="border - 0"></component-button> -->
+                        </mat-menu>
+                    </div>
+                </div>
+            </ng-template>
+        </component-table>
+    </div>
+</mat-card>
+
+<component-button (e_click)="onProcess({})" [action]="'add'" [type]="'mat-fab'"></component-button>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

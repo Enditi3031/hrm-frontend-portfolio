@@ -1,0 +1,110 @@
+<form [formGroup]="fm" *ngIf="fm && !loading; else Loading">
+    <div class="row" *ngIf="data.items.id">
+        <div class="col-md-6">
+            <app-header-mat [title]="'settingWorkShift'" [type]="'dialog'"></app-header-mat>
+            <div mat-dialog-content class="pt-1">
+                <div class="row px-2">
+                    <div class="col-md-6 px-2">
+                        <component-input [type]="'date'" [label]="'day_off'"
+                            [input]="fm.controls['date_off']"></component-input>
+                    </div>
+                    <div class="col-md-6 px-2">
+                        <component-input [label]="'hours_off'" [input]="fm.controls['hours_off']"></component-input>
+                    </div>
+                </div>
+                <component-input [input]="fm.controls['colors']" [label]="'colors'" [type]="'color'"></component-input>
+                <component-input [input]="fm.controls['note']" [label]="'reason_'" [type]="'textarea'"></component-input>
+            </div>
+            <!-- <div mat-dialog-actions>
+                <div class="d-flex justify-content-end mb-2 w-100">
+                    <div class="mx-2">
+                        <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+                    </div>
+                    <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                        [color]="'green'" (click)="onProcess()"></component-button>
+                </div>
+            </div> -->
+        </div>
+        <div class="col-md-6">
+            <div class="" *ngIf="data.items.id">
+                <mat-list class="w-100 ">
+                    <h2 class="">Nhân viên đăng ký tăng ca</h2>
+                    <div class="custom-scrollbar" style="max-height: 450px; overflow: scroll;">
+                        <mat-list-item *ngFor="let r of dataList; let i = index"
+                        class="px-2 cursor-pointer border rounded mb-2 "
+                        
+                        [ngClass]="{ 'border-success' : listChoose.includes(+r.id)  }">
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <div style="width: calc(100% - 60px);" >
+
+                                <div matListItemTitle class="matListItem hover-item">
+                                    {{ 'nhân viên: ' + r.staff_name }}
+                                    <br>
+                                    {{r.name_worktime_type}}: {{formatTime(r.start_time)}} -
+                                    {{formatTime(r.end_time)}}
+                                </div>
+
+                            </div>
+                            <div class="action d-flex " style="width: 60px;">
+                                <button class="border-0 bg-transparent p-0 text-center w-100" (click)="onChoose(r.id)">
+                                    <small *ngIf="listChoose.includes(+r.id); else Choose" class="text-danger"
+                                        translate>
+                                        <mat-icon>clear</mat-icon>
+                                    </small>
+                                    <ng-template #Choose>
+                                        <small class="text-success" translate>
+                                            <mat-icon>check</mat-icon>
+                                        </small>
+                                    </ng-template>
+                                </button>
+                            </div>
+                        </div>
+                    </mat-list-item>
+                    </div>
+                    
+                </mat-list>
+            </div>
+            <div mat-dialog-actions>
+                <div class="d-flex justify-content-end mb-2 w-100">
+                    <div class="mx-2">
+                        <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+                    </div>
+                    <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                        [color]="'green'" (click)="onProcess()"></component-button>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div *ngIf="!data.items.id">
+        <app-header-mat [title]="'settingWorkShift'" [type]="'dialog'"></app-header-mat>
+        <div mat-dialog-content class="pt-1">
+            <div class="row px-2">
+                <div class="col-md-6 px-2">
+                    <component-input [type]="'date'" [label]="'day_off'"
+                        [input]="fm.controls['date_off']"></component-input>
+                </div>
+                <div class="col-md-6 px-2">
+                    <component-input [label]="'hours_off'" [input]="fm.controls['hours_off']"></component-input>
+                </div>
+            </div>
+            <component-input [input]="fm.controls['colors']" [label]="'colors'" [type]="'color'"></component-input>
+            <component-input [input]="fm.controls['note']" [label]="'note'" [type]="'textarea'"></component-input>
+            <div mat-dialog-actions>
+                <div class="d-flex justify-content-end mb-2 w-100">
+                    <div class="mx-2">
+                        <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+                    </div>
+                    <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                        [color]="'green'" (click)="onProcess()"></component-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

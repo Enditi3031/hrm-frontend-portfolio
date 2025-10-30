@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="row px-2">
+        <div class="col-md-7 px-2">
+            <form [formGroup]="fm" *ngIf="fm">
+                <mat-card>
+                    <mat-card-content class="">
+                        <app-header-mat class="d-block mb-3" [title]="'configGeneralInfo'"></app-header-mat>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <component-input-file [input]="logo" [label]="'logo'"></component-input-file>
+                            </div>
+                            <div class="col-md-6">
+                                <component-input-file [input]="shortcut" [label]="'shortcut'"></component-input-file>
+                            </div>
+                        </div>
+                        <component-input [input]="fm.controls.title" [label]="'title'"
+                            [type]="'text'"></component-input>
+                        <component-input [input]="fm.controls.description" [label]="'description'"
+                            [type]="'textarea'"></component-input>
+                    </mat-card-content>
+                    <mat-card-actions>
+                        <div class="d-flex justify-content-end mb-2">
+                            <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'"
+                                [action]="'save'" [color]="'green'" (click)="onSubmit()"></component-button>
+                        </div>
+                    </mat-card-actions>
+                </mat-card>
+            </form>
+        </div>
+        <!-- <div class="col-md-5 px-2">
+            <app-config-currency-get-list></app-config-currency-get-list>
+        </div> -->
+    </div>
+</div>

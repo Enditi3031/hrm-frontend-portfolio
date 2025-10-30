@@ -1,0 +1,28 @@
+.selected-item {
+  background-color: #b34952;
+}
+::ng-deep ngx-codemirror {
+  .CodeMirror {
+    height: 100% !important;
+  }
+  pre {
+    color: #abb2bf !important;
+    border-radius: 5px !important;
+  }
+
+  .string {
+    color: #98c379 !important;
+  }
+  .number {
+    color: #d19a66 !important;
+  }
+  .boolean {
+    color: #56b6c2 !important;
+  }
+  .null {
+    color: #c678dd !important;
+  }
+  .key {
+    color: #e06c75 !important;
+  }
+}

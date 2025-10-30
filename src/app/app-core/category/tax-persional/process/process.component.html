@@ -1,0 +1,98 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+    <div mat-dialog-title>
+        <h2 translate>{{ data.id ? "update" : "addTaxPersonal" }}</h2>
+    </div>
+    <div mat-dialog-content class="mt-3" *ngIf="data.id">
+        <div class="py-2">
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['regulation_ref']"
+                        [label]="'regulation_ref'"></component-input>
+                </div>
+                <div class="col-md-3">
+                    <component-input [input]="formGroup.controls['tier_no']" [label]="'tier_no'"
+                        [type]="'number'"></component-input>
+                </div>
+                <div class="col-md-3">
+
+                    <component-input [input]="formGroup.controls['tax_rate']" [label]="'tax_rate'"
+                        [type]="'number'"></component-input>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['min_income']" [type]="'currency'"
+                        [label]="'min_income'"></component-input>
+                </div>
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['max_income']" [type]="'currency'"
+                        [label]="'max_income'"></component-input>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['effective_date']" [type]="'date'"
+                        [label]="'effective_date'"></component-input>
+                </div>
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['expired_date']" [type]="'date'"
+                        [label]="'expired_date'"></component-input>
+                </div>
+            </div>
+            <component-input [input]="formGroup.controls['quick_deduction']" [label]="'quick_deduction'"
+                [type]="'currency'"></component-input>
+        </div>
+
+    </div>
+    <div mat-dialog-content class="mt-3" *ngIf="!data.id">
+        <div class="py-2">
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['regulation_ref']"
+                        [label]="'regulation_ref'"></component-input>
+                </div>
+                <div class="col-md-3">
+                    <component-input [input]="formGroup.controls['tier_no']" [label]="'tier_no'"
+                        [type]="'number'"></component-input>
+                </div>
+                <div class="col-md-3">
+
+                    <component-input [input]="formGroup.controls['tax_rate']" [label]="'tax_rate'"
+                        [type]="'number'"></component-input>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [type]="'currency'" [input]="formGroup.controls['min_income']" [label]="'min_income'"></component-input>
+                </div>
+                <div class="col-md-6">
+                    <component-input [type]="'currency'" [input]="formGroup.controls['max_income']" [label]="'max_income'"></component-input>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['effective_date']" [type]="'date'"
+                        [label]="'effective_date'"></component-input>
+
+                </div>
+                <div class="col-md-6">
+                    <component-input  [input]="formGroup.controls['quick_deduction']" [label]="'quick_deduction'"
+                        [type]="'currency'"></component-input>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end align-items-center w-100" style="gap: 8px;">
+            <div class="">
+                <component-button (e_click)="dialogRef.close(false)" [label]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!formGroup.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onSubmit()"></component-button>
+        </div>
+    </div>
+</form>

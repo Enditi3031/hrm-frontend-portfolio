@@ -1,0 +1,21 @@
+<form [formGroup]="fm" *ngIf="fm"  (submit)='$event.stopPropagation()' (keyup.enter)="onSubmit()">
+    <h2 class="mb-3">{{ 'login' | translate }}</h2>
+    <div>
+        <div class="w-100 ">
+            <component-input [input]="fm.controls.account" [label]="'account'" [type]="'account'"></component-input>
+        </div>
+        <div class="w-100 ">
+            <component-input [input]="fm.controls.password" [label]="'password'" [type]="'password'"></component-input>
+        </div>
+        <div class="w-100 ">
+            <component-button [label]="'login'" [loading]="loadingBtn" [disabled]="fm.invalid" [color]="'primary'"
+        [type]="'submit'"     (e_click)="onSubmit()"></component-button>
+        </div>
+    </div>
+</form>
+<hr />
+<div class="text-center">
+    <a [routerLink]="['/admin/forgot-password']"> {{'forgotPassword' | translate }} </a>
+</div>
+
+

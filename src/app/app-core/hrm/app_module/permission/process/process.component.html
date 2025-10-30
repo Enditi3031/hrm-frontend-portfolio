@@ -1,0 +1,23 @@
+<form [formGroup]="fm" *ngIf="fm && !loading ; else Loading">
+    <div mat-dialog-title>
+        <span translate>{{ id ? 'update' : 'add' }}</span>
+        <h2 translate>class</h2>
+    </div>
+    <div mat-dialog-content>
+        <component-input translate [label]="'code'" [input]="fm.controls.code"></component-input>
+        <component-input translate [label]="'name'" [input]="fm.controls.name"></component-input>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end mb-2">
+            <div class="mx-2">
+                <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!fm.valid" [loading]="!flags" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onProcess()"></component-button>
+        </div>
+    </div>
+</form>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

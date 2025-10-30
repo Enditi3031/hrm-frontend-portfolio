@@ -1,0 +1,50 @@
+<div class="mb-3 container">
+    <div class="mb-3 d-flex justify-content-between">
+        <div>
+            <app-header-mat [type]="'dialog'" [title]="title"></app-header-mat>
+        </div>
+        <div class="d-flex justify-content-end align-items-baseline">
+            <div class="mr-2" [style.minWidth]="'150px'">
+                <ng-container *ngTemplateOutlet="selectTemplate"> </ng-container>
+            </div>
+            <div class="d-flex screen-print-none px-2" style="gap:20px">
+                <component-select-template-print [style.minWidth]="'400px'" [code]="codePrint" [validator]="{required:true}" [language]="language" (e_template_output)="changeTemplatePrint($event)"></component-select-template-print>
+                <!-- <component-select-language (e_type_output)="language=$event"></component-select-language> -->
+            </div>
+        </div>
+    </div>
+    <mat-dialog-content>
+
+
+        <div *ngFor="let item of data" style="display: none;">
+            <div *ngIf="getQRcode(item)">
+                <ngx-qrcode *ngIf="typeCode === 'qr'" [value]="getQRcode(item)" [id]="renderIdQrcode(item)" errorCorrectionLevel="L" [cssClass]="'custom-qrcode-'+widthQR">
+                </ngx-qrcode>
+                <ngx-barcode *ngIf="typeCode !== 'qr'" [bc-display-value]="true" [attr.id]="renderIdQrcode(item)" [cssClass]="'custom-qrcode-'+widthQR" [attr.class]="'custom-qrcode-'+widthQR" [bc-value]="getQRcode(item)"></ngx-barcode>
+            </div>
+        </div>
+
+
+        <div class="bg-white d-flex justify-content-center">
+            <!-- <app-form-inner [event_send_mail$]="$event_send_mail.asObservable()" [event_print$]="$event_print.asObservable()" (e_template_inner)="e_template_inner.emit($event)" (e_template)="template=$event" [keys]="keys"  [inner]="form" [data]="dataPrint"></app-form-inner> -->
+            <div>
+                <div #template_element [class]="'border-printed-form '" class="" style="width: 794px;   border-radius: 5px;" ></div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div class="d-flex justify-content-end mt-3 w-100" style="margin:0; gap: 8px;">
+            <div class="mr-2" *ngFor="let template of template_btn">
+                <ng-container *ngTemplateOutlet="template"></ng-container>
+            </div>
+            <component-button icon="close" [label]="'close'" (e_click)="e_close.emit(true)"></component-button>
+            <component-button icon="print" [label]="'print'" (click)="detectPrint()" color="success"></component-button>
+        </div>
+    </mat-dialog-actions>
+</div>
+
+
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

@@ -1,0 +1,82 @@
+<div *ngIf="!loading; else Loading">
+    <div mat-dialog-content>
+        <div class="row mb-3">
+            <div class="col-6 border-right border-success">
+                <h2>
+                    API chưa chọn
+                </h2>
+                <form [formGroup]="fm" *ngIf="fm">
+                    <div class="row">
+                        <div class="col-4 px-2">
+                            <!-- <component-input [label]="'Biz'" [input]="fm.controls.biz"></component-input> -->
+                            <component-select-biz-api [input]="fm.controls.biz"></component-select-biz-api>
+                        </div>
+                        <div class="col-4 px-2">
+                            <!-- <component-input [label]="'Object'" [input]="fm.controls.object"></component-input> -->
+                            <component-search-object-api [input]="fm.controls.object"></component-search-object-api>
+                        </div>
+                        <div class="col-4 px-2">
+                            <component-input [label]="'Function'" [input]="fm.controls.function"></component-input>
+                        </div>
+                        <div class="col-6 px-2">
+                            <component-input [type]="'select'" [dataList]="actionTypes" [label]="'actionType'"
+                                [input]="fm.controls.action_type"></component-input>
+                        </div>
+                        <div class="col-6 px-2">
+                            <component-button (e_click)="onSearchListAPIUnSelected()" [label]="'search'"
+                                [icon]="'search'" [color]="'green'"></component-button>
+                        </div>
+                    </div>
+                    <component-table [stickyBottom]="''" [header]="false" [titleList]="''" [cols]="unselectTable.cols"
+                        [data]="unselectTable.data" [total]="unselectTable.total" [lastId]="unselectTable.lastId"
+                        [sendParams]="params" (changeData)="getList($event)" [filterDate]="false" [footer]="true"
+                        [showCol]="false" class="w-100 pl-4">
+                        <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                            <div [(ngSwitch)]="col['field']">
+                                <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+                                    <component-button [action]="'add'" [type]="'icon'"
+                                        (e_click)="addAPIToScreen(item)"></component-button>
+                                    <component-button [action]="'delete'" [type]="'icon'"
+                                        (e_click)="addAPIToScreen(item)"></component-button>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </component-table>
+                </form>
+            </div>
+            <div class="col-6">
+                <h2>
+                    API đã chọn
+                </h2>
+                <div class="row w-100">
+                    <component-table [stickyBottom]="''" [header]="false" [titleList]="''" [cols]="table.cols"
+                        [data]="table.data" [total]="table.total" [lastId]="table.lastId" [sendParams]="params"
+                        (changeData)="getList($event)" [filterDate]="false" [footer]="true" [showCol]="false"
+                        class="w-100 pl-4" style="max-height: 230px; overflow-y: scroll;">
+                        <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                            <div [(ngSwitch)]="col['field']">
+                                <div *ngSwitchCase="'check_permission'" class="d-flex justify-content-start px-2"
+                                    style="gap: 8px">
+                                    <mat-checkbox [color]="'primary'" [checked]="item['check_permission'] === '1'"
+                                        (change)="handleChangeCheckPermissionStatus(item, index)">
+                                    </mat-checkbox>
+                                </div>
+
+                                <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+                                    <component-button (e_click)="clickDelete(item,index)" [type]="'icon'"
+                                        [action]="'cancel'"></component-button>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </component-table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div mat-dialog-actions>
+        <component-button (e_click)="dialogRef.close(false)" [type]="''" [action]="'close'"></component-button>
+    </div>
+</div>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

@@ -1,0 +1,11 @@
+<div [(ngSwitch)]="type">
+    <div *ngSwitchCase="'success'" class="alert alert-success" role="alert">
+        {{ message | translate }}
+    </div>
+    <div *ngSwitchCase="'warning'" class="alert alert-warning" role="alert">
+        {{ message | translate }}
+    </div>
+    <div *ngSwitchCase="'danger'" class="alert alert-danger" role="alert">
+        {{ message | translate }}
+    </div>
+</div>

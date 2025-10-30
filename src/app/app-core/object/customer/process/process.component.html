@@ -1,0 +1,51 @@
+<form [formGroup]="fm" *ngIf="fm && !loading ; else Loading">
+    <div mat-dialog-title>
+        <span translate>{{ data.id ? 'update' : 'add' }}</span>
+        <h2 translate>typeTask</h2>
+    </div>
+    <div mat-dialog-content>
+        <div class="row px-2 mt-3">
+            <div class="col-md-3 px-2">
+                <component-input translate [label]="'code'" [input]="fm.controls.code"></component-input>
+
+            </div>
+            <div class="col-md-9 px-2">
+                <component-input translate [label]="'name'" [input]="fm.controls.name"></component-input>
+
+            </div>
+            <div class="col-md-3 px-2">
+                <component-input translate [label]="'taxCode'" [input]="fm.controls.tax_code"></component-input>
+
+            </div>
+            <div class="col-md-3 px-2">
+                <component-input translate [label]="'phone'" [input]="fm.controls.phone"></component-input>
+
+            </div>
+            <div class="col-md-6 px-2">
+                <component-input translate [label]="'email'" [input]="fm.controls.email"></component-input>
+
+            </div>
+            <div class="col-md-12 px-2">
+                <component-input translate [label]="'address'" [input]="fm.controls.address" [type]="'textarea'"></component-input>
+
+            </div>
+            <div class="col-md-12 px-2">
+                <component-input translate [label]="'note'" [input]="fm.controls.note" [type]="'textarea'"></component-input>
+
+            </div>
+        </div>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end mb-2">
+            <div class="mx-2">
+                <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onProcess()"></component-button>
+        </div>
+    </div>
+</form>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

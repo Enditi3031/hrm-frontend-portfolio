@@ -1,0 +1,37 @@
+<ng-container *ngIf="type==='card'; else header_dialog">
+    <mat-card-header class="mx-0 mb-2 d-flex justify-content-between align-items-center">
+        <mat-card-title> {{ title| translate }} </mat-card-title>
+        <mat-card-subtitle style="padding-bottom: 0; margin-bottom: 10px;" *ngIf="from_date || subTitle">
+            <span [style.fontSize]="subSmall?'12px':''" *ngIf="from_date">{{'fromDate' | translate}} {{from_date}}
+                {{('to'|translate).toLocaleLowerCase()}}
+                {{to_date}}</span>
+            <small style=" font-style: italic" *ngIf="subTitle">{{subTitle | translate}}</small>
+        </mat-card-subtitle>
+        <div class="d-flex" style="gap: 5px;">
+            <app-search-list *ngIf="isSearch" (e_output)="e_search.emit($event)"></app-search-list>
+            <div *ngIf="year_control" style="width: 100px;" class="d-inline-flex mx-1 mt-1">
+                <component-input [type]="'year'" [input]="year_control" [label]="'year'"></component-input>
+            </div>
+            <div  *ngIf="month_control"class="d-inline-flex mx-1 mt-1" >
+                <component-input [type]="'monthYear'" [input]="month_control" [label]="'month'"></component-input>
+            </div>
+            <div *ngFor="let template of templates" class="d-inline-flex mx-1 mt-1">
+                <ng-container *ngTemplateOutlet="template"></ng-container>
+            </div>
+            <div class="d-inline-flex mx-1 mt-1" *ngIf="isFilterDate">
+                <component-button (click)="openFilterDate()" [tooltip]="'searchFlowDate'" [icon]="'calendar_month'"
+                    [class]="'border border-success btn-outline-success'" [color]="'green'" [type]="'icon'"
+                    [label]="''">calendar_month</component-button>
+            </div>
+            <div class="d-inline-flex mx-1 mt-1" *ngIf="label_btn">
+                <component-button (click)="e_click_btn.emit(true)" [color]="color_btn"
+                    [label]="label_btn"></component-button>
+            </div>
+        </div>
+    </mat-card-header>
+</ng-container>
+<ng-template #header_dialog>
+    <mat-dialog-title>
+        <h2>{{ title| translate }} {{titleEnd}}</h2>
+    </mat-dialog-title>
+</ng-template>

@@ -1,0 +1,47 @@
+<mat-card>
+  <ng-container *ngIf="!loading; else loadingTpl">
+    <component-table
+      [titleList]="'salaryHistory'"
+      [labelSearch]="'searchName'"
+      [lastId]="table.lastId"
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [filterDate]="false"
+      [isFilter]="false"
+      [sendParams]="table.params"
+      (changeData)="getList($event)"
+    >
+      <ng-template #templateCustomizeColumn let-col="col" let-item="item">
+        <ng-container [ngSwitch]="col['field']">
+          <ng-container *ngSwitchCase="'action'">
+            <div class="d-flex justify-content-flex-start" style="gap: 8px">
+                <component-button
+                (e_click)="onProcess(item)"
+                [action]="'edit'"
+                [type]="'icon'"
+                [disabled]="item.payment_status === '1'"
+                ></component-button>
+
+              <component-button
+                (e_click)="onOpenPopupConfirmDelete(item)"
+                [action]="'delete'"
+                [type]="'icon'"
+              ></component-button>
+            </div>
+          </ng-container>
+        </ng-container>
+      </ng-template>
+    </component-table>
+  </ng-container>
+
+  <ng-template #loadingTpl>
+    <component-loading-basic></component-loading-basic>
+  </ng-template>
+</mat-card>
+
+<!-- <component-button
+  (e_click)="onProcess({})"
+  [action]="'add'"
+  [type]="'mat-fab'"
+></component-button> -->

@@ -1,0 +1,26 @@
+<mat-card class="mb-3">
+    <app-header-mat [title]="'staff'"></app-header-mat>
+    <div class="row px-2">
+        <div class="col-md-9 px-2">
+            <mat-chip-list class="custom-chips-inline mr-2 mb-2">
+                <mat-chip style="border: 0.3px solid #ddd;" *ngFor="let item of list_staff"
+                [ngClass]="{'bg-primary':item.leader_id==item.id}">
+                    {{item.name }}
+                    <button matChipRemove (click)="onDelete(item)">
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+            </mat-chip-list>
+        </div>
+        <div class="col-md-3 px-2">
+            <div class="d-flex gap-10">
+                <app-search [type]="'staff'" [label]="'staff'" [code]="staff_select.code" [name]="staff_select.name"
+                    (e_output)="staff_select=$event.item || {}"></app-search>
+
+                <component-button [action]="'add'" [loading]="loadingBtn" (e_click)="insert()"></component-button>
+            </div>
+        </div>
+    </div>
+
+
+</mat-card>

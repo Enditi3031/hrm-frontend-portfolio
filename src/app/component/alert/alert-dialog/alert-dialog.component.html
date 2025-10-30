@@ -1,0 +1,26 @@
+<h1 class="mb-2" mat-dialog-title>
+    <div class="mb-3 d-flex justify-content-between">
+        <div>{{ 'alert' | translate }}</div>
+        <mat-icon class="text-danger">help_outline</mat-icon>
+    </div>
+</h1>
+<mat-dialog-content>
+    <div *ngIf="data.message " class="font-weight-light mb-2">
+        {{ data.message | translate }} 
+        <strong *ngIf="data.params">{{ data.params.name  | translate }}</strong> 
+    </div>
+</mat-dialog-content>
+<div *ngIf="data.labelDate">
+    <component-input [label]="data.labelDate" [input]="date" [type]="'date'"></component-input>
+</div>
+<div *ngIf="data.action==='reject' && !data.hideReason">
+    <component-input [type]="'textarea'" [input]="reason" [label]="'reason_'"></component-input>
+</div>
+
+<mat-dialog-actions>
+    <div class="d-flex align-items-center justify-content-end w-100">
+        <component-button [action]="'close'" (click)="dialogRef.close(false)"></component-button>
+        <component-button *ngIf="data.actionTwo" icon="check" [label]="data.actionTwo.label" [color]="data.actionTwo.colorBtn ? data.actionTwo.colorBtn : 'warn'" (click)="confirmActionTwo()" class="ml-1"></component-button>
+        <component-button *ngIf="!data.hiddenActionOK"icon="check" [label]="data.label?data.label:'ok'" [color]="data.colorBtn ? data.colorBtn : 'warn'" (click)="confirm()" class="ml-1"></component-button>
+    </div>
+</mat-dialog-actions>

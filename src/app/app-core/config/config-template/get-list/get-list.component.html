@@ -1,0 +1,50 @@
+<div class="row px-2">
+    <div class="col-md-3 px-2">
+        <mat-accordion *ngIf="!loading; else Loading">
+            <mat-expansion-panel [expanded]="true" (opened)="panelOpenState = true" (closed)="panelOpenState = false"
+                class="height-content pb-2">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title translate>
+                        group
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="" *ngIf="!loading; else Loading">
+                    <mat-list class="w-100" *ngIf="list_group && list_group.length > 0">
+                        <mat-list-item *ngFor="let row of list_group; let i = index" class="px-2 cursor-pointer"
+                            [ngClass]="{'bg-light': i % 2 == 0,  active: row == group}" (click)="selectItem(row)">
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <div>
+                                    <div matListItemLine class="matListItem  ">{{ row }}</div>
+                                </div>
+                            </div>
+                        </mat-list-item>
+                    </mat-list>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <div class="col-md-9 px-2">
+        <mat-card>
+            <div *ngIf="!loading; else Loading">
+                <component-table [titleList]="'generalSettingTemplate'" [filterDate]="false" [cols]="table.cols"
+                    [data]="table.data" [total]="table.total" [keys]="keys" [sendParams]="table.params"
+                    (changeData)="getList($event)" [lastId]="table.lastId">
+                    <ng-template #templateCustomizeColumn let-col="col" let-item="item">
+                        <div [(ngSwitch)]="col['field']">
+                            <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+                                <component-button (click)="onUpdate(item)" [action]="'edit'"
+                                    [type]="'icon'"></component-button>
+                            </div>
+                        </div>
+                    </ng-template>
+                </component-table>
+            </div>
+        </mat-card>
+    </div>
+</div>
+
+
+<component-button [routerLink]="['../process']" [action]="'add'" [type]="'mat-fab'"></component-button>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

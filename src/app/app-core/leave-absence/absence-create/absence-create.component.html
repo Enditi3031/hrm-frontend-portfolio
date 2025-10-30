@@ -1,0 +1,379 @@
+<form [formGroup]="formGroup" *ngIf="formGroup" class="leave-application-form">
+  <!-- ====== HEADER ====== -->
+  <div class="form-header">
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-calendar-check text-primary fs-4"></i>
+      <h2 class="h4 m-0 fw-semibold" style="font-size: 25px" translate>
+        {{ "leaveApplication" }}
+      </h2>
+    </div>
+  </div>
+
+  <!-- ====== CONTENT ====== -->
+  <div class="form-body">
+    <!-- Thông tin nhân viên -->
+    <div class="info-card" *ngIf="!loading">
+      <div class="info-card-header">
+        <i class="bi bi-person-badge"></i>
+        <span translate>employeeInfo</span>
+      </div>
+      <div class="info-card-body">
+        <div class="row g-3">
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="info-item">
+              <label class="info-label" translate>staffName</label>
+              <div class="info-value">
+                <i class="bi bi-person text-muted"></i>
+                <span>{{ staffInfo.name }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="info-item">
+              <label class="info-label" translate>staffCode</label>
+              <div class="info-value">
+                <i class="bi bi-hash text-muted"></i>
+                <span>{{ staffInfo.code }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="taken-days-badge">
+              <i class="bi bi-calendar-x"></i>
+              <div class="d-flex flex-column">
+                <span class="taken-label"
+                  >{{ "takenDays" | translate }} {{ currentMonth }}:</span
+                >
+                <span class="taken-value"
+                  >{{ takenDays }} <span translate>day</span></span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="remaining-days-badge">
+              <i class="bi bi-calendar-event"></i>
+              <div class="d-flex flex-column">
+                <span class="remaining-label" translate>remainingDaysOff</span>
+                <span class="remaining-value"
+                  >{{ remainingDays }} <span translate>day</span></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form nhập liệu -->
+    <div class="input-section">
+      <div class="section-title">
+        <i class="bi bi-pencil-square"></i>
+        <span translate>leaveDetail</span>
+      </div>
+
+      <div class="form-fields">
+        <!-- Loại nghỉ phép -->
+        <div class="field-group">
+          <app-select-absent
+            [isAddNull]="true"
+            [input]="formGroup.controls['absent_id']"
+          ></app-select-absent>
+        </div>
+
+        <!-- Ngày bắt đầu và số ngày nghỉ -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="field-group">
+              <component-input
+                [input]="formGroup.controls['dayoff_start']"
+                [type]="'date'"
+                [label]="'start_time'"
+              ></component-input>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="field-group">
+              <component-input
+                [input]="formGroup.controls['day_absent']"
+                [type]="'number'"
+                [label]="'day_absent'"
+              ></component-input>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lý do nghỉ -->
+        <div class="field-group">
+          <component-input
+            [input]="formGroup.controls['note']"
+            [type]="'textarea'"
+            [label]="'reason_off'"
+          ></component-input>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ACTIONS ====== -->
+  <div class="form-footer">
+    <component-button
+      [label]="'save'"
+      [icon]="'save'"
+      [color]="'green'"
+      (click)="onSubmit()"
+    ></component-button>
+  </div>
+</form>
+
+<style>
+  .leave-application-form {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.3s ease;
+  }
+
+  /* Header */
+  .form-header {
+    padding: 20px 28px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* Body */
+  .form-body {
+    padding: 15px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Info Card */
+  .info-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+  }
+
+  .info-card-header {
+    padding: 12px 16px 12px 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #000000;
+    font-size: 16px;
+  }
+
+  .info-card-header i {
+    color: #6c757d;
+    font-size: 16px;
+  }
+
+  .info-card-body {
+    padding: 15px 20px;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .info-label {
+    font-size: 13px;
+    color: #6c757d;
+    font-weight: 500;
+    /* text-transform: uppercase; */
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+
+  .info-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2%;
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    font-size: 14px;
+    color: #212529;
+    font-weight: 500;
+    height: 40px;
+    min-width: auto;
+    white-space: nowrap;
+    justify-content: flex-start;
+  }
+
+  .info-value i {
+    font-size: 32px;
+    opacity: 0.6;
+  }
+
+  .info-value span {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Taken Days Badge */
+  .taken-days-badge {
+    display: flex;
+    align-items: center;
+    /* gap: 12px; */
+
+    padding: 16px;
+    padding-left: 10px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border-radius: 6px;
+    height: 61px;
+    width: 197px;
+  }
+
+  .taken-days-badge i {
+    font-size: 32px;
+    opacity: 0.9;
+  }
+
+  .taken-label {
+    font-size: 11px;
+    opacity: 0.95;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+
+  .taken-value {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* Remaining Days Badge */
+  .remaining-days-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(135deg, #3672c6 0%, #2a64b7 100%);
+    color: white;
+    border-radius: 6px;
+    /* box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2); */
+    height: 61px;
+  }
+
+  .remaining-days-badge i {
+    font-size: 32px;
+    opacity: 0.9;
+  }
+
+  .remaining-label {
+    font-size: 11px;
+    opacity: 0.95;
+    /* text-transform: uppercase; */
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+
+  .remaining-value {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* Input Section */
+  .input-section {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .section-title {
+    padding: 12px 16px 12px 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #000000;
+    font-size: 16px;
+  }
+
+  .section-title i {
+    color: #6c757d;
+    font-size: 16px;
+  }
+
+  .form-fields {
+    padding: 18px 20px 0px 20px;
+    display: flex;
+    flex-direction: column;
+    /* gap: 20px; */
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Footer */
+  .form-footer {
+    padding: 15px 28px;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .leave-application-form {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .form-header,
+    .form-body,
+    .form-footer {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .remaining-days-badge,
+    .taken-days-badge {
+      justify-content: center;
+    }
+
+    .form-footer {
+      flex-direction: column-reverse;
+    }
+
+    .form-footer > * {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .info-card-body {
+      padding: 16px;
+    }
+
+    .form-fields {
+      padding: 16px;
+    }
+  }
+</style>

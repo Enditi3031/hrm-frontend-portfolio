@@ -1,0 +1,41 @@
+.production-experience-item {
+    transition: .3s;
+    cursor: pointer;
+}
+
+.production-experience-item:hover {
+    background-color: #fff;
+}
+
+.production-experience-title {
+    line-height: inherit;
+    color: #3f51b5;
+}
+
+.production-experience-item:hover .production-experience-title {
+    transition: .3s;
+    text-decoration: underline;
+}
+
+.production-experience-item:hover .draw-code {
+    color: #3f51b5;
+}
+
+.production-experience-item-active {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #fff;
+    color: #3f51b5;
+}
+
+.production-experience-item-active .production-experience-title {
+    text-decoration: underline;
+}
+
+.content-scroll {
+    max-height: calc(100vh - 60px);
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+}

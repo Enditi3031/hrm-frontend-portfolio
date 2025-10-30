@@ -1,0 +1,30 @@
+<mat-card class="p-0 bg-white" style="border-radius: 0 !important;">
+    <div class="header d-flex bg-light pl-2 pt-2 pr-1 justify-content-between">
+        <section class="example-section te pb-0 ">
+            <mat-checkbox class="example-margin" [disabled]="accountID == 0" (click)="onPermissionsChanged()" [checked]="data['status'] == '1'" color="warn">
+                <span class="" style="font-weight: 500; font-size: 15px;">{{data['name']}}</span>
+            </mat-checkbox>
+        </section>
+        <!-- <mat-icon matListItemIcon>folder</mat-icon> -->
+    </div>
+    <div class="custom-scrollbar" style="height: 140px;overflow: scroll;">
+        <div class="">
+            <mat-accordion>
+                <mat-expansion-panel class="p-0 bg-white" (opened)="panelOpenState = true" (closed)="panelOpenState = false" style="border-radius: 0px !important;" *ngFor="let item of permissions">
+                    <mat-expansion-panel-header class="pl-2 pr-2 mb-1" style="height: 30px !important;">
+                        <div class="d-flex align-items-center   w-100  mt-1">
+                            <mat-icon style="font-size: small; height: 13px; width: fit-content; margin-right: 4px;" [class]="'text-secondary' ">segment</mat-icon>
+                            <small> 
+                                {{item.key_screen | translate}}
+                                <small class="font-italic" [ngClass]="{'text-success': item.authorized?.length, 'text-danger': !item.authorized?.length}" style="font-size: smaller;">{{item.authorized?.length || 0 }} quyền</small>
+                            </small>
+                        </div>
+                    </mat-expansion-panel-header>
+                    <div class="list-permission pl-2 pb-2" style="height: 100% !important; ">
+                        <small class="ml-1" *ngFor="let action of item.authorized;let i = index">{{action | translate}}{{i < item.authorized.length - 1 ? ', ' : '.'}}</small>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+</mat-card>

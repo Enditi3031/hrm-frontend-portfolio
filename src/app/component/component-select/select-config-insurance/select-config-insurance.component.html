@@ -1,0 +1,13 @@
+<div class="component-input">
+    <mat-form-field appearance="outline" class="w-100 ">
+        <mat-label>{{ (label && label !== '' ? label : 'name_config_insurance') | translate }}</mat-label>
+        <mat-select [disabled]="disabled" [formControl]="object" [required]="validator.required">
+            <mat-option *ngFor="let row of dataList" [value]="row.id" (click)="e_output.emit(row)">
+                {{ row.name_insurance | translate}}
+            </mat-option>
+        </mat-select>
+        <mat-error>
+            {{ 'messageRequired' | translate }}
+        </mat-error>
+    </mat-form-field>
+</div>

@@ -1,0 +1,69 @@
+.hover-item:hover {
+    background-color: #ddecf8 !important;
+    // color: #444 !important;
+    &.active:hover {
+        background-color: #3f51b5 !important;
+    }
+}
+
+// .mat-list-item-custom-div {
+//     div {
+//         overflow: hidden;
+//         width: 90%;
+//     }
+//     div.action {
+//         width: 10%;
+//     }
+// }
+.action {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10px;
+}
+
+.matListItem {
+    line-height: initial;
+    &.title {
+        font-weight: 500;
+    }
+    &.line {
+        font-size: small;
+    }
+}
+
+.mat-accordion .mat-expansion-panel-body {
+    overflow: scroll;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    /* Điều chỉnh width của thanh cuộn */
+    border-radius: 8px;
+    /* Điều chỉnh border radius */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    /* Màu nền track của thanh cuộn */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #e0dddd;
+    /* Màu của thanh cuộn */
+    border-radius: 4px;
+    /* Điều chỉnh border radius của thanh cuộn */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #3f51b5;
+    /* Màu của thanh cuộn khi hover */
+}
+
+
+/* Điều chỉnh các thuộc tính khi sử dụng trình duyệt Firefox */
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}

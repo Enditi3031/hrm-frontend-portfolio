@@ -1,0 +1,17 @@
+<div>
+    <h2 class="mb-2">Test Api </h2>
+    <h4 class="mb-1">Biz: {{biz}} </h4>
+    <h4 class="mb-1">Object: {{object}}</h4>
+    <h4>Function: {{functNm}}</h4>
+    <div class="border" style="height: 100px;">
+        <ngx-codemirror #codemirror [options]="codeMirrorOptions" [(ngModel)]="query">
+        </ngx-codemirror>
+    </div>
+    <!-- Đang gửi request -->
+    <button class="btn btn-success w-100 my-3" (click)="send()">gửi</button>
+
+    <div class="border mb-3" style="height: 400px;">
+        <ngx-codemirror #codemirror [options]="codeMirrorOptions" [(ngModel)]="response">
+        </ngx-codemirror>
+    </div>
+</div>

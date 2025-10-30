@@ -1,0 +1,17 @@
+@media print {  
+    @page {
+      size:100mm 50mm;
+    //    / landscape /
+    //   / you can also specify margins here: /
+    //   margin: 25mm;
+    //   margin-right: 45mm; / for compatibility with both A4 and Letter /
+
+    }
+    body {
+        margin: 0;
+        // font-size: calc(16px + 2px);
+        /* Bỏ qua margin mặc định của trình duyệt */
+        padding: 0;
+        /* Bỏ qua padding mặc định của trình duyệt */
+    }
+  }

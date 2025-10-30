@@ -1,0 +1,84 @@
+<div class="bg-white">
+    <h4 class="block">Hướng Dẫn sử dụng</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form [formGroup]="fmInfo" *ngIf="fmInfo">
+                <component-input [input]="fmInfo.controls.o_1" [label]="'Text'" [type]="'text'"></component-input>
+                <component-input [input]="fmInfo.controls.o_2" [label]="'Number'" [type]="'number'"></component-input>
+                <component-input [input]="fmInfo.controls.o_4" [label]="'Date'" [type]="'date'" [minDate]="'20230701'"
+                    [maxDate]="'20230801'"></component-input>
+                <component-input [input]="fmInfo.controls.o_3" [label]="'Phone'" [Type]="'phone'"></component-input>
+                <component-input [input]="fmInfo.controls.o_5" [label]="'Radio'" [type]="'radio'"
+                    [dataList]="[{name: 'a', value: 0 }, {name: 'b', value: 1 }]"></component-input>
+                <component-input [input]="fmInfo.controls.o_6" [label]="'Textarea'"
+                    [type]="'textarea'"></component-input>
+                <component-input [input]="fmInfo.controls.o_7" [label]="'Email'" [type]="'email'"></component-input>
+                <component-input [input]="fmInfo.controls.o_8" [label]="'Select'" [type]="'select'"
+                    [dataList]="[{name: 'a', value: 1},  {name: 'b', value: 2}]"></component-input>
+            </form>
+            <button class="btn btn-success w-100 mt-3" (click)="submit()">gửi</button>
+
+            <div class="w-25 p-3">
+                <!-- <component-button></component-button> -->
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-4">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Biz</mat-label>
+                        <input matInput [(ngModel)]="serviceGetList.biz">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-4">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>object</mat-label>
+                        <input matInput [(ngModel)]="serviceGetList.object">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-4">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>functNm</mat-label>
+                        <input matInput [(ngModel)]="serviceGetList.functNm">
+                    </mat-form-field>
+                </div>
+            </div>
+            <!-- sendParams -->
+            <pre class="bg-light p-0">
+                    sendParams:  {{ log }}
+                </pre>
+
+            <div class="d-flex">
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>JSON</mat-label>
+                    <textarea rows="10" matInput [(ngModel)]="itemJSON" (keyup)="keyup($event)"></textarea>
+
+                </mat-form-field>
+                <div class=" mx-2 d-flex" style="flex-direction: column; gap: 20px;">
+                    <button class="btn btn-success text-nowrap w-100 mt-2" (click)="addJSON()">ADD JSON</button>
+                    <button class="btn btn-success text-nowrap w-100 mt-2" (click)="mapJSON()">Map JSON</button>
+                    <button class="btn btn-success text-nowrap w-100 mt-2" (click)="removeParams()">Remove
+                        params</button>
+                </div>
+
+            </div>
+            <button class="btn btn-success w-100 mt-3" (click)="send()">gửi</button>
+            <div class="p-3 m-3" style="border-radius: 5px; border: 1px solid red;">
+
+                <div [class]="message.err ? 'text-danger' : 'text-success'" class="d-flex flex-column mt-2">Message
+                    result:
+                    <span>1. Message: {{message.message}}</span>
+                    <span>2. params: {{message.params}}</span>
+                    <span>3. data: {{message.data}}</span>
+                    <span>4. err: {{message.err}}</span>
+                </div>
+                <span>Map: {{map}}</span>
+                <button class="btn btn-success w-100 mt-3" [disabled]="loading" (click)="sendTest()">{{loading ?
+                    'Đang loading' : 'Send API test'}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <component-input [Input]="fmInfo.controls.o_1" [label]="'Họ và tên'"></component-input> -->

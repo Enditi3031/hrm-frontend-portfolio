@@ -1,0 +1,43 @@
+<div @notify d-click-outside-close-popup (outsideClick)="e_close.emit(true)"
+    style="position: fixed; top: 0; bottom: 0; right: 0; z-index: 99999999999; width: 50vw; background-color: #fff;">
+    <mat-card style="height: calc(100vh - 10px);" class="p-0 border-0 rounded-0">
+
+        <div class="mt-1 mb-2 p-1" *ngIf="file"
+            style="box-shadow: rgba(37, 37, 37, 0.24) 0px 1px 3px; border-radius: 5px;">
+            <div class="d-flex" *ngIf="file['name']" style="gap: 5px;">
+                <div style="width: 35px;">
+                    <div class="d-flex align-items-center justify-content-start w-100 h-100">
+                        <img  style="width: 35px; height: 35px;" alt="image"
+                         [src]="'null'"   (error)="errorEventLoadImageError($event, file)" />
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+                    <a class="text-file-name" download target="_blank"> {{file['name'] || ''}}
+                    </a>
+                    <div class="d-flex justify-content-between">
+                        <small style="color: #bfc3d6"> {{ 'attachmentFormat' | translate }}: {{ file.extension
+                            }}</small>
+                        <small *ngIf="file['time']" style="color: #bfc3d6"
+                            class="d-flex justify-content-center align-items-center mr-2"> <mat-icon class="icon-clock"
+                                style="font-size: 14px; width: 14px; height: 14px; padding-right: 3px;">schedule</mat-icon>
+                            <span class="pl-1">{{file['time'] || ''}} </span></small>
+                    </div>
+                </div>
+                <div (click)="clickOpenFile(file?.localUrl || '')"
+                class="d-flex alert-secondary justify-content-center align-items-center alert-primary"
+                style="min-width: 30px; padding: 3px 5px; border-radius: 5px; cursor: pointer;" mat-flat-button>
+                <mat-icon>switch_access_shortcut</mat-icon>
+
+            </div>
+                <div *ngIf="!file.localUrl" (click)="downloadFile()"
+                    class="d-flex alert-secondary justify-content-center align-items-center alert-primary"
+                    style="min-width: 30px; padding: 3px 5px; border-radius: 5px; cursor: pointer;" mat-flat-button>
+                    <mat-icon>download</mat-icon>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="w-100 h-100  " style="min-height: 500px;" #file_element></div>
+    </mat-card>
+</div>

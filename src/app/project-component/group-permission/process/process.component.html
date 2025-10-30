@@ -1,0 +1,27 @@
+<div *ngIf="!loading; else Loading">
+    <form [formGroup]="fm" *ngIf="fm">
+        <mat-card-content>
+            <h2>
+                {{ id > 0 ? ("updateInfo" | translate) : ("add_new" | translate) }} {{ "permissionGroup" | translate }}
+            </h2>
+            <div class="row px-2">
+                <div class="col-md-12" *ngIf="permission_level == '1'">
+                    <component-input [disabled]="id > 0" [input]="fm.controls.group_level" [type]="'select'" [dataList]="group_levels" [label]="'type'"></component-input>
+                </div>
+                <div class="col-md-12">
+                    <component-input [input]="fm.controls.code" [label]="'code'" [type]=""></component-input>
+                </div>
+                <div class="col-md-12">
+                    <component-input [input]="fm.controls.name" [label]="'name'" [type]=""></component-input>
+                </div>
+                <div class="px-2 col-12 d-flex justify-content-end align-items-center" style="gap: 8px">
+                    <component-button (e_click)="dialogRef.close()" [label]="'close'" [icon]="''" [color]="''"></component-button>
+                    <component-button color="success" [loading]="processFlag" [disabled]="fm.invalid" (click)="process()" type="" action="save"></component-button>
+                </div>
+            </div>
+        </mat-card-content>
+    </form>
+</div>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

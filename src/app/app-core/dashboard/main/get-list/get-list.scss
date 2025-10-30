@@ -1,0 +1,365 @@
+$ceo-color: #ef4444;
+$department-color: #3b82f6;
+$position-color: #10b981;
+$border-color: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.1);
+$background-color: #ffffff;
+$legend-bg: #ffffff;
+$text-color: #1f2937;
+
+.org-chart-wrapper {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.org-chart-container {
+  width: 100%;
+  height: 590px;
+  background-color: $background-color;
+  border-radius: 8px;
+  box-shadow: 0px 0px 0px 1px $shadow-color, 2px 2px 4px -1px $shadow-color;
+  margin: 10px 0 20px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: auto;
+  white-space: nowrap;
+  font-family: Roboto, Helvetica Neue, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+.org-chart-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.org-chart-container::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.org-chart-container::-webkit-scrollbar-thumb:hover {
+  background-color: #b9b6b6;
+}
+
+.connection-lines {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100%;
+  width: 1300px;
+  height: 400px;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center;
+  overflow: visible;
+}
+
+.nodes-container {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100%;
+  width: 1300px;
+  height: 400px;
+  z-index: 10;
+  transform-origin: center;
+}
+
+// Responsive scaling
+@media (max-width: 1400px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  .connection-lines line {
+    stroke-width: 2.4;
+  }
+}
+
+@media (max-width: 1300px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  .connection-lines line {
+    stroke-width: 2.8;
+  }
+}
+
+@media (max-width: 1100px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  .connection-lines line {
+    stroke-width: 3.2;
+  }
+}
+
+@media (max-width: 1000px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  .connection-lines line {
+    stroke-width: 3.8;
+  }
+}
+
+@media (max-width: 850px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  .connection-lines line {
+    stroke-width: 4.5;
+  }
+}
+
+@media (max-width: 768px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  .connection-lines line {
+    stroke-width: 5;
+  }
+
+  .org-chart-container {
+    height: 100vh;
+    overflow-x: auto;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .connection-lines,
+  .nodes-container {
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  .connection-lines line {
+    stroke-width: 5.5;
+  }
+}
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px $shadow-color, 0 2px 4px -1px $shadow-color;
+  border: 2px solid $border-color;
+  min-width: 120px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  outline: none;
+
+  &:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 10px 15px -3px $shadow-color, 0 4px 6px -2px $shadow-color;
+  }
+
+  &:active {
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+
+  &:focus {
+    outline: 3px solid #4f46e5;
+    outline-offset: 2px;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #4f46e5;
+    outline-offset: 2px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.level-0 {
+  background-color: $ceo-color;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  width: 135px;
+  height: 60px;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background-color: darken($ceo-color, 10%);
+  }
+}
+
+.level-1 {
+  background-color: $department-color;
+  color: white;
+  font-size: 14px;
+  width: 150px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background-color: darken($department-color, 10%);
+  }
+}
+
+.level-2 {
+  background-color: $position-color;
+  color: white;
+  font-size: 14px;
+  width: 125px;
+  height: 55px;
+  padding: 10px 14px;
+  margin-left: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background-color: darken($position-color, 10%);
+  }
+}
+.legend {
+  position: absolute;
+  top: 2px;
+  left: 0px;
+  background-color: $legend-bg;
+  padding: 16px;
+  z-index: 20;
+  min-width: 180px;
+
+  .legend-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: $text-color;
+  }
+
+  .legend-items {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: $text-color;
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.level-0-color {
+  background-color: $ceo-color;
+}
+
+.level-1-color {
+  background-color: $department-color;
+}
+
+.level-2-color {
+  background-color: $position-color;
+}
+
+.positions-cell {
+  max-width: 300px;
+  word-wrap: break-word;
+  white-space: normal;
+  line-height: 1.5;
+
+  .text-muted {
+    color: #9e9e9e;
+    font-style: italic;
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.node {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.level-0 {
+  animation-delay: 0.1s;
+}
+
+.level-1 {
+  animation-delay: 0.3s;
+}
+
+.level-2 {
+  animation-delay: 0.5s;
+}
+
+// Mobile responsive for legend
+@media (max-width: 768px) {
+  .legend {
+    top: 10px;
+    left: 10px;
+    padding: 12px;
+    min-width: 160px;
+
+    .legend-title {
+      font-size: 14px;
+    }
+
+    .legend-item {
+      font-size: 12px;
+
+      .legend-color {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+
+  .node {
+    font-size: 12px;
+    min-width: 100px;
+    padding: 8px 12px;
+  }
+
+  .level-0 {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  .level-2 {
+    font-size: 11px;
+    min-width: 90px;
+    padding: 8px 10px;
+  }
+}

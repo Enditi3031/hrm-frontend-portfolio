@@ -1,0 +1,30 @@
+.border-printed-form {
+    border: 3px solid #bbb;
+}
+
+.active-language {
+    border-color: red !important;
+    opacity: 1;
+    border-radius: 3px;
+}
+
+
+/* CSS cho mẫu in */
+
+@media print {
+    /* Định dạng kích thước giấy */
+    @page {
+        size: A4;
+        /* Kích thước giấy A4 */
+        padding: 2.5cm 2cm 2.5cm 2cm;
+        /* Lề trên dưới là 2.5cm và lề trái phải là 2cm */
+    }
+    /* Định dạng nội dung khi in */
+    body {
+        margin: 0;
+        font-size: calc(16px + 2px);
+        /* Bỏ qua margin mặc định của trình duyệt */
+        padding: 0;
+        /* Bỏ qua padding mặc định của trình duyệt */
+    }
+}

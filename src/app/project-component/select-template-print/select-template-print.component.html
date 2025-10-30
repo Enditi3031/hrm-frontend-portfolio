@@ -1,0 +1,18 @@
+<div class="component-input">
+    <mat-form-field appearance="outline" class="w-100 ">
+        <!-- <mat-label translate>templatePrint</mat-label> -->
+        <mat-select  [disabled]="disabled" [formControl]="object" [required]="validator.required" style="min-width: 100px;">
+            <mat-option *ngFor="let row of dataList" [value]="row.id" (click)="clickSelect(row)">
+               {{row.name}}
+            </mat-option>
+        </mat-select>
+        <mat-error>
+            {{ 'messageRequired' | translate}}
+        </mat-error>
+    </mat-form-field>
+</div>
+<style>
+    mat-select:disabled {
+  color: #000000;
+}
+</style>

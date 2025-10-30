@@ -1,0 +1,93 @@
+<form [formGroup]="FormGroup" *ngIf="FormGroup">
+  <div mat-dialog-title>
+    <h2 translate>
+      {{ data?.id ? "updateLeaveRemain" : "addLeaveRemain" }}
+    </h2>
+  </div>
+
+  <div mat-dialog-content class="mt-3">
+    <div class="py-2">
+      <div class="row">
+        <div class="col-md-6">
+          <!-- Nhân viên -->
+          <component-select-hrm-staff-id
+            [isAddNull]="true"
+            [input]="FormGroup.controls['staff_id']"
+            [label]="'staff'">
+          </component-select-hrm-staff-id>
+        </div>
+        <div class="col-md-6">
+          <!-- Ngày -->
+          <component-input
+            [input]="FormGroup.controls['date']"
+            [type]="'date'"
+            [label]="'date'"
+            [disabled]="true"
+            >
+          </component-input>
+        </div>
+      </div>
+
+      <div class="row mt-2">
+        <div class="col-md-6">
+          <!-- Tổng số ngày nghỉ -->
+          <component-input
+            [input]="FormGroup.controls['total_days']"
+            [type]="'number'"
+            [label]="'total_days'">
+          </component-input>
+        </div>
+        <div class="col-md-6">
+          <!-- Số ngày đã dùng -->
+          <component-input
+            [input]="FormGroup.controls['used_days']"
+            [type]="'number'"
+            [label]="'used_days'"
+            [disabled]="true"
+            >
+          </component-input>
+        </div>
+      </div>
+
+      <div class="row mt-2">
+        <div class="col-md-6">
+          <!-- Số ngày còn lại -->
+          <component-input
+            [input]="FormGroup.controls['remaining_days']"
+            [type]="'number'"
+            [label]="'remaining_days'"
+            [disabled]="true"
+            >
+          </component-input>
+        </div>
+        <div class="col-md-6">
+          <!-- Số ngày được chuyển tiếp -->
+          <component-input
+            [input]="FormGroup.controls['carry_forward_days']"
+            [type]="'number'"
+            [label]="'carry_forward_days'">
+          </component-input>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions>
+    <div class="d-flex justify-content-end align-items-center w-100" style="gap: 8px;">
+      <div class="mx-2">
+        <component-button
+          (e_click)="dialogRef.close(false)"
+          [label]="'close'">
+        </component-button>
+      </div>
+      <component-button
+        [disabled]="!FormGroup.valid"
+        [loading]="loadingBtn"
+        [label]="'save'"
+        [icon]="'save'"
+        [color]="'green'"
+        (click)="onSubmit()">
+      </component-button>
+    </div>
+  </div>
+</form>

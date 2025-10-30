@@ -1,0 +1,320 @@
+<div class="" *ngIf="object">
+  <div [class]="isOutline ? 'component-input ' : 'component-input_no_outline '" [ngSwitch]="type"
+    style="position: relative">
+    <div *ngSwitchDefault>
+      <mat-form-field [appearance]="isOutline ? 'outline' : ''" [class]="'w-100 ' + class"
+        [matTooltip]="tooltipLabel ? (label | translate) : ''">
+        <small class="text-nowrap alert-primary px-1" *ngIf="hin" style="position: absolute; top: -18px; left: -10px">
+          <mat-hin translate>{{ hin }}</mat-hin>
+        </small>
+        <p *ngIf="!isFocus && labelCodeAuto && !object.value" style="
+            background-color: #fff;
+            position: absolute;
+            top: -5px;
+            left: 0;
+            font-size: 10px;
+            padding: 0 2px;
+          ">
+          {{ label | translate }}
+        </p>
+        <mat-label>{{
+          labelCodeAuto && !isFocus && !object.value
+          ? (labelCodeAuto | translate)
+          : (label | translate)
+          }}
+          {{ hinLabel ? "(" + (hinLabel | translate) + ")" : "" }}</mat-label>
+        <span matPrefix style="position: absolute" *ngIf="symbolLeft" class="mx-1">{{ symbolLeft }}&nbsp;</span>
+        <input (keydown.enter)="onPressEnter()" [disabled]="disabled" autocomplete="nope" matInput
+          [type]="hidePassword ? 'text' : type" [id]="id" [placeholder]="placeholder | translate" #searchInputElement
+          d-input-scan [qr]="qr" (e_data_scan)="changeDataScan($event)" (focus)="focusIn()" (focusout)="focusOut()"
+          [formControl]="object" [required]="validator.required" />
+        <div matSuffix *ngIf="
+            icon_suffix ||
+            type === 'email' ||
+            type === 'phone' ||
+            type === 'password' ||
+            qr
+          " (click)="e_click_icon.emit(true)">
+          <mat-icon *ngIf="qr" [color]="'warn'" [tooltip]="'canQR'">qr_code_scanner</mat-icon>
+          <mat-icon *ngIf="type === 'email'">email</mat-icon>
+          <mat-icon *ngIf="type === 'phone'">phone</mat-icon>
+          <mat-icon *ngIf="icon_suffix">{{ icon_suffix }}</mat-icon>
+          <mat-icon style="cursor: pointer" *ngIf="type === 'password'" (click)="hidePassword = !hidePassword">
+            {{ hidePassword ? "visibility" : "visibility_off" }}
+          </mat-icon>
+        </div>
+        <mat-hint align="start" *ngIf="descriptionLeft">{{
+          descriptionLeft | translate
+          }}</mat-hint>
+        <mat-hint align="end" *ngIf="descriptionRight">
+          {{ descriptionRight | translate }}</mat-hint>
+        <small class="text-nowrap alert-danger px-1" *ngIf="contentError"
+          style="position: absolute; bottom: -15px; left: -10px">
+          <mat-hin translate>{{ contentError }}</mat-hin>
+        </small>
+        <mat-error>
+          {{ (type === "email" ? "isNotEmail" : messageError) | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'password-random'">
+      <mat-form-field appearance="outline" [class]="'w-100 ' + class">
+        <div matTextPrefix [matTooltip]="'randomPassword' | translate" style="cursor: pointer">
+          <mat-icon (click)="randomPassword()">sync</mat-icon>
+        </div>
+        <small class="text-nowrap alert-primary px-1" *ngIf="hin" style="position: absolute; top: -18px; left: -10px">
+          <mat-hin translate>{{ hin }}</mat-hin>
+        </small>
+        <mat-label translate>{{ "&emsp;" + "&emsp;" + label }}</mat-label>
+        <input (keydown.enter)="$event.preventDefault()" [disabled]="disabled" autocomplete="nope" matInput
+          [style.padding-left]="'5px'" [type]="hidePassword ? 'text' : 'password'" [placeholder]="placeholder | translate"
+          [formControl]="object" [required]="validator.required" />
+        <div matSuffix>
+          <mat-icon style="cursor: pointer" (click)="hidePassword = !hidePassword">
+            {{ hidePassword ? "visibility" : "visibility_off" }}
+          </mat-icon>
+        </div>
+        <mat-hint align="start" *ngIf="descriptionLeft">{{
+          descriptionLeft | translate
+          }}</mat-hint>
+        <mat-hint align="end" *ngIf="descriptionRight">
+          {{ descriptionRight | translate }}</mat-hint>
+        <mat-error> {{ "messageRequired" | translate }} </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'textarea'">
+      <mat-form-field [class]="'w-100 ' + class" appearance="outline">
+        <mat-label>{{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}</mat-label>
+        <textarea [disabled]="disabled" [required]="validator.required" [rows]="textareaRows" matInput [type]="type"
+          [placeholder]="placeholder" [formControl]="object">
+        </textarea>
+        <mat-error>
+          {{ "messageRequired" | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'number'">
+      <mat-form-field appearance="outline" [class]="'w-100 ' + class">
+        <mat-label translate>{{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}</mat-label>
+        <input [required]="validator.required" (keydown.enter)="$event.preventDefault()" (focus)="focusInput($event)"
+          d-input-number [disabled]="disabled" [formControl]="object" matInput #searchInputElement
+          [placeholder]="placeholder" [ngModelOptions]="{ standalone: true }" class="text-right" />
+        <mat-error>
+          <ng-container *ngIf="object?.errors?.max; else error_min_element">
+            {{ "messageMax" | translate }}
+          </ng-container>
+          <ng-template #error_min_element>
+            <ng-container *ngIf="object?.errors?.min; else error_required_element">
+              {{ "messageMin" | translate }}
+            </ng-container>
+
+            <ng-template #error_required_element>
+              <ng-container>
+                {{ "messageRequired" | translate }}
+              </ng-container>
+            </ng-template>
+          </ng-template>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'quantity'">
+      <mat-form-field [appearance]="isOutline ? 'outline' : ''" [class]="'w-100 ' + class">
+        <mat-label>{{ label | translate }}
+          {{ hinLabel ? "(" + (hinLabel | translate) + ")" : "" }}</mat-label>
+        <input [required]="validator.required" (keydown.enter)="$event.preventDefault()" (focusout)="focusOut()"
+          (focus)="focusInput($event)" d-input-currency [maximumFractionDigits]="maximumFractionDigits"
+          #searchInputElement [disabled]="disabled" [value]="value_input_detected" class="text-right" matInput
+          [placeholder]="placeholder" (e_money)="changeMoney($event)" />
+        <mat-error>
+          {{ "messageRequired" | translate }}
+        </mat-error>
+        <span class="mx-1">{{ symbol }}</span>
+
+        <div matSuffix *ngIf="icon_suffix" (click)="e_click_icon.emit(true)" style="cursor: pointer">
+          <mat-icon class="text-info" *ngIf="icon_suffix">{{
+            icon_suffix
+            }}</mat-icon>
+        </div>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'currency'" class="position:relative">
+      <mat-form-field [appearance]="isOutline ? 'outline' : ''" [class]="'w-100 ' + class">
+        <mat-label>{{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}</mat-label>
+        <input [symbol]="symbol" [required]="validator.required" (keydown.enter)="$event.preventDefault()"
+          (focusout)="focusOut()" (focus)="focusInput($event)" d-input-currency
+          [maximumFractionDigits]="maximumFractionDigits" [disabled]="disabled" [value]="value_input_detected"
+          [currencyCode]="code" class="text-right" matInput [placeholder]="placeholder"
+          (e_money)="changeMoney($event)" />
+        <mat-error>
+          {{ "messageRequired" | translate }}
+        </mat-error>
+        <span style="position: absolute" class="mx-1">{{ symbol }}</span>
+        <div matSuffix *ngIf="icon_suffix" (click)="e_click_icon.emit(true)" style="cursor: pointer">
+          <mat-icon class="text-info" *ngIf="icon_suffix">{{
+            icon_suffix
+            }}</mat-icon>
+        </div>
+      </mat-form-field>
+      <p *ngIf="currencyForm" style="position: absolute; top: 8px; left: 10px">
+        {{ formatPrice(currencyForm.value, currencyForm.code) }}
+        <span>{{ currencyForm.symbol }}</span>
+      </p>
+    </div>
+    <div *ngSwitchCase="'date'">
+      <mat-form-field [appearance]="isOutline ? 'outline' : ''" [class]="'w-100 ' + class">
+        <mat-label>{{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}</mat-label>
+        <input (keydown.enter)="$event.preventDefault()" [required]="validator.required" [disabled]="disabled" matInput
+          [min]="minDate" [max]="maxDate" [placeholder]="placeholder" [matDatepicker]="picker" [(ngModel)]="date"
+          [ngModelOptions]="{ standalone: true }" (keyup)="keyUpInputDate($event)" (blur)="focusoutInputDate()"
+          (dateChange)="changeDate($event.value, 'change')" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error>
+          {{ "messageRequiredDate" | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'year'">
+      <app-year [input]="object" [label]="label" [hinLabel]="hinLabel" [isOutline]="isOutline"
+        [class]="class"></app-year>
+    </div>
+
+    <div *ngSwitchCase="'monthYear'">
+      <app-month [input]="object" [label]="label" [hinLabel]="hinLabel" [isOutline]="isOutline"
+        [class]="class"></app-month>
+    </div>
+
+    <!-- Case 'datetime': Sử dụng input type="datetime-local" để chọn ngày giờ -->
+    <div *ngSwitchCase="'datetime'">
+      <mat-form-field appearance="outline" [class]="'w-100 custom-datetime-field ' + class">
+        <mat-label>
+          {{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}
+        </mat-label>
+        <input [required]="validator.required" [disabled]="disabled" matInput type="datetime-local"
+          [placeholder]="placeholder || 'Chọn ngày giờ'" [value]="datetimeValue" (change)="changeDatetime($event)"
+          (focus)="focusIn()" (focusout)="focusOut()" [min]="minDatetime" [max]="maxDatetime" step="1" style="
+            transform: translateY(26%);
+          " />
+        <mat-error>
+          {{ "messageRequiredDate" | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div *ngSwitchCase="'time'">
+      <mat-form-field appearance="outline" [class]="'w-100 ' + class">
+        <mat-label>{{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}</mat-label>
+        <input [required]="validator.required" [disabled]="" matInput [value]="'               '" />
+        <mat-error>
+          {{ "messageRequiredDate" | translate }}
+        </mat-error>
+      </mat-form-field>
+      <div style="
+          position: absolute;
+          left: 5px;
+          right: 5px;
+          bottom: 20px;
+          background-color: rgba(255, 255, 255, 0.5);
+        ">
+        <input type="time" [disabled]="disabled" #dateTimeInput style="
+            padding: 0 5px;
+            outline: none;
+            width: 100%;
+            height: 100%;
+            border: 0;
+          " [(ngModel)]="time" (input)="changeTime($event)" (focus)="focusDateTime(mat_focused, true)"
+          (focusout)="focusDateTime(mat_focused, false)" value="18:30" />
+      </div>
+    </div>
+    <div *ngSwitchCase="'select'">
+      <mat-form-field appearance="outline" [class]="'w-100 ' + class">
+        <mat-label>{{ label | translate }}</mat-label>
+        <mat-select (selectionChange)="changeValue($event.value)" [formControl]="object" [required]="validator.required"
+          [disabled]="disabled">
+          <mat-option *ngFor="let row of dataList" [value]="row.value">
+            <span *ngIf="isTranslate == true; else no_isTranslate">
+              {{ row.name | translate }}</span>
+            <ng-template #no_isTranslate>{{ row.name }}</ng-template>
+          </mat-option>
+        </mat-select>
+        <mat-error>
+          {{ "messageRequired" | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'select-checkbox'">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ label | translate }}</mat-label>
+        <mat-select [formControl]="object" multiple [required]="validator.required" [disabled]="disabled">
+          <mat-option *ngFor="let row of dataList" [value]="row.value">
+            <span *ngIf="isTranslate == true; else no_isTranslate">
+              {{ row.name | translate }}</span>
+            <ng-template #no_isTranslate>{{ row.name }}</ng-template>
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'color'">
+      <mat-form-field appearance="outline" [class]="'w-100 ' + class">
+        <mat-label>
+          {{ label | translate }}
+          {{ hinLabel ? "(" + hinLabel + ")" : "" }}
+        </mat-label>
+        <input type="color" matInput [formControl]="object" [disabled]="disabled" [required]="validator.required"
+          (change)="changeValue($event.target.value)" />
+        <mat-error>
+          {{ "messageRequired" | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div *ngSwitchCase="'radio'" class="mb-3 d-flex align-items-center">
+      <div class="mb-2 mr-3" *ngIf="label">
+        {{ label | translate }}
+        <span style="color: red" *ngIf="validator.required">*</span>
+      </div>
+      <mat-radio-group [formControl]="object">
+        <mat-radio-button [color]="color" *ngFor="let item of dataList; let i = index" [value]="item.value"
+          class="mr-2">
+          <span translate>{{ item.name }}</span>
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div *ngSwitchCase="'checkbox'">
+      <mat-checkbox [color]="color" [disabled]="disabled" [formControl]="object" class="example-margin">{{ label |
+        translate }}
+      </mat-checkbox>
+    </div>
+    <div *ngSwitchCase="'slideToggle'">
+      <mat-slide-toggle class="example-margin" [color]="color" [checked]="checked" [disabled]="disabled"
+        [formControl]="object">
+      </mat-slide-toggle>
+      <span style="word-break: break-word"> {{ label | translate }}</span>
+    </div>
+    <div *ngSwitchCase="'file'">
+      <div [class]="
+          'border file rounded py-1 px-2 d-flex justify-content-between mb-3 ' +
+          class
+        " style="height: 35px; overflow: hidden">
+        <small class="mb-2" translate>{{ label }}</small>
+        <div style="overflow: hidden" class="d-flex align-items-center justify-content-between">
+          <a class="text-primary w-100" style="
+              cursor: pointer;
+              text-decoration: underline;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              overflow: hidden;
+            " (click)="clickOpenFile()">
+            {{ file?.name || "" }}
+          </a>
+        </div>
+      </div>
+      <input [disabled]="disabled" type="file" (change)="object._onchange($event)" />
+    </div>
+  </div>
+</div>

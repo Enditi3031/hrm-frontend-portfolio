@@ -1,0 +1,26 @@
+<mat-card class=" pt-2">
+    <div *ngIf="!loading; else Loading">
+        <component-table [titleList]="'usersInGroup'" [stickyBottom]="''" [cols]="table.cols" [data]="table.data" (e_click_add)="handleShowAddUserToGroupDialog($event)" [btnAdd]="{label: 'add', icon:'add', color:'primary', disabled: selectingGroupId == 0}" [total]="table.total"
+            [lastId]="table.lastId" [sendParams]="params" (changeData)="getList($event)" [filterDate]="false" [footer]="true">
+            <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                <div [(ngSwitch)]="col['field']">
+                    <div *ngSwitchCase="'user_level'">
+                        <div *ngIf="item[keys.user_level] === '0'">{{ 'corporation' | translate}}</div>
+                        <div *ngIf="item[keys.user_level] === '1'">{{ 'memberCompany' | translate}}</div>
+                        <div *ngIf="item[keys.user_level] === '2'">{{ 'branchCompany' | translate}}</div>
+                        <div *ngIf="item[keys.user_level] === '3'">{{ 'agency' | translate}}</div>
+                        <div *ngIf="item[keys.user_level] === '4'">{{ 'farmer' | translate}}</div>
+                    </div>
+
+                    <div *ngSwitchCase="'action'" class="d-flex justify-content-center" style="gap: 8px">
+                        <component-button (e_click)="clickDelete(item,index)" [action]="'delete'" type="icon"></component-button>
+                    </div>
+                </div>
+            </ng-template>
+        </component-table>
+    </div>
+</mat-card>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

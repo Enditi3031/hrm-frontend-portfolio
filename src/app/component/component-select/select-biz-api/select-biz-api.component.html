@@ -1,0 +1,13 @@
+<div class="component-input">
+    <mat-form-field appearance="outline" class="w-100 ">
+        <mat-label translate>Biz</mat-label>
+        <mat-select [disabled]="disabled" [formControl]="object" [required]="validator.required" style="min-width: 100px;">
+            <mat-option *ngFor="let row of data_list" [value]="row.biz" (click)="e_output.emit(row)">
+                {{row.biz}}
+            </mat-option>
+        </mat-select>
+        <mat-error>
+            {{ 'messageRequired' | translate}}
+        </mat-error>
+    </mat-form-field>
+</div>

@@ -1,0 +1,91 @@
+::ng-deep {
+    .cal-header {
+        // background-color: var(--color-primary);
+        color: white;
+        position: sticky;
+        top: 0;
+
+        .cal-cell {
+            background-color: var(--color-primary);
+            color: white;
+            border-right: 0.5px solid white;
+            border-left: 0.5px solid white;
+
+            &:hover {
+                color: rgb(49, 48, 48);
+            }
+        }
+    }
+    & mwl-calendar-month-cell {
+        width: 90px !important;
+        height: 100px !important;
+    }
+}
+
+// @import "src/styles/mixins";
+.btn-group {
+    height: 38px;
+}
+
+.cal-day-number {
+    font-size: 18px;
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    z-index: 9;
+}
+
+::ng-deep .cal-day-cell.cal-today .cal-day-number {
+    font-size: 18px !important;
+}
+
+.cell {
+    &-title {
+        padding: 0 5px;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        display: flow;
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        .workshift &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0px;
+            width: 2px;
+            height: 2px;
+            background-color: green;
+        }
+    }
+
+    .cal-cell-row.cell-active {
+        .cal-day-number {
+            color: #000000 !important;
+        }
+    }
+    &:hover .action {
+        visibility: visible;
+    }
+
+    .action {
+        position: absolute;
+        bottom: 1px;
+        right: 2px;
+        z-index: 9;
+        visibility: hidden;
+        display: flex;
+        // background-color: #060404;
+    }
+    &_off {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        background-color: transparent;
+    }
+    &-work {
+        z-index: 9;
+    }
+}

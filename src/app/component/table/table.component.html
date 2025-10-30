@@ -1,0 +1,690 @@
+<div class="table-body" [ngClass]="hiddenSticky ? 'hidden-sticky-table' : ''">
+  <div
+    class="d-flex justify-content-between align-items-end mb-3"
+    *ngIf="header"
+  >
+    <div class="">
+      <div
+        class="mb-0 d-flex"
+        style="gap: 10px; align-items: center"
+        *ngIf="titleShow"
+      >
+        <h2 *ngIf="!titleLink" class="mb-0">
+          {{ titleList | translate }}
+          <span *ngIf="titleListAfter !== ''">
+            {{ titleListAfter | translate }}
+          </span>
+        </h2>
+        <h2
+          (click)="clickOpenWindowLinkTitle()"
+          *ngIf="titleLink"
+          class="mb-0"
+          style="
+            text-decoration-line: underline;
+            cursor: pointer;
+            color: #004288;
+          "
+        >
+          {{ titleList | translate }}
+        </h2>
+      </div>
+
+      <div *ngIf="filterDate && titleShow">
+        <span *ngIf="!filterYear">
+          {{ "fromDate" | translate }} {{ filter.date.start }}
+          {{ ("to" | translate).toLocaleLowerCase() }}
+          {{ filter.date.end }}
+        </span>
+        <span *ngIf="filterYear">
+          {{ "year" | translate }}
+          {{ sendParams.year || sendParams.type_year || "----" }}
+        </span>
+      </div>
+      <small>{{ subTitle | translate }}</small>
+    </div>
+
+    <div class="action d-flex align-items-center">
+      <div class="d-inline-flex mr-2" *ngIf="search">
+        <mat-form-field
+          style="height: 42px"
+          [matTooltip]="labelSearch | translate"
+        >
+          <mat-label translate>{{ labelSearch }}</mat-label>
+          <input
+            d-debounce-time-key-search-input
+            matInput
+            autocomplete="off"
+            matInput
+            [value]="table.valueSearch"
+            (paste)="keyUpEventFilter($event)"
+            (keyup)="keyUpEventFilter($event)"
+          />
+        </mat-form-field>
+      </div>
+      <div class="mr-2" *ngFor="let template of templates">
+        <ng-container *ngTemplateOutlet="template"></ng-container>
+      </div>
+
+      <div class="d-inline-flex mx-1" *ngIf="isShowHiddenTypeCurrency">
+        <div class="d-flex" style="gap: 10px">
+          <mat-checkbox
+            [color]="'primary'"
+            [checked]="isCheckedJPY"
+            (change)="isCheckedJPY = $event.checked"
+          >
+            {{ CurrencyCode.jpy }}</mat-checkbox
+          >
+
+          <mat-checkbox
+            [color]="'primary'"
+            [checked]="isCheckedVND"
+            (change)="isCheckedVND = $event.checked"
+          >
+            {{ CurrencyCode.vnd }}</mat-checkbox
+          >
+
+          <mat-checkbox
+            [color]="'primary'"
+            [checked]="isCheckedUSD"
+            (change)="isCheckedUSD = $event.checked"
+          >
+            {{ CurrencyCode.usd }}</mat-checkbox
+          >
+        </div>
+      </div>
+
+      <div
+        class="d-inline-flex mx-1"
+        *ngIf="btnAdd.label"
+        [ngClass]="{ 'mb-1': btnAdd.type === 'icon' }"
+      >
+        <component-button
+          (e_click)="e_click_add.emit(table.data)"
+          [color]="btnAdd.color"
+          [loading]="btnAdd.loading"
+          [disabled]="btnAdd.disabled"
+          [label]="btnAdd.label"
+          [type]="btnAdd.type"
+          [icon]="btnAdd.icon"
+          [numberMatBadge]="btnAdd.bage"
+        ></component-button>
+      </div>
+
+      <div class="d-inline-flex mx-1 mb-1" *ngIf="isBtnPrint">
+        <component-button
+          (e_click)="e_click_print.emit({ data: table.data.filteredData })"
+          [color]="'green'"
+          [label]="'print'"
+          [type]="'icon'"
+          [icon]="'print'"
+        ></component-button>
+      </div>
+
+      <div class="d-inline-flex mx-1" *ngIf="btnImport.label">
+        <component-button
+          (e_click)="e_click_import.emit(true)"
+          [color]="btnImport.color"
+          [loading]="btnImport.loading"
+          [disabled]="btnImport.disabled"
+          [label]="btnImport.label"
+          [icon]="btnImport.icon"
+          [numberMatBadge]="btnImport.bage"
+        ></component-button>
+      </div>
+      <div class="d-inline-flex mx-1 mb-1" *ngIf="templatefilterElement">
+        <component-button
+          (click)="showTemplatefilter()"
+          [tooltip]="'filterData'"
+          [icon]="
+            templatefilterElement.style.display === 'none'
+              ? 'filter_alt'
+              : 'filter_alt_off'
+          "
+          [class]="'border border-success btn-outline-success'"
+          [color]="'green'"
+          [type]="'icon'"
+          [label]="''"
+          >filter_alt</component-button
+        >
+      </div>
+      <div class="d-inline-flex mx-1 mb-1">
+        <component-button
+          (click)="excel.export()"
+          [tooltip]="'exportExcel'"
+          [icon]="'download'"
+          [class]="'border border-success btn-outline-success'"
+          [color]="'green'"
+          [type]="'icon'"
+          [label]="'exportExcel'"
+          >download</component-button
+        >
+      </div>
+      <div class="d-inline-flex mx-1 mb-1" *ngIf="filterDate">
+        <component-button
+          (click)="filter.dialog()"
+          [tooltip]="'searchFlowDate'"
+          [icon]="'calendar_month'"
+          [class]="'border border-success btn-outline-success'"
+          [color]="'green'"
+          [type]="'icon'"
+          [label]="''"
+          >calendar_month</component-button
+        >
+      </div>
+      <div class="d-inline-flex mx-1 mb-1">
+        <div>
+          <component-button
+            [tooltip]="'showCol'"
+            (e_click)="isShowSetupCol = !isShowSetupCol"
+            [type]="'icon'"
+            [action]="'action'"
+          ></component-button>
+        </div>
+        <div
+          d-click-outside-close-popup
+          (outsideClick)="isShowSetupCol = false"
+          *ngIf="isShowSetupCol"
+          class="d-flex alert-light border item-col"
+        >
+          <div *ngFor="let c of table.cols">
+            <mat-checkbox [color]="'primary'" [(ngModel)]="c.show"
+              >{{ c.title | translate }}
+              {{
+                !c.hinTitle ? "" : " (" + (c.hinTitle | translate) + ")"
+              }}</mat-checkbox
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-2 mb-2">
+    <ng-container *ngTemplateOutlet="templateBottomHeader"> </ng-container>
+  </div>
+  <div
+    class="overflow-auto table-chips-erp custom-scrollbar"
+    [style.maxHeight]="'calc(100vh - ' + dynamicOffset + 'px)'"
+  >
+    <table mat-table [dataSource]="table.data" matSort class="w-100">
+      <ng-container
+        *ngFor="let col of table.cols; let index_col = index"
+        [matColumnDef]="col.field"
+        [stickyEnd]="col.field === 'action' || col['stickyEnd'] == true"
+        [sticky]="col.field === 'checkbox'"
+      >
+        <th
+          [hidden]="!col.show || !isShowCode(col)"
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          [disabled]="!col.sort"
+          class="text-nowrap"
+          [ngClass]="d - flex"
+        >
+          <div class="" *ngIf="col.type === 'checkbox'">
+            <ng-container *ngTemplateOutlet="templateCheckboxHeader">
+            </ng-container>
+          </div>
+          {{ col.title | translate }}
+          <span *ngIf="col.hinTitle" class="ml-1">
+            ({{ col.hinTitle | translate }})</span
+          >
+        </th>
+        <div class="" *ngIf="!loading">
+          <td
+            [hidden]="!col.show || !isShowCode(col)"
+            mat-cell
+            *matCellDef="let item; let i = index"
+          >
+            <div [(ngSwitch)]="col.field" [ngClass]="col.class">
+              <div *ngSwitchCase="'index'" class="px-2">
+                {{ i + 1 }}
+              </div>
+              <ng-container
+                *ngTemplateOutlet="
+                  template;
+                  context: { col: col, item: item, index: i }
+                "
+              ></ng-container>
+              <div *ngSwitchDefault>
+                <div
+                  [(ngSwitch)]="col.type"
+                  [class]="col.class ? item[col.class] || '' : ''"
+                >
+                  <!-- Case worktime -->
+                  <div *ngSwitchCase="'worktime'">
+                    <ng-container *ngIf="item[col.field]; else noData">
+                      <!-- <div class="check-in">
+                        {{ item[col.field].check_in_time }}
+                      </div>
+                      <div class="check-out">
+                        {{ item[col.field].check_out_time }}
+                      </div> -->
+                      <!-- <div class="status">
+                        {{ item[col.field].confirmation_status }}
+                      </div> -->
+                    </ng-container>
+                    <ng-template #noData> cell </ng-template>
+                  </div>
+
+                  <div *ngSwitchCase="'object'">
+                    <!-- line-limit-two -->
+                    <div
+                      [matTooltip]="col.tooltip ? item[col.field] : ''"
+                      class="text-primary"
+                      style="cursor: pointer"
+                      (click)="viewsInfo(item[col.object_id])"
+                    >
+                      {{ item[col.field] }}
+                    </div>
+                  </div>
+                  <div *ngSwitchCase="'report'">
+                    <!-- line-limit-two -->
+                    <div
+                      [matTooltip]="col.tooltip ? item[col.field] : ''"
+                      class="text-error"
+                      style="cursor: pointer"
+                      (click)="viewsInfo(item[col.object_id])"
+                    >
+                      {{ item[col.field] }}
+                    </div>
+                  </div>
+                  <div *ngSwitchCase="'link'">
+                    <!-- line-limit-two -->
+                    <div
+                      class="text-primary"
+                      style="cursor: pointer"
+                      (click)="navigate(item, col.href, col.param)"
+                    >
+                      {{ item[col.field] }}
+                    </div>
+                  </div>
+                  <div *ngSwitchCase="'img'">
+                    
+                      <img
+                        [src]="item[col.field] || 'NG'"
+                        [alt]="'errorImg'"
+                        width="120"
+                        height="50"
+                      />
+                    
+                  </div>
+                  <div *ngSwitchCase="'img_avatar'">
+                    <a target="_blank" rel="noopener">
+                      <img
+                        *ngIf="item[col.field] !== ''"
+                        [src]="getImg + item[col.field]"
+                        [alt]=""
+                        width="35"
+                        height="35"
+                        style="border-radius: 50%; object-fit: cover"
+                      />
+                      <img
+                        *ngIf="item[col.field] === ''"
+                        [src]="'../../../assets/img/avatar_default.jpg'"
+                        [alt]=""
+                        width="35"
+                        height="35"
+                        style="border-radius: 50%; object-fit: cover"
+                      />
+                    </a>
+                  </div>
+                  <div *ngSwitchCase="'dayoffweek'">
+                    <span *ngIf="!col.edit; else inputEdit">
+                      {{ formatDayOffWeek(item[col.field]) }}
+                    </span>
+                  </div>
+                  <div *ngSwitchCase="'percent'">
+                    <span *ngIf="!col.edit; else inputEdit">
+                      {{ item[col.field] + '%' }}
+                    </span>
+                  </div>
+                  <div *ngSwitchCase="'money'" class="pr-4">
+                    <span
+                      *ngIf="!col.edit; else inputEditMoney"
+                      [ngClass]="{
+                        'text-danger': col.color && item[col.field] < 0,
+                        'text-success': col.color && item[col.field] > 0
+                      }"
+                      style="white-space: nowrap"
+                    >
+                      {{ item[col.symbol] || "" }}
+                      {{
+                        formatLocalPriceMoney(
+                          item[col.field] || 0,
+                          item[col.code] || ""
+                        )
+                      }}
+                    </span>
+                    <ng-template #inputEditMoney>
+                      <div class="component-input" style="min-width: 100px">
+                        <mat-form-field appearance="outline" class="mb-0">
+                          <span style="position: absolute">
+                            {{ item[col.symbol] || "" }}</span
+                          >
+                          <input
+                            d-input-currency
+                            matInput
+                            autocomplete="off"
+                            matInput
+                            style="text-align: right"
+                            [currencyCode]="item[col.code]"
+                            [value]="
+                              formatLocalPriceMoney(
+                                item[col.field],
+                                item[col.code]
+                              )
+                            "
+                          />
+                          <!-- <input #element_money_edit style="display: none;" 
+                                                    [(ngModel)]="item[col.field]"
+                                                    /> -->
+                        </mat-form-field>
+                      </div>
+                    </ng-template>
+                  </div>
+                  <div *ngSwitchCase="'currency'" class="text-right pr-4">
+                    <span
+                      [ngClass]="{
+                        'text-danger': col.color && item[col.field] < 0,
+                        'text-success': col.color && item[col.field] > 0
+                      }"
+                      style="white-space: nowrap"
+                    >
+                      {{ item[col.symbol] || CurrencySymbol.vnd }}
+                      {{
+                        formatLocalPriceMoney(
+                          item[col.field] || 0,
+                          item[col.code] || CurrencyCode.vnd
+                        )
+                      }}
+                    </span>
+                  </div>
+                  <div
+                    *ngSwitchCase="'controls'"
+                    class="text-right pr-4"
+                    [style.minWidth]="col.controls_width || '150px'"
+                  >
+                    <component-input
+                      [dataList]="data_select[col.controls_type_select]"
+                      [input]="item[col.field]"
+                      [value]="item[col.field].value"
+                      [type]="col.controls_type || ''"
+                      [code]="item[col.code] || CurrencyCode.vnd"
+                      [symbol]="item[col.symbol] || ''"
+                    ></component-input>
+                  </div>
+                  <div *ngSwitchCase="'vat'" class="text-center pr-4">
+                    <span style="white-space: nowrap">
+                      {{ item[col.field] || 0 }}
+                      {{ "%" }}
+                    </span>
+                  </div>
+                  <div
+                    *ngSwitchCase="'number'"
+                    class="text-center"
+                    [ngClass]="{ 'pr-4': !col.edit }"
+                  >
+                    <span *ngIf="!col.edit; else inputEditNumber">
+                      {{ formatNumber(item[col.field] || 0) }}
+                      {{ col.symbol || "" }}
+                    </span>
+                    <ng-template #inputEditNumber>
+                      <div class="component-input" style="max-width: 100px">
+                        <mat-form-field appearance="outline" class="mb-0">
+                          <input
+                            d-input-number
+                            [min]="item[col.min]"
+                            type="text"
+                            matInput
+                            style="text-align: right"
+                            autocomplete="off"
+                            matInput
+                            [(ngModel)]="item[col.field]"
+                          />
+                        </mat-form-field>
+                      </div>
+                    </ng-template>
+                  </div>
+                  <div *ngSwitchCase="'file'" class="text-left">
+                    <span
+                      class="text-primary"
+                      style="text-decoration: underline; cursor: pointer"
+                      (click)="clickEventOpenFile(item[col.field] || {})"
+                    >
+                      {{ (item[col.field] || {}).name || "" }}
+                    </span>
+                  </div>
+                  <div *ngSwitchCase="'status'">
+                    <component-label
+                      *ngIf="item[col.status_key] !== ''"
+                      [class]="
+                        'd-block w-100 mb-0 py-1  ' +
+                        (col.status_color_field
+                          ? col.status_color_field[item[col.status_key]]
+                          : col.status_color[+item[col.status_key] || 0])
+                      "
+                      [value]="item[col.field]"
+                    ></component-label>
+                  </div>
+                  <div *ngSwitchCase="'statusDevice'">
+                    <component-label
+                      *ngIf="
+                        item[col.status_key] !== '' && item[col.field] === '1'
+                      "
+                      [class]="
+                        'd-block w-100 mb-0 py-1  ' +
+                        (col.status_color_field
+                          ? col.status_color_field[item[col.status_key]]
+                          : col.status_color[+item[col.status_key] || 0])
+                      "
+                      [value]="'Đang hoạt động'"
+                    ></component-label>
+                    <component-label
+                      *ngIf="
+                        item[col.status_key] !== '' && item[col.field] === '0'
+                      "
+                      [class]="
+                        'd-block w-100 mb-0 py-1  ' +
+                        (col.status_color_field
+                          ? col.status_color_field[item[col.status_key]]
+                          : col.status_color[+item[col.status_key] || 0])
+                      "
+                      [value]="'Không hoạt động'"
+                    ></component-label>
+                  </div>
+                  <div *ngSwitchCase="'checkbox'"></div>
+                  <div *ngSwitchCase="'custom'"></div>
+                  <div *ngSwitchCase="'date'">
+                    <span *ngIf="!col.edit; else inputEdit">
+                      {{ formatDate(item[col.field]) }}
+                      <!-- {{item[col.field]}} -->
+                    </span>
+                  </div>
+                  <div *ngSwitchCase="'time'">
+                    <span *ngIf="!col.edit; else inputEdit">
+                      {{ formatTime(item[col.field]) }}
+                      <!-- {{item[col.field]}} -->
+                    </span>
+                  </div>
+                  <div *ngSwitchCase="'color'">
+                    <div class="d-flex" >
+                      <div
+                        class="p-1"
+                        style="border: 1px solid #d2d2d2; border-radius: 5px"
+                        [style.backgroundColor]="item[col.color_key]"
+                      >
+                        <span *ngIf="!col.edit; else inputEdit">
+                          {{ item[col.field] }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div *ngSwitchCase="'datetime'">
+                    <span *ngIf="!col.edit; else inputEdit">
+                      {{ formatDateTime(item[col.field]) }}
+                      <!-- {{item[col.field]}} -->
+                    </span>
+                  </div>
+                  <div *ngSwitchCase="'QR'" style="margin-right: 50px">
+                    <div>
+                      <ngx-qrcode
+                        (click)="openModal(item[col.field], item[col.qr_name])"
+                        [value]="item[col.field]"
+                        [cssClass]="
+                          'custom-qrcode-' +
+                          widthQR +
+                          ' ' +
+                          keyClassQRcode +
+                          (item[col.qr_id] || item[col.field])
+                        "
+                        errorCorrectionLevel="L"
+                      >
+                      </ngx-qrcode>
+                      <div
+                        class="d-flex cursor-pointer justify-content-center"
+                        matTooltip="{{ '' | translate }}"
+                        matTooltipPosition="left"
+                      >
+                        <div
+                          class="text-primary ml-1"
+                          style="
+                            text-decoration: underline;
+                            white-space: nowrap;
+                            font-size: 10px;
+                          "
+                        >
+                          {{ item[col.field] }}
+                        </div>
+                        <div
+                          *ngIf="item[col.compensatory]"
+                          class=""
+                          style="
+                            text-decoration: underline;
+                            white-space: nowrap;
+                            font-size: 10px;
+                          "
+                        >
+                          ( {{ "compensatoryCode" | translate }}:
+                          {{ item[col.compensatory] }})
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- The Modal -->
+                  </div>
+                  <div *ngSwitchDefault>
+                    <!-- class="line-limit-two" -->
+
+                    <ng-container *ngIf="!col.edit; else inputEdit">
+                      <span
+                        *ngIf="!col.translate"
+                        [matTooltip]="col.tooltip ? item[col.field] : ''"
+                        [style.whiteSpace]="
+                          col.nowrap || col.type == 'code' ? 'nowrap' : ''
+                        "
+                      >
+                        {{ item[col.field] }}
+                        {{ item[col.note] || "" }}
+                      </span>
+                      <span
+                        *ngIf="col.translate"
+                        [matTooltip]="col.tooltip ? item[col.field] : ''"
+                        [style.whiteSpace]="
+                          col.nowrap || col.type == 'code' ? 'nowrap' : ''
+                        "
+                      >
+                        {{ item[col.field] | translate }}
+                        {{ item[col.note] || "" }}
+                      </span>
+                    </ng-container>
+
+                    <ng-template #inputEdit>
+                      <div class="component-input">
+                        <mat-form-field appearance="outline" class="mb-0">
+                          <input
+                            matInput
+                            autocomplete="off"
+                            matInput
+                            [(ngModel)]="item[col.field]"
+                          />
+                        </mat-form-field>
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </div>
+      </ng-container>
+      <ng-container matColumnDef="emptyData">
+        <td
+          mat-footer-cell
+          *matFooterCellDef
+          [attr.colspan]="table.cols.length"
+          class="text-center"
+        >
+          <span class="text-danger">{{ labelEmpty | translate }}</span>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="table.headerRow; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: table.headerRow"></tr>
+      <tr
+        mat-footer-row
+        *matFooterRowDef="['emptyData']"
+        [ngClass]="{ 'd-none': (data && data_view.length > 0) || loading }"
+      ></tr>
+    </table>
+  </div>
+  <component-loading-basic *ngIf="loading"></component-loading-basic>
+  <div
+    [ngClass]="{ 'bg-light': true }"
+    [class]="hiddenSticky ? '' : stickyBottom || ''"
+    *ngIf="footer && !loading"
+  >
+    <div
+      class="d-flex align-items-center px-3"
+      [ngClass]="{ 'py-1': stickyBottom }"
+    >
+      <span translate>total</span>:
+      <span class="mx-2"> {{ data_view.length }}/{{ total || 0 }} </span>
+      <component-button
+        [disabled]="total <= data_view.length || loadMore"
+        [class]="'border-0'"
+        (e_click)="loadData(params, true)"
+        [tooltip]="'loadMore'"
+        [icon]="'last_page'"
+        [type]="'icon'"
+        >last_page</component-button
+      >
+      <component-button
+        [matMenuTriggerFor]="menu_load"
+        [disabled]="total <= data_view.length || loadMore"
+        [class]="'border-0'"
+        [tooltip]="'loadMore'"
+        [icon]="'published_with_changes'"
+        [type]="'icon'"
+        >last_page</component-button
+      >
+
+      <mat-menu #menu_load="matMenu">
+        <ng-container *ngFor="let value of values_total">
+          <button
+            *ngIf="value > table.data.data.length"
+            (click)="loadAuto(value)"
+            mat-menu-item
+          >
+            {{ value }}
+          </button>
+        </ng-container>
+      </mat-menu>
+
+      <ng-container *ngTemplateOutlet="otherElementFooter"></ng-container>
+    </div>
+  </div>
+  <ng-template #template_title>
+    <mat-checkbox [color]="'warning'"> </mat-checkbox>
+  </ng-template>
+</div>

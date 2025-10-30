@@ -1,0 +1,10 @@
+<div class="container">
+    <div class="row px-2">
+        <div class="col-md-6 px-2" *ngFor="let item of dataList">
+            <app-config_smtp-process [item]="item"></app-config_smtp-process>
+        </div>
+    </div>
+</div>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

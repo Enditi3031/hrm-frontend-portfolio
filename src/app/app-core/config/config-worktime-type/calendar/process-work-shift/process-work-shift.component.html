@@ -1,0 +1,54 @@
+<form [formGroup]="fm" *ngIf="fm && !loading; else Loading">
+    <app-header-mat [title]="'settingWorkShift'" [type]="'dialog'"></app-header-mat>
+    <div mat-dialog-content class="pt-1">
+        <div class="row px-2" *ngIf="fm.value.start_date != fm.value.end_date">
+            <div class="col-md-6 px-2">
+                <component-input [type]="'date'" [label]="'startDate'" [minDate]="today"
+                    [input]="fm.controls.start_date"></component-input>
+            </div>
+            <div class="col-md-6 px-2">
+                <component-input [type]="'date'" [label]="'endDate'" [minDate]="fm.value.start_date"
+                    [input]="fm.controls.end_date"></component-input>
+            </div>
+        </div>
+        <div class="" *ngIf="fm.value.start_date == fm.value.end_date">
+            <component-input [type]="'date'" [disabled]="true" [label]="'date'" [minDate]="today"
+                [input]="fm.controls.start_date"></component-input>
+        </div>
+        <div class="">
+            <mat-list class="w-100 ">
+                <mat-list-item *ngFor="let r of dataList; let i = index" class="px-2 cursor-pointer border rounded mb-2"
+                    [ngClass]="{ 'border-success' : listChoose.includes(+r.id)  }">
+                    <div class="d-flex justify-content-between align-items-center w-100">
+                        <div style="width: calc(100% - 60px);">
+                            <div matListItemTitle class="matListItem hover-item">
+                                {{r.nameWorkTimeType}}: {{formatTime(r.start_time)}} - {{formatTime(r.end_time)}}</div>
+                        </div>
+                        <div class="action d-flex " style="width: 60px;">
+                            <button class="border-0 bg-transparent p-0 text-center w-100" (click)="onChoose(r.id)">
+                                <small *ngIf="listChoose.includes(+r.id); else Choose" class="text-danger"
+                                    translate>unChoose</small>
+                                <ng-template #Choose>
+                                    <small class="text-success" translate>choose</small>
+                                </ng-template>
+                            </button>
+                        </div>
+                    </div>
+                </mat-list-item>
+            </mat-list>
+        </div>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end mb-2 w-100">
+            <div class="mx-2">
+                <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onProcess()"></component-button>
+        </div>
+    </div>
+</form>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

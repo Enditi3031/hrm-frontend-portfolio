@@ -1,0 +1,16 @@
+<div class="container mb-3">
+   <div class="d-flex py-3">
+      <a class="text-decoration-none" mat-stroked-button routerLink="/development/config-api"
+         routerLinkActive="item-link-active">Cấu hình API</a>
+      <div class="px-2"></div>
+      <a class="text-decoration-none" mat-stroked-button routerLink="/development/config-screen"
+         routerLinkActive="item-link-active">Cấu hình Màn hình</a>
+      <div class="px-2"></div>
+      <a class="text-decoration-none" mat-stroked-button routerLink="/development/demo"
+         routerLinkActive="item-link-active">Hướng dẫn sử dụng compemnt</a>
+   </div>
+   <div class="mb-3">
+      <router-outlet></router-outlet>
+      <app-component-layout-footer [isLogin]="false"></app-component-layout-footer>
+   </div>
+</div>

@@ -1,0 +1,6 @@
+<form class="example-form">
+    <mat-form-field class="w-100">
+        <mat-label translate>{{label | translate}} </mat-label>
+        <input   d-debounce-time-key-search-input (keyup_event_debounce_time)="onChangeValueSearch($event)" (focus)="isFocus=true" (focusout)="isFocus=false" type="text"  [(ngModel)]="search" [ngModelOptions]="{standalone: true}"  class="example-input" matInput >
+    </mat-form-field>
+</form>

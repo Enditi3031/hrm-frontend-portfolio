@@ -1,0 +1,55 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+  <div mat-dialog-title>
+    <h2 translate>{{ data.id ? "update" : "add" }}</h2>
+  </div>
+  <div mat-dialog-content class="mt-3">
+    <div class="py-2">
+      <component-select-hrm-staff-id
+        [isAddNull]="true"
+        [input]="formGroup.controls['hrm_staff_id']"
+        [disabled]="!data.id"
+      ></component-select-hrm-staff-id>
+      <component-input
+        [input]="formGroup.controls['advance_amount']"
+        [type]="number"
+        [label]="'advanceAmount'"
+      ></component-input>
+      <component-input
+        [input]="formGroup.controls['request_date']"
+        [type]="'date'"
+        [label]="'requestDate'"
+      ></component-input>
+      <component-input
+        [input]="formGroup.controls['invoice_code']"
+        [type]="'text'"
+        [label]="'numberBill'"
+      ></component-input>
+      <component-input
+        [input]="formGroup.controls['note']"
+        [type]="'textarea'"
+        [label]="'note'"
+      ></component-input>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <div
+      class="d-flex justify-content-end align-items-center w-100"
+      style="gap: 8px"
+    >
+      <div class="mx-2">
+        <component-button
+          (e_click)="dialogRef.close(false)"
+          [label]="'close'"
+        ></component-button>
+      </div>
+      <component-button
+        [disabled]="!formGroup.valid"
+        [loading]="loadingBtn"
+        [label]="'save'"
+        [icon]="'save'"
+        [color]="'green'"
+        (click)="onSubmit()"
+      ></component-button>
+    </div>
+  </div>
+</form>

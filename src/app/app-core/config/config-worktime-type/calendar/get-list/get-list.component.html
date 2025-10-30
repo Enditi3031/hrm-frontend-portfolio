@@ -1,0 +1,72 @@
+<mat-card>
+   <div class=" d-flex align-items-end justify-content-between mb-3 calendar_chips">
+      <mat-card-header>
+         <mat-card-title translate>world_calendar</mat-card-title>
+      </mat-card-header>
+      <div class="">
+         <div class="btn-group mr-2">
+            <button class="btn border border-right-0" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+               (click)="call()">
+               <mat-icon> navigate_before </mat-icon>
+            </button>
+            <div class="d-flex align-items-center px-4 border">
+               <h4 class="mb-0">{{ moment(viewDate).format('MM - YYYY') }}</h4>
+            </div>
+            <button class="btn border" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate" (click)="call()">
+               <mat-icon> navigate_next </mat-icon>
+            </button>
+         </div>
+         <button class="btn border btn-mwlCalendarToday" mwlCalendarToday [(viewDate)]="viewDate" (click)="call()">
+            <span> {{ "Today" | translate }}</span>
+         </button>
+      </div>
+   </div>
+   
+   
+  
+   
+   <div [ngSwitch]="view">
+      <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [locale]="locale" [viewDate]="viewDate"
+         [events]="event.data || []" [cellTemplate]="customCellTemplate" [refresh]="refresh"
+         (dayClicked)="isSelectedEvent($event)"></mwl-calendar-month-view>
+         
+      
+   </div>
+   <mat-card-actions>
+      <div class="d-flex">
+         <div class="w-50">
+            <component-button [label]="'settingBreakTime'" [icon]="'add'" [color]="'green'"
+               (click)="onProcess()"></component-button>
+         </div>
+         <div class="w-50">
+            <component-button [label]="'settingWorkShift'" [icon]="'add'" [color]="'green'"
+               (click)="onProcessWorkShift()"></component-button>
+         </div>
+      </div>
+   </mat-card-actions>
+</mat-card>
+<ng-template #customCellTemplate let-day="day" let-locale="locale">
+   <div class="cal-cell-top custom-background position-relative" [ngClass]="{
+         'bg-warning text-black': dateList.includes(moment(day.date).format('YYYYMMDD')),
+         'cell-active': day.isFuture}" [style.opacity]="day.inMonth ? 1 : 0.4"
+      [matTooltip]="(dateList.includes(moment(day.date).format('YYYYMMDD')) ? 'unChoose' : (!day.isFuture ? '' : 'choose')) | translate">
+      <span class="cal-day-number">{{ day.date | calendarDate : "monthViewDayNumber" : locale }}
+      </span>
+      <div class="cell align-content-end h-100" *ngIf="day.events && day.events.length > 0">
+         <div class="" *ngFor="let row of day.events; let i = index">
+            <div class="cell cell_off w-100" *ngIf="$any(row).type != '1'" [style.background-color]="$any(row).color"
+               [style.height]="$any(row).height + '%'" [style.margin-top]="100 - $any(row).height + '%'">
+               <span class="cell-title mt-2"> {{ $any(row).title }}</span>
+            </div>
+            <div class="cell-work position-relative w-100 overflow-hidden" *ngIf="$any(row).type == '1'"
+               [style.background-color]="$any(row).color">
+               <span class="cell-title workshift text-nowrap align-text-bottom "> {{ $any(row).title }}</span>
+            </div>
+         </div>
+      </div>
+   </div>
+</ng-template>
+
+<ng-template #Loading>
+   <component-loading-basic></component-loading-basic>
+</ng-template>

@@ -1,0 +1,40 @@
+<mat-card>
+  <ng-container *ngIf="!loading; else loadingTpl">
+    <component-table
+      [titleList]="'listhrm_department'"
+      [labelSearch]="'searchNameCode'"
+      [lastId]="table.lastId"
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [filterDate]="false"
+      [isFilter]="false"
+      [sendParams]="table.params"
+    >
+      <ng-template #templateCustomizeColumn let-col="col" let-item="item">
+        <ng-container [ngSwitch]="col['field']">
+          <ng-container *ngSwitchCase="'action'">
+            <div class="d-flex justify-content-flex-start" style="gap: 8px">
+              <component-button
+                (e_click)="onProcess(item)"
+                [action]="'edit'"
+                [type]="'icon'"
+              ></component-button>
+
+              <component-button
+                (e_click)="onOpenPopupConfirmDelete(item)"
+                [action]="'delete'"
+                [type]="'icon'"
+              ></component-button>
+            </div>
+          </ng-container>
+        </ng-container>
+      </ng-template>
+    </component-table>
+  </ng-container>
+
+  <ng-template #loadingTpl>
+    <component-loading-basic></component-loading-basic>
+  </ng-template>
+</mat-card>
+

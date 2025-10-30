@@ -1,0 +1,31 @@
+<form [formGroup]="fm" *ngIf="fm && !loading; else Loading">
+      <div mat-dialog-title>
+            <h2 translate>{{ this.data.item !== undefined? "update" : "Add Time Off"  }}</h2>
+      </div>
+      <div mat-dialog-content class="pt-2">
+            <component-input [label]="'title'" [input]="fm.controls['title']"></component-input>
+            <div class="row px-2">
+                  <div class="col-md-6 px-2">
+                        <component-input [type]="'time'" [label]="'start'"
+                              [input]="fm.controls['start']"></component-input>
+                  </div>
+                  <div class="col-md-6 px-2">
+                        <component-input [type]="'time'" [label]="'end'" [input]="fm.controls['end']"></component-input>
+                  </div>
+            </div>
+            <component-input [type]="'textarea'" [label]="'reason_edit'" [input]="fm.controls['note']"></component-input>
+      </div>
+      <div mat-dialog-actions>
+            <div class="d-flex justify-content-end mb-2 w-100">
+                  <div class="mx-2">
+                        <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+                  </div>
+                  <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                        [color]="'green'" (click)="onProcess()"></component-button>
+            </div>
+      </div>
+</form>
+
+<ng-template #Loading>
+      <component-loading-basic></component-loading-basic>
+</ng-template>

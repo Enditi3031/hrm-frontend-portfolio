@@ -1,0 +1,85 @@
+.title {
+    color: #6a7797;
+}
+
+.subtitle {
+    color: #8c94aa;
+    font-size: 14px;
+}
+
+.frame-upload {
+    border: 2px dashed #abb3d7;
+    border-radius: 8px;
+    height: auto;
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+    margin-bottom: .3rem;
+}
+
+.input-file {
+    height: 100%;
+    width: 100%;
+    outline: none;
+    opacity: 0;
+    position: absolute;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.text-file-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+img {
+    object-fit: contain;
+    height: 35px;
+}
+
+.btn-close {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    color: #8c94aa;
+    border-radius: 50px;
+    top: 0;
+    right: 0;
+}
+
+.icon-upload {
+    font-size: 65px;
+    width: 65px;
+    height: 65px;
+}
+
+.btn-remove {
+    font-size: 20px;
+    color: #aab4dc;
+    width: 20px;
+    height: 20px;
+    border-radius: 50px;
+}
+
+.btn-clear {
+    position: absolute;
+    top: -30px;
+    right: -15px;
+    padding: 0;
+    min-width: 0;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: #dee2e6;
+}
+
+.small-icon-button {
+    width: 25px;
+    height: 25px;
+}
+
+.small-icon-button .mat-icon {
+    font-size: 16px;
+}

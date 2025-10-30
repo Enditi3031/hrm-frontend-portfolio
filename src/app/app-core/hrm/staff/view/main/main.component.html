@@ -1,0 +1,305 @@
+<div class="row">
+  <div class="col-md-4 pb-2" style="padding-right: 0px">
+    <div class="row px-3 pb-2">
+      <div class="staff-detail-container">
+        <!-- Header -->
+        <div class="header">
+          <div class="avatar-container">
+            <img
+              [src]="
+                this.dataList.face_img
+                  ? getAvatar + this.dataList.face_img
+                  : '../../../../../../assets/img/avatar_default.jpg'
+              "
+              alt="Avatar"
+              class="avatar"
+            />
+            <!-- <div class="overlay">
+              <mat-icon>camera</mat-icon>
+            </div> -->
+            <!-- <input type="file" #fileInput accept="image/*" hidden (change)="onFileSelected($event)" /> -->
+          </div>
+          <div class="header-info">
+            <h2>{{ dataList.name }}</h2>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+
+        <!-- Thông tin công việc -->
+        <div class="info-section">
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-user-tie"></i>
+              {{ "position" | translate }}:
+            </div>
+            <div class="info-value">
+              {{ dataList.positionName || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-building"></i>
+              {{ "department" | translate }}:
+            </div>
+            <div class="info-value">
+              {{ dataList.departmentName || "Chưa cập nhật" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Thông tin liên hệ -->
+        <div class="info-section">
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-envelope"></i> {{ "Email" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.email">
+              {{ dataList.email || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-phone"></i> {{ "phone" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.phone">
+              {{ dataList.phone || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item full-width">
+            <div class="info-label">
+              <i class="fas fa-map-marker-alt"></i>
+              {{ "address" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.address">
+              {{ dataList.address || "Chưa cập nhật" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Thông tin cá nhân -->
+        <div class="info-section">
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-venus-mars"></i>
+              {{ "gender" | translate }}:
+            </div>
+            <div class="info-value">
+              <span
+                class="gender-badge"
+                [ngClass]="dataList.gender === '1' ? 'male' : 'female'"
+              >
+                <i
+                  [class]="
+                    dataList.gender === '1' ? 'fas fa-mars' : 'fas fa-venus'
+                  "
+                ></i>
+                {{ dataList.gender === "1" ? "Nam" : "Nữ" }}
+              </span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-birthday-cake"></i>
+              {{ "birthDate" | translate }}:
+            </div>
+            <div class="info-value">
+              {{ formatTime(dataList.birthday) || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item half-width">
+            <div class="info-label">
+              <i class="fas fa-id-card"></i> {{ "idno" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.idNo">
+              {{ dataList.idNo || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item half-width">
+            <div class="info-label">
+              <i class="fas fa-calendar-alt"></i>
+              {{ "idnoIssuedDate" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.idNoIssuedDate">
+              {{ formatTime(dataList.idNoIssuedDate) || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item full-width">
+            <div class="info-label">
+              <i class="fas fa-map-marker-alt"></i>
+              {{ "idnoPlace" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.idNoPlace">
+              {{ dataList.idNoPlace || "Chưa cập nhật" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Thông tin ngân hàng -->
+        <div class="info-section">
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-credit-card"></i>
+              {{ "NumberBank" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.numberBank">
+              {{ dataList.numberBank || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-user"></i>
+              {{ "nameAccountBank" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.accountBank">
+              {{ dataList.accountBank || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-landmark"></i>
+              {{ "nameBank" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.bankShortName">
+              {{ dataList.bankShortName || "Chưa cập nhật" }}
+            </div>
+          </div>
+        </div>
+        <!-- Thông tin ngày vào làm -->
+        <div class="info-section">
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-birthday-cake"></i>
+              {{ "startWorkingDate" | translate }}:
+            </div>
+            <div class="info-value" [class.empty]="!dataList.startWorkingDate">
+              {{ formatTime(dataList.startWorkingDate) || "Chưa cập nhật" }}
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">
+              <i class="fas fa-birthday-cake"></i>
+              {{ "actualWorkingDate" | translate }}:
+            </div>
+            <div class="info-value">
+              {{ formatTime(dataList.actualWorkingDate) || "Chưa cập nhật" }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row px-3 py-2">
+      <div class="upload-frame" (click)="backInput.click()">
+        <ng-container *ngIf="backPreviewUrl; else frontPlaceholder">
+          <img [src]="backPreviewUrl" alt="CCCD Mặt trước" class="upload-img" />
+          <div class="overlay-cardid">
+            <mat-icon>camera</mat-icon>
+          </div>
+        </ng-container>
+
+        <ng-template #frontPlaceholder>
+          <div class="placeholder-content">
+            <!-- <mat-icon>upload</mat-icon> -->
+            <p>Upload CCCD Mặt trước</p>
+          </div>
+        </ng-template>
+
+        <input
+          type="file"
+          #backInput
+          accept="image/*"
+          hidden
+          (change)="onFrontSelected($event)"
+        />
+      </div>
+    </div>
+    <div class="row px-3 py-2">
+      <div class="upload-frame" (click)="backInput.click()">
+        <ng-container *ngIf="backPreviewUrl; else backPlaceholder">
+          <img [src]="backPreviewUrl" alt="CCCD Mặt trước" class="upload-img" />
+          <div class="overlay-cardid">
+            <mat-icon>camera</mat-icon>
+          </div>
+        </ng-container>
+
+        <ng-template #backPlaceholder>
+          <div class="placeholder-content">
+            <!-- <mat-icon>upload</mat-icon> -->
+            <p>Upload CCCD Mặt sau</p>
+          </div>
+        </ng-template>
+
+        <input
+          type="file"
+          #backInput
+          accept="image/*"
+          hidden
+          (change)="onBackSelected($event)"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="row">
+      <div class="col-md-12 pb-2">
+        <mat-expansion-panel class="staff-detail-container" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <strong translate>contract</strong>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <app-select-contract [id]="dataList.id"></app-select-contract>
+        </mat-expansion-panel>
+      </div>
+
+      <div class="col-md-12 py-2">
+        <mat-expansion-panel class="staff-detail-container" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <strong translate>listdependent</strong>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <app-get-list-dependent-staff
+            [id]="dataList.id"
+          ></app-get-list-dependent-staff>
+        </mat-expansion-panel>
+      </div>
+      <div class="col-md-12 py-2">
+        <mat-expansion-panel class="staff-detail-container" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <strong translate>insurance</strong>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <app-get-by-staff-socialinsurance
+            [id]="dataList.id"
+          ></app-get-by-staff-socialinsurance>
+        </mat-expansion-panel>
+      </div>
+      <div class="col-md-12 py-2">
+        <mat-expansion-panel class="staff-detail-container" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <strong translate>profileCertificate</strong>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <app-certificate-get-by-staff
+            [id]="dataList.id"
+          ></app-certificate-get-by-staff>
+        </mat-expansion-panel>
+      </div>
+    </div>
+  </div>
+</div>
+<component-button
+  [routerLink]="['../../get-list']"
+  [action]="'back'"
+  [type]="'mat-fab'"
+></component-button>

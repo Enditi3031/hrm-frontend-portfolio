@@ -1,0 +1,8 @@
+<mat-card class="mb-3">
+    <div class="d-flex justify-content-between">
+        <h2>Config screen permission </h2>
+    </div>
+    <app-screen-list-permission (onConfigApi)="onConfigApi($event)"
+        (onUpdate)="onEditItem($event)" (onDelete)="onDelete($event)"></app-screen-list-permission>
+</mat-card>
+<component-button (e_click)="onProcess()" [action]="'add'" [type]="'mat-fab'"></component-button>

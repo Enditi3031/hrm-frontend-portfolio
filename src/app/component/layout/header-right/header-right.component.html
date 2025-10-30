@@ -1,0 +1,33 @@
+<nav>
+    <div class="navbar-item-logo">
+        <div class="rounded-0 bg-white" style="padding: 3px;">
+            <a [routerLink]="['/']">
+                <img (error)="errorEventLoadAvatarError($event)" [src]="globals.app.logo" class="bg-white w-100" height="50px" style="object-fit: contain;">
+            </a>
+        </div>
+    </div>
+    <div class="pb-5" style="height: calc(100vh - 10px);overflow-y: scroll">
+        <div *ngFor="let item of data; let i = index">
+            <!-- *ngIf="user.per.module.includes(item.key)" -->
+            <div class="navbar-item" routerLinkActive="active" [routerLink]="[ '/' + item.link ]">
+                <div>
+                    <div>
+                        <mat-icon>{{ item.icon }}</mat-icon>
+                    </div>
+                    <div class="navbar-item-text">{{ item.title | translate }}</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- <div class="accountButton">
+        <div class="align-items-center d-flex icon-open justify-content-center p-1"
+            style="box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;" matRipple (click)="onChangeOpen()"
+            id="icon-change-menu">
+            <mat-icon style="transition: .3s; user-select: none;"
+                [ngStyle]="{'transform': open ? 'rotate(360deg)' : 'rotate(180deg)' }">
+                arrow_left
+            </mat-icon>
+        </div>
+    </div> -->
+</nav>

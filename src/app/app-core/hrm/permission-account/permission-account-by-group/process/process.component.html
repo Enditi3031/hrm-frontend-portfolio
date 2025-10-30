@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-between ">
+    <h2>{{ 'chooseUserToGroup' | translate }}</h2>
+    <div mat-mini-fab color="accent" class="" (click)="dialogRef.close(false)">
+        <mat-icon class="d-flex justify-content-center align-items-center p-1 btn-close"
+            style="color: red; border: 1px solid #ccc;border-radius: 3px; cursor: pointer;">close</mat-icon>
+    </div>
+</div>
+<form [formGroup]="fm" *ngIf="fm ">
+    <div style="z-index: 100;">
+        <!-- Search -->
+        <div class="row px-2">
+            <div class="col-8 px-2">
+                <component-input (pressEnter)="onPress($event)" [value]="fm.controls.search.value"
+                    [label]="'nameOrCodeObject'" [type]="''" [input]="fm.controls.search"></component-input>
+            </div>
+            <div class="col-4 px-2 d-flex justify-content-end">
+                <component-button (e_click)="send({keySearch:fm.controls.search.value })" action="search" label="search"
+                    [loading]="flags" icon="search" [color]="'green'"></component-button>
+            </div>
+            <!-- <div class="col-12 pb-2 d-flex justify-content-between align-items-center">
+                <small class="font-italic text-secondary" translate>noteConfirmInsertCustChild</small>
+                <small>{{'total'|translate}}: {{dataList.length}}/{{total}}</small>
+            </div> -->
+        </div>
+    </div>
+
+</form>
+<div class="row ">
+    <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center">
+            <small></small>
+            <small>{{'total'|translate}}: {{dataList.length}}/{{total}}</small>
+        </div>
+        <div class="pb-3 custom-scrollbar" *ngIf="!loading; else Loading" style="max-height: 450px; overflow: scroll;">
+            <mat-selection-list #shoes (selectionChange)="getSelectedOptions($event)">
+                <mat-list-option *ngFor="let shoe of dataList" [value]="shoe" [selected]="shoe.selected">
+                    <span> {{shoe?.name}}/<small class="text-success small">{{shoe?.code}}</small></span>
+                </mat-list-option>
+            </mat-selection-list>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center">
+            <small class="text-secondary" translate>D.sách nhân viên được chọn</small>
+            <small>{{'total'|translate}}: {{dataSelected.length}}/{{total}}</small>
+        </div>
+        <div class="pb-3 custom-scrollbar" *ngIf="!loading; else Loading" style="max-height: 450px; overflow: scroll;">
+            <mat-list *ngFor="let row of dataSelected">
+                <mat-list-item>{{ row?.code }} / {{ row?. name }} </mat-list-item>
+            </mat-list>
+        </div>
+
+    </div>
+    <div>
+        <div class="d-flex justify-content-end w-100 " style="gap: 10px; ">
+            <div>
+                <component-button (e_click)="dialogRef.close(false)" [action]=" 'close' "></component-button>
+            </div>
+            <component-button [disabled]="dataSelected.length === 0" (e_click)="insert()" action="save"
+                [loading]="flags" [color]="'green'"></component-button>
+        </div>
+    </div>
+</div>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

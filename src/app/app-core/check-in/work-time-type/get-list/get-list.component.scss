@@ -1,0 +1,70 @@
+// .hover-item:hover {
+//    background-color: #ffff !important;
+//    color: #3f51b5 !important;
+// }
+
+.action {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   right: 10px;
+}
+
+// .matListItem {
+//    line-height: initial;
+//    &.title {
+//       font-weight: 500;
+//    }
+//    &.line {
+//       font-size: small;
+//    }
+// }
+.timeline-card {
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.timeline-container {
+  position: relative;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #777;
+}
+
+.timeline-bar {
+  position: relative;
+  background: #f1f1f1;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 8px;
+}
+
+.block {
+  position: absolute;
+  height: 100%;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.block.working {
+  background-color: #4caf50;
+}
+.span:hover{
+  background-color: #f1f1f1;
+}
+.block.break {
+  background-color: #ff9800;
+}

@@ -1,0 +1,38 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+    <div mat-dialog-title>
+        <h2 translate>{{ data.id ? "update" : "addInsurance" }}</h2>
+    </div>
+    <div mat-dialog-content class="mt-3">
+        <div class="py-2">
+            <div class="row">
+                <div class="col-md-6">
+                     <component-input [input]="formGroup.controls['code_insurance']" [label]="'code_insurance'"></component-input>
+                </div>
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['name_insurance']" [label]="'name_insurance'"></component-input>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [type]="'number'" [input]="formGroup.controls['percent_employee']" [label]="'percent_employee'"></component-input>
+                </div>
+                <div class="col-md-6">
+                    <component-input [type]="'number'" [input]="formGroup.controls['percent_company']" [label]="'percent_company'"></component-input>
+                </div>
+            </div>
+            <component-input [input]="formGroup.controls['effective_date']" [type]="'date'"
+                [label]="'effective_date'" ></component-input>
+            <component-input [input]="formGroup.controls['note']" [type]="'textarea'"
+                [label]="'note'"></component-input>
+        </div>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end align-items-center w-100" style="gap: 8px;">
+            <div class="mx-2">
+                <component-button (e_click)="dialogRef.close(false)" [label]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!formGroup.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onSubmit()"></component-button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,35 @@
+<h1 class="mb-2" mat-dialog-title>
+    <div class="mb-3 d-flex justify-content-between">
+        <div>{{ 'alert' | translate }}</div>
+    </div>
+</h1>
+<mat-dialog-content>
+    <div *ngIf="data.message " class="font-weight-light mb-2">
+        {{ data.message | translate }} 
+        <strong *ngIf="data.sub_message">{{ data.sub_message  | translate }}</strong> 
+    </div>
+</mat-dialog-content>
+
+
+<div *ngIf="data.attribute_label">
+    <app-search-attribute [type]="data.attribute_type" [input]="attribute" [label]="data.attribute_label"></app-search-attribute>
+</div>
+
+<div *ngIf="data.label_date">
+    <component-input [label]="data.label_date" [input]="date" [type]="'date'"></component-input>
+</div>
+
+
+<div *ngIf="data.label_reject">
+    <component-input [type]="'textarea'" [input]="reject" [label]="data.label_reject"></component-input>
+</div>
+
+
+
+<mat-dialog-actions>
+    <div class="d-flex align-items-center justify-content-end w-100">
+        <component-button [action]="'close'" (click)="dialogRef.close(false)"></component-button>
+        <component-button *ngIf="data.btn_warn" icon="check" [label]="data.btn_warn" [color]="'warn'" (click)="confirm('btn_warn')" class="ml-1"></component-button>
+        <component-button *ngIf="data.btn_green"icon="check" [label]="data.btn_green" [color]="'green'" (click)="confirm('btn_green')" class="ml-1"></component-button>
+    </div>
+</mat-dialog-actions>

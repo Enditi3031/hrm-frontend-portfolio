@@ -1,0 +1,149 @@
+<div class="row px-2">
+  <div [class]="isShowPrintQr ? 'col-md-9 px-2' : 'col-md-12 px-2'">
+    <mat-card>
+      <div *ngIf="!loading; else Loading">
+        <component-table
+          [filterDate]="false"
+          (e_click_add)="e_click_add($event)"
+          [titleList]="'personnelLists'"
+          [lastId]="table.lastId"
+          [cols]="table.cols"
+          [data]="table.data"
+          [total]="table.total"
+          [sendParams]="table.params"
+          [header]="true"
+          [isFilter]="false"
+          (changeData)="getList($event)"
+        >
+          <ng-template
+            #templateCustomizeColumn
+            let-col="col"
+            let-item="item"
+            let-index="index"
+          >
+            <div [(ngSwitch)]="col['field']">
+              <div
+                *ngSwitchCase="'action'"
+                class="d-flex justify-content-center"
+                style="gap: 8px"
+              >
+                <ng-container *ngIf="!isShowPrintQr">
+                  <component-button
+                    (click)="onView(item)"
+                    [action]="'view'"
+                    [type]="'icon'"
+                  ></component-button>
+                  <component-button
+                    (click)="onUpdate(item)"
+                    [action]="'edit'"
+                    [type]="'icon'"
+                  ></component-button>
+                  <!-- <component-button (click)="onUpdateLock(item.id)"
+                                        [class]="item.block == '0' ? 'alert-success' : 'alert-danger'"
+                                        [tooltip]="item.block == '0' ? 'block' : 'unblock'"
+                                        [icon]="item.block == '0' ? 'lock' : 'lock_open'"
+                                        [type]="'icon'"></component-button> -->
+                  <component-button
+                    (click)="onOpenPopupConfirmDelete(item)"
+                    [action]="'delete'"
+                    [type]="'icon'"
+                  ></component-button>
+
+                  <!-- <component-button [disabled]="item.name == null" (e_click)="onChangePassword(item)"
+                                        [action]="'password'" [type]="'icon'" [icon]="'lock_reset'"
+                                        [class]="'btn-outline-info border-info'"
+                                        [tooltip]="'changePassword'"></component-button> -->
+                </ng-container>
+                <component-button
+                  *ngIf="isShowPrintQr"
+                  (click)="onAddItemPrint(item)"
+                  [tooltip]="'printPlan'"
+                  [color]="'info'"
+                  [action]="''"
+                  [disabled]="isExistsPrint(item)"
+                  [icon]="'arrow_circle_right'"
+                  [type]="'icon'"
+                ></component-button>
+              </div>
+            </div>
+          </ng-template>
+        </component-table>
+      </div>
+    </mat-card>
+  </div>
+  <div class="col-md-3 px-2">
+    <mat-card class="mb-3 plan-print" *ngIf="isShowPrintQr">
+      <app-header-mat
+        [title]="'chooseStaff'"
+        [subTitle]="'printQR'"
+      ></app-header-mat>
+      <div class="d-flex mt-2" style="gap: 10px">
+        <component-button
+          (e_click)="selectAll()"
+          [icon]="'check'"
+          [label]="'selectAll'"
+        ></component-button>
+        <component-button
+          (e_click)="removeAll()"
+          [icon]="'check'"
+          [label]="'removeAll'"
+        ></component-button>
+      </div>
+      <mat-card-content>
+        <div class="d-flex" style="flex-wrap: wrap; gap: 20px">
+          <mat-chip-list #chipList>
+            <mat-chip *ngFor="let item_print of list_item_print; let i = index">
+              <div class="d-flex" style="gap: 5px">
+                <small> {{ item_print.code }}</small>
+                <small>-</small>
+                <small> {{ item_print.name }}</small>
+              </div>
+              <button matChipRemove (click)="removePrint(i)">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip>
+          </mat-chip-list>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <div class="py-2 mb-1 d-flex" style="gap: 10px">
+          <div style="flex: 1">
+            <component-button
+              (e_click)="closePrint()"
+              [icon]="'close'"
+              [label]="'close'"
+            ></component-button>
+          </div>
+          <div style="flex: 1">
+            <component-button
+              (e_click)="clickPrintQR()"
+              [icon]="'save'"
+              [label]="
+                ('printQR' | translate) + '( ' + list_item_print.length + ' )'
+              "
+              [disabled]="list_item_print.length == 0"
+              [color]="'green'"
+            ></component-button>
+          </div>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
+<component-button
+  [routerLink]="['../insert']"
+  [action]="'add'"
+  [type]="'mat-fab'"
+></component-button>
+<ng-template #Loading>
+  <component-loading-basic></component-loading-basic>
+</ng-template>
+<ng-template #print_element>
+  <component-button
+    (e_click)="isShowPrintQr = true"
+    [icon]="'add'"
+    [label]="'printQR'"
+    [color]="'green'"
+  ></component-button>
+</ng-template>

@@ -1,0 +1,170 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+  <div mat-dialog-title style="margin-bottom: 15px">
+    <h2 translate>
+      {{
+        data.id !== undefined && data.id !== null
+          ? "updateCheckin"
+          : "addCheckin"
+      }}
+    </h2>
+    <!-- Hiển thị thông tin ngày được chọn -->
+    <div
+      *ngIf="data.selectedDate"
+      style="font-size: 14px; color: #666; margin-top: 5px"
+    >
+      Ngày: {{ data.selectedDate }}
+    </div>
+  </div>
+
+  <div *ngIf="!data.id">
+    <div mat-dialog-content class="mt-3">
+      <component-input
+        [autofocus]="data.clickType === 'timeIn'"
+        [input]="formGroup.controls['time_start']"
+        [label]="'time-Start'"
+        [type]="'datetime'"
+      >
+      </component-input>
+
+      <component-input
+        [autofocus]="data.clickType === 'timeOut'"
+        [input]="formGroup.controls['time_end']"
+        [label]="'time-End'"
+        [type]="'datetime'"
+      >
+      </component-input>
+
+      <component-search-personnel
+        [input]="formGroup.controls['hrm_staff_id']"
+        [label]="'staff'"
+        [style]="'number'"
+        [initialStaffInfo]="currentStaffInfo"
+        [defaultValue]="currentStaffInfo?.name"
+      >
+      </component-search-personnel>
+
+      <component-select-work-time-type
+        [input]="formGroup.controls['tb_calendar_work_shift_id']"
+        [label]="'shiftName'"
+        
+      >
+      </component-select-work-time-type>
+
+      <component-input [input]="formGroup.controls['note']" [label]="'note'">
+      </component-input>
+    </div>
+  </div>
+
+  <div *ngIf="data.id">
+    <div
+      mat-dialog-content
+      class="mt-3"
+      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"
+    >
+      <!-- Cột 1 -->
+      <component-input
+        [autofocus]="data.clickType === 'timeIn'"
+        [input]="formGroup.controls['time_start']"
+        [label]="'time-Start'"
+        [type]="'datetime'"
+        [disabled]="'isUpdate'"
+      >
+      </component-input>
+
+      <!-- Cột 2 -->
+      <component-input
+        [input]="formGroup.controls['hrm_staff_id']"
+        [label]="'staffCode'"
+        [type]="'number'"
+        [disabled]="'isUpdate'"
+      >
+      </component-input>
+
+      <!-- Cột 1 -->
+      <component-input
+        [autofocus]="data.clickType === 'timeOut'"
+        [input]="formGroup.controls['time_end']"
+        [label]="'time-End'"
+        [type]="'datetime'"
+        [disabled]="'isUpdate'"
+      >
+      </component-input>
+
+      <!-- Cột 2 -->
+      <component-input
+        [input]="formGroup.controls['tb_calendar_work_shift_id']"
+        [label]="'idWorkShift'"
+        [type]="'number'"
+        [disabled]="'isUpdate'"
+      >
+      </component-input>
+
+      <!-- Cột 1 -->
+      <component-input
+        [autofocus]="
+          data.clickType === 'timeIn' &&
+          !formGroup.controls['time_start_mod'].disabled
+        "
+        [input]="formGroup.controls['time_start_mod']"
+        [label]="'timeStartMod'"
+        [type]="'datetime'"
+      >
+      </component-input>
+
+      <!-- Cột 2 -->
+      <component-input
+        [input]="formGroup.controls['reason_start_mod']"
+        [label]="'reasonStartMod'"
+      >
+      </component-input>
+
+      <!-- Cột 1 -->
+      <component-input
+        [autofocus]="
+          data.clickType === 'timeOut' &&
+          !formGroup.controls['time_end_mod'].disabled
+        "
+        [input]="formGroup.controls['time_end_mod']"
+        [label]="'timeEndMod'"
+        [type]="'datetime'"
+      >
+      </component-input>
+
+      <!-- Cột 2 -->
+      <component-input
+        [input]="formGroup.controls['reason_end_mod']"
+        [label]="'reasonEndMod'"
+      >
+      </component-input>
+    </div>
+
+    <component-input
+      [autofocus]="data.clickType === 'pending'"
+      [input]="formGroup.controls['note']"
+      [label]="'note'"
+      [type]="'textarea'"
+    >
+    </component-input>
+  </div>
+
+  <!--  -->
+
+  <div mat-dialog-actions style="display: flex; flex-direction: row-reverse">
+    <div class="d-flex justify-content-end mb-2">
+      <div class="mx-2">
+        <component-button (e_click)="dialogRef.close(false)" [label]="'close'">
+        </component-button>
+      </div>
+
+      <component-button
+        [disabled]="!formGroup.valid"
+        [loading]="loadingBtn"
+        [label]="'save'"
+        [icon]="''"
+        [color]="'green'"
+        (click)="onSubmit()"
+      >
+      </component-button>
+    </div>
+  </div>
+</form>

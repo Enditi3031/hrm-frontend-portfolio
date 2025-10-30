@@ -1,0 +1,186 @@
+<!-- <div class="row">
+    <div class="col-md-6">
+        <mat-card class="" *ngIf="!loading; else Loading">
+            <div class="d-flex w-100 justify-content-between align-items-center mb-3">
+                <app-header-mat [title]="'Ca làm việc'"></app-header-mat>
+                <component-button class="text-center rounded px-2 success" (click)="onProcess({})" [action]="'add'"
+                    [icon]="'add'" [label]="'add'" [type]="'icon'"></component-button>
+            </div>
+            <div class="" *ngIf="table.data && table.data.length > 0; else DataEmpty">
+                <div class="mb-3 border rounded p-2" *ngFor="let row of normalShifts; let i = index">
+                    <div class="position-relative">
+                        <h4 class="mb-0">{{row.nameWorkTimeType}}: {{formatTime(row.start_time)}} -
+                            {{formatTime(row.end_time)}}</h4>
+                        <div class="action">
+                            <button mat-icon-button [matMenuTriggerFor]="menu" class="btn-30 mt-2 rounded-circle">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                            <mat-menu #menu="matMenu" style="min-width: 150px">
+                                <component-button [action]="'edit'" [type]="'mat-menu-item'"
+                                    (click)="onProcess(row)"></component-button>
+                                <component-button [action]="'delete'" [type]="'mat-menu-item'"
+                                    (click)="onOpenPopupConfirmDelete(row)"></component-button>
+                            </mat-menu>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <mat-list class="w-100 ">
+                            <div *ngFor="let r of dataBreakTime; let i = index">
+                                <mat-list-item *ngIf="r.work_time_type_id === row.id  && row.salary_coefficient === 1" class="px-2 cursor-pointer">
+                                    <div class="d-flex justify-content-between align-items-center w-100">
+                                        <div style="width: calc(100% - 20px);" (click)="onProcessTime(+row.id,r)">
+                                            <div matListItemTitle class="matListItem hover-item">
+                                                {{r.title}}: {{formatTime(r.start_time)}} - {{formatTime(r.end_time)}}
+                                            </div>
+                                        </div>
+                                        <div class="action d-flex">
+                                            <button class="border-0 bg-transparent text-danger p-0"
+                                                (click)="onDelete(r)">
+                                                <mat-icon>clear</mat-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </mat-list-item>
+                            </div>
+                            <component-button (click)="onProcessTime(+row.id)" class="w-100" [icon]="'add'"
+                                [label]="'SetBreakTime'" [type]="'mat-menu-item'"></component-button>
+                        </mat-list>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+
+        <ng-template #Loading>
+            <mat-card class="">
+                <component-loading-basic></component-loading-basic>
+            </mat-card>
+        </ng-template>
+
+        <ng-template #DataEmpty>
+            <mat-list-item class="w-100 text-center">
+                <span class="text-danger" translate>notSettingComponent</span>
+            </mat-list-item>
+        </ng-template>
+    </div>
+    <div class="col-md-6">
+        <mat-card class="" *ngIf="!loading; else Loading">
+            <div class="d-flex w-100 justify-content-between align-items-center mb-3">
+                <app-header-mat [title]="'Ca khác'"></app-header-mat>
+                <component-button class="text-center rounded px-2 success" (click)="onProcess({})" [action]="'add'"
+                    [icon]="'add'" [label]="'add'" [type]="'icon'"></component-button>
+            </div>
+            <div class="" *ngIf="table.data && table.data.length > 0; else DataEmpty">
+                <div class="mb-3 border rounded p-2" *ngFor="let row of specialShifts; let i = index">
+                    <div class="position-relative" >
+                        <h4 class="mb-0">{{row.nameWorkTimeType}}: {{formatTime(row.start_time)}} -
+                            {{formatTime(row.end_time)}}</h4>
+                        <div class="action">
+                            <button mat-icon-button [matMenuTriggerFor]="menu" class="btn-30 mt-2 rounded-circle">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                            <mat-menu #menu="matMenu" style="min-width: 150px">
+                                <component-button [action]="'edit'" [type]="'mat-menu-item'"
+                                    (click)="onProcess(row)"></component-button>
+                                <component-button [action]="'delete'" [type]="'mat-menu-item'"
+                                    (click)="onOpenPopupConfirmDelete(row)"></component-button>
+                            </mat-menu>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <mat-list class="w-100 ">
+                            <div *ngFor="let r of dataBreakTime; let i = index">
+                                <mat-list-item *ngIf="r.work_time_type_id === row.id && row.salary_coefficient !== 1" class="px-2 cursor-pointer">
+                                    <div class="d-flex justify-content-between align-items-center w-100">
+                                        <div style="width: calc(100% - 20px);" (click)="onProcessTime(+row.id,r)">
+                                            <div matListItemTitle class="matListItem hover-item">
+                                                {{r.title}}: {{formatTime(r.start_time)}} - {{formatTime(r.end_time)}}
+                                            </div>
+                                        </div>
+                                        <div class="action d-flex">
+                                            <button class="border-0 bg-transparent text-danger p-0"
+                                                (click)="onDelete(r)">
+                                                <mat-icon>clear</mat-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </mat-list-item>
+                            </div>
+                            <component-button (click)="onProcessTime(+row.id)" class="w-100" [icon]="'add'"
+                                [label]="'SetBreakTime'" [type]="'mat-menu-item'"></component-button>
+                        </mat-list>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+
+        <ng-template #Loading>
+            <mat-card class="">
+                <component-loading-basic></component-loading-basic>
+            </mat-card>
+        </ng-template>
+
+        <ng-template #DataEmpty>
+            <mat-list-item class="w-100 text-center">
+                <span class="text-danger" translate>notSettingComponent</span>
+            </mat-list-item>
+        </ng-template>
+    </div>
+</div> -->
+
+<div *ngFor="let item of mergedData" class="timeline-card">
+    <div class="timeline-header">
+        <div class="d-flex justify-content-between cursor-pointer" (click)="onProcess(item)">
+            <app-header-mat [title]=" item.nameWorkTimeType"></app-header-mat>
+            <p class="ml-3">{{ formatHour(item.start_time) }} - {{ formatHour(item.end_time) }}</p>
+        </div>
+        <div class="d-flex justify-content-between cursor-pointer" >
+            <component-button  (click)="onProcessTime(+item.id)" [action]="'add'"
+            [icon]="'add'" [tooltip]="'SetBreakTime'" [type]="'icon'"></component-button>
+        <component-button class="ml-2" (click)="onOpenPopupConfirmDelete(item)" [action]="'delete'"
+            [icon]="'delete'" [tooltip]="'deleteWorktimetype'" [type]="'icon'"></component-button>
+        </div>
+        <!-- <component-button class="text-center rounded px-2 success" (click)="onProcessTime(+item.id)" [action]="'add'"
+            [icon]="'add'" [tooltip]="'SetBreakTime'" [type]="'icon'"></component-button>
+        <component-button class="text-center rounded px-2 success" (click)="onOpenPopupConfirmDelete(item)" [action]="'delete'"
+            [icon]="'delete'" [tooltip]="'delete'" [type]="'icon'"></component-button> -->
+        <!-- <div class="action">
+            <button mat-icon-button [matMenuTriggerFor]="menu" class="btn-30 mt-2 rounded-circle">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" style="min-width: 150px">
+                <component-button [action]="'edit'" [type]="'mat-menu-item'"
+                    (click)="onProcess(row)"></component-button>
+                <component-button [action]="'delete'" [type]="'mat-menu-item'"
+                    (click)="onOpenPopupConfirmDelete(row)"></component-button>
+            </mat-menu>
+        </div> -->
+    </div>
+
+    <div class="timeline-container">
+        <!-- Mốc giờ từ 00:00 đến 23:59 -->
+        <div class="timeline-labels">
+            <span *ngFor="let h of fullDayHours">{{ h }}</span>
+        </div>
+
+        <!-- Thanh timeline -->
+        <div class="timeline-bar">
+            <div *ngFor="let block of getTimelineBlocks(item)" class="block" [ngClass]="block.type"
+                [style.left.%]="getLeft(block.start)" [style.width.%]="getWidth(block.start, block.end)">
+                <div *ngIf="block.type === 'break'" class="d-inline-flex align-items-center justify-content-center">
+                    <span class="cursor-pointer me-1" (click)="onProcessTime(+item.id, block)">
+                        {{ 'Break' | translate }}
+                    </span>
+
+                    <button class="btn btn-link text-danger p-0 ms-1"
+                        (click)="onDelete(block.break); $event.stopPropagation()">
+                        <mat-icon>clear</mat-icon>
+                    </button>
+                </div>
+
+                <span *ngIf="block.type !=='break'" translate>{{ block.type === 'break' ? 'Break' : 'Working' }}</span>
+
+            </div>
+        </div>
+    </div>
+</div>
+<component-button (e_click)="onProcess({})" [action]="'add'" [type]="'mat-fab'"></component-button>

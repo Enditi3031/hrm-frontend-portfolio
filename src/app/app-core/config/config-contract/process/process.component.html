@@ -1,0 +1,24 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+  <div mat-dialog-title>
+    <h2 translate>{{ data.id ? "update" : "add" }}</h2>
+  </div>
+  <div mat-dialog-content class="my-3">
+    <div class="py-2">
+      <component-input [input]="formGroup.controls['CodeContract']" [label]="'CodeContract'"></component-input>
+      <component-input [input]="formGroup.controls['name']" [label]="'NameContract'"></component-input>
+      <!-- <component-input [input]="formGroup.controls['type_contract']" [label]="'type_contract'"></component-input> -->
+      <app-select-type-contract [dataList]="dataType" [isAddnull]="true" [input]="formGroup.controls['type_contract']"></app-select-type-contract>
+      <component-input [input]="formGroup.controls['month_value']" [label]="'MonthValue'" ></component-input>
+      <component-input [input]="formGroup.controls['note']" [label]="'note'" [type]="'textarea'"></component-input>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <div class="d-flex justify-content-end align-items-center w-100" style="gap: 8px;">
+      <div class="">
+        <component-button (e_click)="dialogRef.close(false)" [label]="'close'"></component-button>
+      </div>
+      <component-button [disabled]="!formGroup.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+        [color]="'green'" (click)="onSubmit()"></component-button>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,59 @@
+<mat-card>
+  <div *ngIf="!loading; else Loading">
+    <component-table
+      [filterDate]="false"
+      [titleList]="'personnelLists'"
+      [lastId]="table.lastId"
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [keys]="keys"
+      [sendParams]="this.table.params"
+      [header]="true"
+      [isFilter]="false"
+      (changeData)="getList($event)"
+    >
+      <ng-template
+        #templateCustomizeColumn
+        let-col="col"
+        let-item="item"
+        let-index="index"
+      >
+        <div [(ngSwitch)]="col['field']">
+          <div
+            *ngSwitchCase="'action'"
+            class="d-flex justify-content-center"
+            style="gap: 8px"
+          >
+            <ng-container *ngIf="!isShowPrintQr">
+              <component-button
+                (click)="onUpdate(item)"
+                [action]="'edit'"
+                [type]="'icon'"
+              ></component-button>
+              <component-button
+                (click)="onOpenPopupConfirmDelete(item)"
+                [action]="'delete'"
+                [type]="'icon'"
+              ></component-button>
+            </ng-container>
+            <component-button
+              *ngIf="isShowPrintQr"
+              (click)="onAddItemPrint(item)"
+              [tooltip]="'printPlan'"
+              [color]="'info'"
+              [action]="''"
+              [disabled]="isExistsPrint(item)"
+              [icon]="'arrow_circle_right'"
+              [type]="'icon'"
+            ></component-button>
+          </div>
+        </div>
+      </ng-template>
+    </component-table>
+  </div>
+</mat-card>
+
+<ng-template #Loading>
+  <component-loading-basic></component-loading-basic>
+</ng-template>

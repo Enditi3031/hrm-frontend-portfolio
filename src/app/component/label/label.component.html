@@ -1,0 +1,29 @@
+<div *ngIf="type === 'multiple_line'" class="h-100 w-100">
+    <div class="alert w-100 px-2" [class]="class || 'py-1 alert-light'" [ngClass]="{'py-1': true}">
+        <span *ngIf="title" class="mr-1">
+            {{ title | translate }}:
+        </span>
+        <span class="label-value">
+            {{ value | translate }}
+        </span>
+    </div>
+</div>
+
+<div *ngIf="type !== 'multiple_line'" class="w-100">
+    <div class="alert overflow-hidden w-100 h-100 px-2" [class]="class || 'py-1 alert-light'" [ngClass]="{'py-1': true}">
+        <div class="d-flex align-items-center justify-content-between">
+            <mat-icon class="text-black-50 mr-1 text-left " *ngIf="icon && position === 'left'">{{ icon }}</mat-icon>
+            <div class="text-nowrap w-100 d-inline-flex " [ngClass]="{'justify-content-between': type === 'money' || between}">
+                <span class=" mr-1" *ngIf="title">{{ title | translate }}{{hin?'('+hin+')':''}}:</span>
+                <div class="d-flex justify-content-center">
+                    <span class="label-value px-1">
+                        {{ type === 'money'?moneyValue:value | translate}}
+                    </span>
+                    <span class="label-value float-right" *ngIf="type === 'money' && money.symbol">{{ money.symbol }}
+                    </span>
+                </div>
+            </div>
+            <mat-icon class="text-black-50 mr-1 text-right" *ngIf="icon && position === 'right'">{{ icon }}</mat-icon>
+        </div>
+    </div>
+</div>

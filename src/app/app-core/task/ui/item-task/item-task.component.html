@@ -1,0 +1,146 @@
+<mat-card
+  class="position-relative mb-1 mt-2 px-1 py-2 ml-1 mr-1"
+  style="cursor: pointer"
+  (click)="openSubTask(item); $event.stopPropagation()"
+  [ngStyle]="{
+    'background-color': isSubTaskItem(item) ? '#FBF5DE' : '#FFFFFF'
+  }"
+>
+  <div
+    *ngIf="item.numberOfSubTasks > 0"
+    class="position-absolute top-0 end-0 translate-middle badge rounded-circle text-white"
+    style="
+      width: 18px;
+      height: 18px;
+      font-size: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #68e479;
+    "
+  >
+    {{ item.numberOfSubTasks }}
+  </div>
+  <div class="row px-1 text-center align-items-center py-1">
+    <div
+      *ngFor="let col of cols"
+      [ngClass]="[
+        col.class || 'col',
+        !col.show ? 'd-none' : '',
+        'px-1',
+        'text-center'
+      ]"
+    >
+      <div [ngSwitch]="col.type">
+        <div *ngSwitchCase="'action'" class="d-flex justify-content-center">
+          <component-button
+            (click)="onOpenPopupView(item); $event.stopPropagation()"
+            [action]="'view'"
+            [type]="'icon'"
+            class="mr-2"
+          ></component-button>
+
+          <component-button
+            (click)="onOpenTaskStepDetail(item); $event.stopPropagation()"
+            [action]="'arrow_right'"
+            [type]="'icon'"
+            [tooltip]="'complete'"
+            [disabled]="item.status == StatusTask.hoan_thanh"
+            class="mr-2"
+          ></component-button>
+
+          <component-button
+            [matMenuTriggerFor]="menu"
+            [action]="'menu'"
+            [type]="'icon'"
+            (click)="$event.stopPropagation()"
+          ></component-button>
+
+          <mat-menu #menu="matMenu">
+            <button
+              mat-menu-item
+              (click)="
+                onProcess({
+                  task_master_id: item.id,
+                  task_master_code: item.code,
+                  project_id: item.project_id,
+                  project_code: item.project_code,
+                  project_name: item.project_name
+                })
+              "
+              *ngIf="isSubTask"
+            >
+              <mat-icon>add</mat-icon>
+              <span>Thêm</span>
+            </button>
+
+            <button mat-menu-item (click)="onProcess(item)">
+              <mat-icon>edit</mat-icon>
+              <span>Sửa</span>
+            </button>
+
+            <button
+              *ngIf="isDelete"
+              mat-menu-item
+              (click)="onOpenPopupConfirmDelete(item)"
+            >
+              <mat-icon>delete</mat-icon>
+              <span>Xoá</span>
+            </button>
+            <button mat-menu-item (click)="onCanceltask(item)">
+              <mat-icon>cancel</mat-icon>
+              <span>Huỷ</span>
+            </button>
+          </mat-menu>
+        </div>
+        <div *ngSwitchCase="'status'">
+          <component-label
+            *ngIf="item[col.status_key] !== ''"
+            [class]="
+              'd-block w-100 mb-0 py-1  ' +
+              (col.status_color_field
+                ? col.status_color_field[item[col.status_key]]
+                : col.status_color[+item[col.status_key] || 0])
+            "
+            [value]="item[col.field]"
+          ></component-label>
+        </div>
+        <div *ngSwitchCase="'datetime'">
+          <span *ngIf="!col.edit; else inputEdit">
+            {{ formatDateTime(item[col.field]) }}
+            <!-- {{item[col.field]}} -->
+          </span>
+        </div>
+        <div *ngSwitchCase="'date'">
+          <span *ngIf="!col.edit; else inputEdit">
+            {{ formatDate(item[col.field]) }}
+            <!-- {{item[col.field]}} -->
+          </span>
+        </div>
+        <div *ngSwitchDefault>
+          <p class="mb-1 fs-6 text-dark fw-normal">
+            {{ col.field === "index" ? index + 1 : item[col.field] }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-card>
+<div *ngIf="showDetail">
+  <mat-card class="mb-1 mt-2 px-1 py-2 ml-4" style="background-color: #f2faff">
+    <app-task-step
+      [item]="item"
+      (savedSuccessfully)="onTaskStepSaved()"
+      (onReload)="getDataById()"
+      [reload$]="$reload_step.asObservable()"
+    ></app-task-step>
+    <ng-container *ngFor="let item of dataListSubTask; let index = index">
+      <app-item-task
+        [item]="item"
+        [cols]="cols"
+        [index]="index"
+        (onReload)="getDataById()"
+      ></app-item-task>
+    </ng-container>
+  </mat-card>
+</div>

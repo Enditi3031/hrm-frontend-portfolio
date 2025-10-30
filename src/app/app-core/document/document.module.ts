@@ -1,0 +1,44 @@
+
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { Routes, RouterModule } from "@angular/router";
+import { TranslateModule } from "@ngx-translate/core";
+import { ComponentInputModule } from "~/component/input";
+import { ComponentButtonModule } from "~/component/button";
+import { ComponentTableModule } from "~/component/table";
+import { ComponentLabelModule, ComponentLoadingModule } from "~/component";
+import { MatCardModule } from "@angular/material/card";
+
+const componentList = [
+  ComponentButtonModule,
+  ComponentInputModule,
+  ComponentTableModule,
+  ComponentLoadingModule,
+  ComponentLabelModule,
+  MatCardModule,
+
+]
+
+
+import { HeaderMatModule } from "~/component/header-mat/header-mat.module";
+
+const appRoutes: Routes = [
+  { path: "", redirectTo: "document" },
+  { path: "document", loadChildren: () => import("./document/document.module").then((r) => r.DocumentModule) },
+  
+];
+@NgModule({
+  imports: [
+    CommonModule,
+    TranslateModule,
+    RouterModule.forChild(appRoutes),
+    componentList,
+    ComponentInputModule,
+    HeaderMatModule,
+    
+  ],
+  declarations: [],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+
+export class DocumentModule {}

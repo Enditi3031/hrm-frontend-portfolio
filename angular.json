@@ -1,0 +1,223 @@
+{
+    "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+    "cli": {
+        "analytics": "118fc4c9-eba2-4cc1-bb73-6338a65e8c4a"
+    },
+    "version": 1,
+    "newProjectRoot": "projects",
+    "projects": {
+        "erp": {
+            "projectType": "application",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "scss"
+                },
+                "@schematics/angular:application": {
+                    "strict": true
+                }
+            },
+            "root": "",
+            "sourceRoot": "src",
+            "prefix": "app",
+            "architect": {
+                "build": {
+                    "builder": "@angular-devkit/build-angular:browser",
+                    "options": {
+                        "outputPath": "dist",
+                        "index": "src/index.html",
+                        "main": "src/main.ts",
+                        "polyfills": "src/polyfills.ts",
+                        "tsConfig": "tsconfig.app.json",
+                        "inlineStyleLanguage": "scss",
+                        "aot": true,
+                        "assets": [
+                            "src/favicon.ico",
+                            "src/assets"
+                        ],
+                        "scripts": [
+                            "src/scripts/index.js",
+                            "src/scripts/bootstrap.js"
+                        ],
+                        "styles": [
+                            "src/styles/styles.scss",
+                            "src/styles/bootstrap.css"
+                        ]
+                    },
+                    "configurations": {
+                        "production": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.prod.ts"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "optimization": true,
+                            "sourceMap": false,
+                            "extractCss": true,
+                            "namedChunks": false,
+                            "aot": true,
+                            "extractLicenses": true,
+                            "vendorChunk": false,
+                            "buildOptimizer": true
+                        },
+                        "uat": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.uat.ts"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "optimization": true,
+                            "sourceMap": false,
+                            "extractCss": true,
+                            "namedChunks": false,
+                            "aot": true,
+                            "extractLicenses": true,
+                            "vendorChunk": false,
+                            "buildOptimizer": true
+                        },
+                        "dev": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.dev.ts"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "optimization": true,
+                            "sourceMap": false,
+                            "extractCss": true,
+                            "namedChunks": false,
+                            "aot": true,
+                            "extractLicenses": true,
+                            "vendorChunk": false,
+                            "buildOptimizer": true
+                        },
+                        "development": {
+                            "buildOptimizer": false,
+                            "optimization": false,
+                            "vendorChunk": true,
+                            "extractLicenses": false,
+                            "sourceMap": true
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "serve": {
+                    "builder": "@angular-devkit/build-angular:dev-server",
+                    "configurations": {
+                        "production": {
+                            "browserTarget": "erp:build:production"
+                        },
+                        "uat": {
+                            "browserTarget": "erp:build:uat"
+                        },
+                        "dev": {
+                            "browserTarget": "erp:build:dev"
+                        },
+                        "development": {
+                            "browserTarget": "erp:build:development"
+                        }
+                    },
+                    "defaultConfiguration": "development"
+                },
+                "extract-i18n": {
+                    "builder": "@angular-devkit/build-angular:extract-i18n",
+                    "options": {
+                        "browserTarget": "erp:build"
+                    }
+                },
+                "test": {
+                    "builder": "@angular-devkit/build-angular:karma",
+                    "options": {
+                        "main": "src/test.ts",
+                        "polyfills": "src/polyfills.ts",
+                        "tsConfig": "tsconfig.spec.json",
+                        "karmaConfig": "karma.conf.js",
+                        "inlineStyleLanguage": "scss",
+                        "assets": [
+                            "src/favicon.ico",
+                            "src/assets"
+                        ],
+                        "scripts": [
+                            "src/scripts/index.js",
+                            "src/scripts/bootstrap.js"
+                        ],
+                        "styles": [
+                            "src/styles/styles.scss",
+                            "src/styles/bootstrap.css"
+                        ]
+                    }
+                }
+            }
+        },
+        "menu": {
+            "projectType": "library",
+            "root": "projects/menu",
+            "sourceRoot": "projects/menu/src",
+            "prefix": "lib",
+            "architect": {
+                "build": {
+                    "builder": "@angular-devkit/build-angular:ng-packagr",
+                    "options": {
+                        "project": "projects/menu/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/menu/tsconfig.lib.prod.json"
+                        },
+                        "uat": {
+                            "tsConfig": "projects/menu/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/menu/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular-devkit/build-angular:karma",
+                    "options": {
+                        "main": "projects/menu/src/test.ts",
+                        "tsConfig": "projects/menu/tsconfig.spec.json",
+                        "karmaConfig": "projects/menu/karma.conf.js"
+                    }
+                }
+            }
+        },
+        "my-angular-lib": {
+            "projectType": "library",
+            "root": "projects/my-angular-lib",
+            "sourceRoot": "projects/my-angular-lib/src",
+            "prefix": "lib",
+            "architect": {
+                "build": {
+                    "builder": "@angular-devkit/build-angular:ng-packagr",
+                    "options": {
+                        "project": "projects/my-angular-lib/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/my-angular-lib/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/my-angular-lib/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular-devkit/build-angular:karma",
+                    "options": {
+                        "main": "projects/my-angular-lib/src/test.ts",
+                        "tsConfig": "projects/my-angular-lib/tsconfig.spec.json",
+                        "karmaConfig": "projects/my-angular-lib/karma.conf.js"
+                    }
+                }
+            }
+        }
+    },
+    "defaultProject": "erp"
+}

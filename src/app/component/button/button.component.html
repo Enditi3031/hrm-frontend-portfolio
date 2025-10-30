@@ -1,0 +1,100 @@
+<div [(ngSwitch)]="type" class="">
+    <div *ngSwitchCase="'menu'">
+        <div class="fixed-action-btn-menu text-black-50 class " *ngIf="isPermission()">
+            <a [matBadge]="numberMatBadge" [matBadgeColor]="numberMatBadge != 0 ? 'primary': 'warn'"
+                [matTooltip]=" tooltip | translate " matTooltipPosition="above" mat-fab
+                style="width: 45px; height: 45px; background-color: #d1ecf1; color: #0c5460;"
+                (click)="isShowMenuTemplate=!isShowMenuTemplate">
+                <mat-icon [style.marginTop]="'-10px'">{{ 'list' }}</mat-icon>
+            </a>
+            <div class="template-menu-" *ngIf="isShowMenuTemplate">
+                <div class="d-flex align-items-end" style="flex-direction: column; align-items: end; gap: 10px;">
+                    <ng-container *ngFor="let scr of list_screen">
+                        <ng-container *ngIf="per_screen.includes(scr.key || '') || scr.not_per">
+                            <component-button [class]="'alert-info'" class="btn-shadow"
+                                [iconRight]="'arrow_forward_ios'" [label]="scr.title"
+                                (e_click)="navigateTo(scr)"></component-button>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div *ngSwitchCase="'menu-template'">
+        <div class="text-black-50" style="position: relative;">
+            <a [matBadge]="numberMatBadge" [matBadgeColor]="numberMatBadge != 0 ? 'primary': 'warn'"
+                [matTooltip]=" tooltip | translate " matTooltipPosition="above" mat-fab
+                style="width: 40px; height: 40px; background-color: #c3e6cb; color: #155724;"
+                (click)="isShowMenuTemplate=!isShowMenuTemplate">
+                <!-- class="custom-icon"  -->
+                <mat-icon [style.marginTop]="'-15px'">{{ 'playlist_add' }}</mat-icon>
+            </a>
+            <div [class]="'template-menu-'+position" *ngIf="isShowMenuTemplate" style="z-index: 999999;">
+                <ng-container *ngTemplateOutlet="templates_menu"> </ng-container>
+            </div>
+        </div>
+    </div>
+
+    <div *ngSwitchCase="'icon'">
+        <button *ngIf="icon !== ''" mat-icon-button [style.borderRadius]="'5px'" [color]="color"
+            style="border: 1px solid #ab2323;" [disabled]="disabled" class="border-primary btn-30" [ngClass]="class"
+            [matBadge]="numberMatBadge" [matBadgeColor]="numberMatBadge != 0 ? 'primary': 'warn'"
+            [matTooltip]="(tooltip || '') | translate " matTooltipPosition="above" type="button">
+            <mat-icon class="custom-icon"> {{ icon }}</mat-icon>
+        </button>
+    </div>
+    <!-- icon-custom -->
+     <div *ngSwitchCase="'icon-custom'">
+        <button *ngIf="icon !== ''" mat-icon-button [style.borderRadius]="'5px'" [color]="color"
+            style="border: 1px solid #ab2323;" [disabled]="disabled" class="border-primary btn-40" [ngClass]="class"
+            [matBadge]="numberMatBadge" [matBadgeColor]="numberMatBadge != 0 ? 'primary': 'warn'"
+            [matTooltip]="(tooltip || '') | translate " matTooltipPosition="above" type="button">
+            <mat-icon class="custom-icon"> {{ icon }}</mat-icon>
+        </button>
+    </div>
+    <div *ngSwitchCase="'mat-fab'">
+        <div class="fixed-action-btn text-black-50">
+            <a [matBadge]="numberMatBadge" [matBadgeColor]="numberMatBadge != 0 ? 'primary': 'warn'"
+                [matTooltip]=" tooltip | translate " matTooltipPosition="above" mat-fab
+                [style.backgroundColor]="!disabled?colorConfig[color]:''"
+                [style.color]="colorConfig[color]&&!disabled?'white':''" keyboard-create [color]="color"
+                (click)="isShowMenuTemplate=!isShowMenuTemplate">
+                <!-- class="custom-icon"  -->
+                <mat-icon [style.transform]=" action == 'send' ? 'rotate(-45deg)' : 'rotate(0deg)' ">
+                    {{ icon }}</mat-icon>
+
+            </a>
+            <div class="template-menu-" *ngIf="isShowMenuTemplate">
+                <ng-container *ngTemplateOutlet="templates_menu"> </ng-container>
+            </div>
+        </div>
+    </div>
+    <div *ngSwitchCase="'mat-menu-item'">
+        <button mat-menu-item style="height: 40px;line-height: 40px;" class="w-100 border-0 w-100" type="button">
+            <div class="d-flex align-items-center ">
+                <mat-icon class="mr-2 custom-icon" *ngIf="icon !== '' && icon"> {{ icon }}</mat-icon>
+                <span class="custom-span" translate *ngIf="label !== '' && label">{{ label }}</span>
+            </div>
+        </button>
+    </div>
+
+    <div *ngSwitchDefault>
+        <button [matTooltip]="(tooltip || '') | translate " [style.width]="fullWidth?'100%':''"
+            [style.borderRadius]="borderRadius" [matBadgeHidden]="!numberMatBadge" [style.width]="width" mat-flat-button
+            [color]="color" [matBadge]="numberMatBadge" [matBadgeColor]="numberMatBadge != 0 ? 'primary': 'warn'"
+            [disabled]="disabled" [type]="'button'" [style.backgroundColor]="!disabled?colorConfig[color]:''"
+            [style.color]="colorConfig[color]&&!disabled?'white':''"
+            [ngClass]=" {'mat-success': color && color == 'success' } + ' ' + [ class ]">
+            <div class="d-flex align-items-center justify-content-center">
+                <mat-icon class="mr-1 custom-icon" *ngIf="icon !== '' && icon"> {{ icon }}</mat-icon>
+                <span class="custom-span" *ngIf="label !== '' && label">{{ label |translate }}</span>
+                <div *ngIf="loading"
+                    style="background-color: rgba(255, 255, 255, 0.2); position: absolute; top: 0; right: 0;bottom: 0;left: 0; display: flex; justify-content: center;align-items: center;">
+                    <mat-spinner diameter="20" strokeWidth="2"></mat-spinner>
+                </div>
+                <mat-icon class="ml-1 custom-icon" *ngIf="iconRight != ''"> {{ iconRight }}</mat-icon>
+            </div>
+        </button>
+    </div>
+</div>

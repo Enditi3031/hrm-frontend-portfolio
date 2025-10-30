@@ -1,0 +1,17 @@
+<footer class="bg-white">
+    <div style="font-size: small;" class="border-top py-2 text-right pr-2">
+        <div *ngIf="isLogin" style="position: absolute; top: 50%; left: 290px; transform: translateY(-50%);">
+            <component-button [label]="'productionExperience'" [icon]="'auto_stories'" [class]="'border-0 text-primary'"
+                (e_click)="openProductionExperience()"></component-button>
+        </div>
+        <a href="https://chips.vn" target="_blank" rel="noopener noreferrer"
+            style="text-decoration: none;color: black;">© 2025
+            <span style="color: #f39201;">Chips</span>. All rights reserved</a>&ensp;
+        <span class="mx-2">|</span>&ensp;<a href="https://chips.vn/legal" target="_blank" rel="noopener noreferrer"
+            style="text-decoration: none; color: black;">Legal</a>
+        <!-- <div
+            style="font-size: 16px; font-weight: 500; flex: 1; text-align: center; color: red; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+            <div>{{getTitleSystem()|translate}}</div>
+        </div> -->
+    </div>
+</footer>

@@ -1,0 +1,35 @@
+<component-table [titleList]="'addUserToGroup'" [cols]="table.cols" [data]="table.data" [total]="table.total" [lastId]="table.lastId" [sendParams]="params" (changeData)="getList($event)" [filterDate]="false" [footer]="true">
+    <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+        <div [(ngSwitch)]="col['field']">
+            <div *ngSwitchCase="'user_level'">
+                <div *ngIf="item[keys.user_level] === '0'">{{ 'corporation' | translate}}</div>
+                <div *ngIf="item[keys.user_level] === '1'">{{ 'memberCompany' | translate}}
+                </div>
+                <div *ngIf="item[keys.user_level] === '2'">{{ 'branchCompany' | translate}}
+                </div>
+                <div *ngIf="item[keys.user_level] === '3'">{{ 'agency' | translate}}</div>
+                <div *ngIf="item[keys.user_level] === '4'">{{ 'farmer' | translate}}</div>
+            </div>
+
+            <div *ngSwitchCase="'select'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                <mat-checkbox [color]="'primary'" [disabled]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'" (change)="changeSelectStatus(item)">
+                </mat-checkbox>
+            </div>
+            <div *ngSwitchCase="'action'" class="d-flex justify-content-center align-items-center">
+
+                <mat-checkbox [color]="'primary'" [disabled]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'" (change)="changeSelectStatus(item)">
+                </mat-checkbox>
+                <!-- <component-button (e_click)="changeSelectStatus(item)" [label]="'add'" [icon]="'add'" type="icon" [color]="'green'"></component-button> -->
+            </div>
+        </div>
+    </ng-template>
+</component-table>
+
+<div class="d-flex justify-content-end" style="gap: 10px;">
+    <component-button (e_click)="dialogRef.close()" [label]="'close'" [icon]="'close'"></component-button>
+    <component-button (e_click)="process()" [label]="'save'" [icon]="'save'" [color]="'green'"></component-button>
+</div>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

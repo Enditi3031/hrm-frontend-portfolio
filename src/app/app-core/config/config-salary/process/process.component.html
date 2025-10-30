@@ -1,0 +1,36 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+    <div mat-dialog-title>
+        <h2 translate>{{ data.id ? "updateScaleSalary" : "addScaleSalary" }}</h2>
+    </div>
+    <div mat-dialog-content class="mt-3">
+        <div class="py-2">
+
+            <component-input [input]="formGroup.controls['code']" [label]="'code_salary'"></component-input>
+
+            <component-input [input]="formGroup.controls['name']" [label]="'name_salary'"></component-input>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['min_salary']" [type]="'number'"
+                        [label]="'min_salary'"></component-input>
+                </div>
+                <div class="col-md-6">
+                    <component-input [input]="formGroup.controls['max_salary']" [type]="'number'"
+                        [label]="'max_salary'"></component-input>
+                </div>
+            </div>
+            <component-input [input]="formGroup.controls['note']" [type]="'textarea'"
+                [label]="'note'"></component-input>
+        </div>
+
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end align-items-center w-100" style="gap: 8px;">
+            <div class="">
+                <component-button (e_click)="dialogRef.close(false)" [label]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!formGroup.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onSubmit()"></component-button>
+        </div>
+    </div>
+</form>

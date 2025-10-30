@@ -1,0 +1,8 @@
+<div class="component-input">
+  <mat-form-field appearance="outline" style="width: 100px;" class="mb-0">
+    <mat-label translate>year</mat-label>
+    <input matInput readonly [(ngModel)]="year"  [matDatepicker]="dp">
+    <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+    <mat-datepicker #dp startView="multi-year" (yearSelected)="chosenYearHandler($event, dp)"></mat-datepicker>
+  </mat-form-field>
+</div>

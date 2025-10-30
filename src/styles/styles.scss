@@ -1,0 +1,633 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use "~@angular/material" as mat;
+// Plus imports for other components in your app.
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$y-primary: mat.define-palette(mat.$indigo-palette);
+$y-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+// The warn palette is optional (defaults to red).
+$y-warn: mat.define-palette(mat.$red-palette);
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$y-theme: mat.define-light-theme(
+    (
+        color: (
+            primary: $y-primary,
+            accent: $y-accent,
+            warn: $y-warn
+        )
+    )
+);
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-component-themes($y-theme);
+
+/* You can add global styles to this file, and also import other style files */
+
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~@angular/material/prebuilt-themes/indigo-pink.css"; // in official docs
+// @import "~ng-pick-datetime/assets/style/picker.min.css";
+@import "./input.scss";
+@import "../../node_modules/angular-calendar/css/angular-calendar.css";
+
+:root {
+    --color-primary: #3f51b5;
+    --color-blue: #dbeefdf3;
+}
+
+html,
+body,
+material-app,
+mat-sidenav-container,
+.my-content,
+app-root {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    text-align: left;
+    background-color: #fff;
+}
+
+::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+    overflow: visible;
+    background-color: transparent;
+
+    &-thumb {
+        background-color: rgba(124, 122, 122, 0.3);
+        border: 5px solid transparent;
+        min-height: 15px;
+        min-width: 15px;
+        height: 15px;
+        width: 15px;
+    }
+
+    &-button {
+        height: 8px;
+        width: 0px;
+    }
+
+    &-thumb {
+        background: #b9b6b6;
+    }
+
+    .app-header-right & {
+        width: 0px;
+    }
+}
+
+mat-accordion {
+    mat-expansion-panel-header {
+        border-radius: 0 !important;
+        height: 48px !important;
+        position: relative;
+        z-index: 9;
+        background-color: white !important;
+
+        mat-panel-title {
+            font-weight: 500;
+        }
+    }
+
+    .mat-expansion-panel-body {
+        max-height: calc(100vh - 200px);
+        overflow: auto;
+    }
+
+    mat-expansion-panel {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) !important;
+        border-radius: 8px !important;
+    }
+
+    mat-action-row {
+        height: 40px !important;
+        padding: 0 !important;
+        background-color: var(--color-blue);
+        border: 0 !important;
+        position: sticky;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 0;
+    }
+}
+
+mat-card {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px !important;
+
+    .mat-card-header-text,
+    .mat-card-content {
+        margin: 0;
+    }
+
+    .mat-card-actions {
+        margin: 0;
+    }
+}
+
+mat-tab-group {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px !important;
+    background-color: white;
+}
+
+.fixed-action-btn {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    padding-top: 15px;
+    margin-bottom: 0;
+    z-index: 997;
+}
+
+.fixed-action-btn-menu {
+    position: fixed;
+    bottom: 40px;
+    right: 20px;
+    padding-top: 15px;
+    margin-bottom: 0;
+    z-index: 997;
+}
+
+.position-sticky-bottom {
+    position: sticky;
+    z-index: 9;
+    bottom: 35px;
+    padding: 0;
+    background-color: white;
+    // margin-top: 15px;
+    margin-right: -15px;
+    margin-left: -15px;
+    margin-bottom: -15px;
+}
+
+.position-sticky-bottom-zero {
+    position: sticky;
+    z-index: 9;
+    bottom: 0px;
+    padding: 0;
+    background-color: white;
+    margin-top: 15px;
+    margin-right: -15px;
+    margin-left: -15px;
+    margin-bottom: -15px !important;
+}
+
+.btn-shadow {
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.item-link-active {
+    background-color: #3f51b5 !important;
+    color: #fafafa !important;
+}
+
+.item-link-unactive-border {
+    font-weight: 500;
+    border-bottom: 2px solid #fafafa !important;
+}
+
+.success-order {
+    font-size: 12px;
+    padding: 2px 10px;
+    font-weight: 500;
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    border-radius: 3px;
+}
+
+button:active,
+button:focus {
+    outline: none !important;
+}
+
+div.mat-expansion-panel-body {
+    padding: 0 !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.bg-app {
+    background-color: #3f51b5 !important;
+    color: white;
+}
+
+.text-app {
+    color: var(--color-primary) !important;
+}
+
+mat-list {
+    padding: 0 !important;
+
+    &-item {
+        line-height: initial;
+        color: #000;
+
+        .mat-list-item-content {
+            padding: 5px 8px !important;
+        }
+
+        &.active {
+            background-color: var(--color-primary) !important;
+            color: #fafafa !important;
+            .sub__title {
+                color: #fafafa !important;
+            }
+        }
+
+        .matListItem {
+            &.sub__title {
+                color: #666666;
+                font-size: small;
+            }
+        }
+    }
+}
+
+.alert-start {
+    background-color: rgb(255, 234, 234);
+    border: 1px solid rgb(130, 130, 130);
+    color: rgb(130, 130, 130);
+}
+
+.alert-orange {
+    background-color: rgb(255, 202, 104);
+    border-color: rgb(83, 54, 0);
+    color: rgb(83, 54, 0);
+}
+
+.alert-done {
+    background-color: #bcf9b7;
+    color: #0f672e;
+    border-color: #0f672e;
+}
+
+.chip-green {
+    background-color: #bcf9b7 !important;
+    color: #0f672e !important;
+}
+
+.alert-cancel {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.alert-remove {
+    background-color: whitesmoke;
+}
+
+.alert-red {
+    background-color: #ec6563;
+    color: #fff;
+}
+
+.alert-green {
+    background-color: green;
+    color: #fff;
+}
+
+// .alert-orange {
+//     background-color: orange;
+//     color: #fff;
+// }
+
+.alert-remove-two {
+    background-color: #dbdbdb;
+}
+
+.alert-blue {
+    background-color: #86beed;
+    color: #000;
+}
+
+.process-bar-orange {
+    .mat-progress-bar-fill::after {
+        background-color: orange;
+    }
+
+    .mat-progress-bar-buffer {
+        background-color: #ffdaab;
+    }
+}
+
+.text-alert-warning {
+    color: #a97e00 !important;
+}
+
+.process-bar-green {
+    .mat-progress-bar-fill::after {
+        background-color: #28a745;
+    }
+
+    .mat-progress-bar-buffer {
+        background-color: #a9e4b7;
+    }
+}
+
+.scroll-hidden::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.line-limit-two {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    min-width: 100px;
+}
+
+.sticky-action {
+    position: sticky;
+    bottom: 40px;
+}
+
+.hidden-sticky-table {
+    .mat-table-sticky {
+        position: unset !important;
+    }
+}
+
+mat-card {
+    &.master-card {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        flex-direction: column;
+
+        mat-card-content {
+            // flex: 1;
+        }
+
+        mat-card-actions {
+            position: sticky;
+            bottom: 40px;
+            background-color: #fff;
+            transition: all 0.2s linear;
+        }
+    }
+}
+
+.info-object {
+    word-wrap: break-word;
+    font-size: 10px;
+    line-height: 14px;
+    margin-top: -15px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding-bottom: 20px;
+    color: #007bff;
+    z-index: 99999 !important;
+}
+
+.mat-tab-attribute {
+    .mat-tab-label {
+        min-width: unset !important;
+        transition: all 0.2s linear;
+        opacity: 1 !important;
+        height: 40px !important;
+    }
+
+    .mat-tab-header-pagination {
+        display: none !important;
+    }
+
+    .mat-tab-label-active {
+        background-color: #3f51b5 !important;
+        color: #fff;
+    }
+}
+
+.dialog-no-padding .mat-dialog-container {
+    padding: 0;
+}
+
+.dialog-full-width {
+    max-width: 100vw !important;
+
+    .mat-dialog-container {
+        width: 100vw !important;
+        min-width: 100vw;
+        min-height: 100vh;
+        padding: 0;
+        max-width: 100vw !important;
+    }
+}
+
+.dialog-no-padding-full-width-child {
+    max-width: 100vw !important;
+
+    .mat-dialog-container {
+        width: 100vw !important;
+        min-width: 100vw;
+        min-height: 100vh;
+        padding: 0;
+        max-width: 100vw !important;
+        margin-top: 100px;
+    }
+}
+
+td.mat-table-sticky.mat-column-checkbox {
+    width: 30px !important;
+}
+
+.font-weight-500 {
+    font-weight: 500 !important;
+}
+
+.remove-margin-bottom-input {
+    margin-bottom: 0px !important;
+}
+
+.custom-qrcode img {
+    display: flex;
+    justify-content: center;
+
+    & > img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+.custom-qrcode-100 {
+    display: flex;
+    justify-content: center;
+
+    & > img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+.custom-qrcode-300 {
+    display: flex;
+    justify-content: center;
+
+    & > img {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+.custom-qrcode-30 {
+    display: flex;
+    justify-content: center;
+
+    & > img {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+.custom-qrcode-50 {
+    display: flex;
+    justify-content: center;
+
+    & > img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.custom-btn-back .fixed-action-btn {
+    margin-bottom: 80px !important;
+}
+
+.edit-template-print {
+    border: 2px solid #007bff !important;
+    border-radius: 3px;
+}
+
+.hidden-scroll-mat-tab {
+    .mat-tab-body-content {
+        overflow-x: hidden;
+    }
+}
+
+.br-excel {
+    border-right: 1px solid #d2d2d2;
+}
+
+.bb-excel {
+    border-bottom: 1px solid #d2d2d2;
+}
+
+.bl-excel {
+    border-left: 1px solid #d2d2d2;
+}
+
+.bt-excel {
+    border-top: 1px solid #d2d2d2;
+}
+
+.b-excel {
+    border: 1px solid #d2d2d2;
+    :last-child {
+        border: none;
+    }
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.text-12 {
+    font-size: 12px;
+}
+
+.cdk-overlay-container {
+    z-index: 999999;
+}
+
+.gap-10 {
+    gap: 10px;
+}
+
+.gap-20 {
+    gap: 20px;
+}
+
+.mat-tab-hidden-overflow {
+    .mat-tab-body-content {
+        overflow: hidden !important;
+    }
+}
+
+.mat-tab-hidden-shadow {
+    &.mat-tab-group {
+        box-shadow: none !important;
+    }
+}
+
+.line {
+    border-top: 1px dashed rgb(126, 126, 126);
+    /* Đường gạch ngang */
+    width: 100%;
+    /* Chiều rộng của đường */
+    margin: 5px 0;
+    /* Khoảng cách trên và dưới */
+    margin-bottom: 20px;
+}
+
+.cke_dialog_container {
+    z-index: 999999999999 !important;
+}
+
+.cke_dialog_background_cover {
+    z-index: 999999999999 !important;
+}
+
+.cke_panel {
+    z-index: 999999999999 !important;
+}
+
+.note-input {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    white-space: nowrap;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-size: 10px;
+}
+/* Add application styles & imports to this file! */
+@import "~codemirror/lib/codemirror.css";
+@import "~codemirror/addon/lint/lint.css";
+@import "~codemirror/addon/hint/show-hint.css";

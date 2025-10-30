@@ -1,0 +1,345 @@
+.component-input {
+  mat-form-field {
+    margin-bottom: 18px;
+    margin-top: 4px;
+
+    input,
+    textarea,
+    .mat-select-value {
+      margin: 0;
+    }
+
+    textarea {
+      padding: 10px 0px !important;
+    }
+
+    &:not(.mat-form-field-appearance-outline) .mat-form-field-label-wrapper {
+      display: none;
+    }
+
+    .mat-error {
+      font-size: 12px;
+    }
+  }
+
+  .mat-form-field-suffix > div,
+  sat-datepicker-toggle > button,
+  mat-datepicker-toggle > button {
+    width: 24px !important;
+    height: 24px !important;
+    line-height: 20px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  div[matTextPrefix] > .mat-icon,
+  .mat-form-field-suffix > div .mat-icon,
+  sat-datepicker-toggle > button .mat-icon,
+  sat-datepicker-toggle > button svg,
+  mat-datepicker-toggle > button .mat-icon,
+  mat-datepicker-toggle > button svg {
+    font-size: 18px !important;
+    height: 18px !important;
+    width: 18px !important;
+    line-height: 18px !important;
+    opacity: 0.8;
+  }
+
+  .mat-form-field {
+    &:not(.mat-form-field-appearance-outline) .mat-form-field-flex {
+      border-radius: 3px;
+    }
+
+    .mat-form-field-prefix {
+      top: -2px !important;
+      padding-right: 5px !important;
+    }
+
+    .mat-form-field-infix {
+      padding: 0px 0px;
+      min-height: 40px;
+      color: #3c4043;
+      border-top: 0 !important;
+      align-items: center;
+      display: flex !important;
+      width: auto !important;
+    }
+
+    .mat-form-field-wrapper {
+      margin-bottom: 0px !important;
+      padding: 0 !important;
+    }
+
+    .mat-form-field-underline {
+      background-color: transparent !important;
+      top: 100% !important;
+    }
+
+    .mat-input-element {
+      font-size: 15px !important;
+    }
+
+    textarea.mat-input-element::placeholder,
+    input.mat-input-element::placeholder,
+    .mat-select-value .mat-select-placeholder {
+      color: #616161 !important;
+      -webkit-text-fill-color: #616161 !important;
+      transition: initial !important;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .mat-form-field-subscript-wrapper {
+      top: 100%;
+      margin-top: 3px !important;
+      padding: 0 !important;
+      // white-space: nowrap !important;
+    }
+  }
+
+  .mat-placeholder-required {
+    color: red !important;
+  }
+
+  .mat-form-field-appearance-outline {
+    .mat-form-field-outline {
+      top: 0 !important;
+    }
+
+    .mat-select-value-text,
+    .mat-form-field-label {
+      font-size: 14px;
+      top: 2.5em !important;
+      margin-top: -0.9em;
+    }
+
+    .mat-form-field-infix {
+      padding: 0px 0px;
+      // min-height: 36px;
+      //
+      min-height: 40px;
+
+      color: #3c4043;
+      border-top: 0 !important;
+      width: auto !important;
+      //height: 40px;
+    }
+
+    .mat-form-field-wrapper {
+      margin-bottom: 0px !important;
+      padding-bottom: 0 !important;
+    }
+
+    .mat-select-arrow-wrapper {
+      transform: translateY(-2%) !important;
+    }
+  }
+
+  .mat-form-field
+    .mat-form-field-appearance-outline.mat-form-field-can-float
+    .mat-input-server:focus
+    + .mat-form-field-label-wrapper
+    .mat-form-field-label,
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float
+    .mat-form-field-label {
+    -webkit-transform: translateY(-1.1em) scale(0.75);
+    transform: translateY(-1.1em) scale(0.75);
+  }
+
+  .mat-radio-button {
+    .mat-radio-ripple {
+      height: 30px !important;
+      width: 30px !important;
+      left: calc(50% - 15px) !important;
+      top: calc(50% - 15px) !important;
+      border-radius: 50%;
+    }
+
+    .mat-radio-container {
+      height: 15px !important;
+      width: 15px !important;
+
+      .mat-radio-outer-circle {
+        height: 15px !important;
+        width: 15px !important;
+      }
+
+      .mat-radio-inner-circle {
+        height: 15px !important;
+        width: 15px !important;
+      }
+    }
+  }
+
+  mat-option {
+    .mat-option:not([null-option]) {
+      height: 39px !important;
+      line-height: 39px !important;
+    }
+  }
+
+  mat-checkbox {
+    > label {
+      margin: 0 !important;
+    }
+  }
+
+  .mat-autocomplete-panel {
+    min-width: 250px;
+
+    > mat-option {
+      border-bottom: 1px solid #dee2e6 !important;
+      font-size: 14px;
+      line-height: unset !important;
+
+      &-item {
+        div:first-child {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font-size: 14px;
+        }
+
+        div:last-child > span {
+          font-size: 12px;
+          flex: 1;
+        }
+      }
+    }
+  }
+
+  mat-input-container.mat-input-focused label {
+    display: none;
+  }
+
+  mat-select:disabled,
+  input:disabled {
+    color: #343a40 !important;
+  }
+
+  .file {
+    small {
+      position: absolute;
+      top: -10px;
+      margin: 0 1px;
+      padding: 0 1px;
+      background-color: white;
+    }
+
+    button {
+      background-color: whitesmoke;
+      height: 26px !important;
+      line-height: 26px !important;
+    }
+  }
+}
+
+component-select-view-mode .component-input mat-form-field {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.mat-autocomplete-panel {
+  &.component-search {
+    min-width: 250px;
+  }
+}
+
+.component-input_no_outline {
+  margin-top: -2px;
+  .mat-form-field {
+    .mat-form-field-infix {
+      color: #3c4043;
+      display: flex !important;
+      width: auto !important;
+    }
+  }
+  input[type="time"] {
+    margin-top: 2px;
+  }
+}
+
+.success-order {
+  font-size: 14px;
+  padding: 2px 10px;
+  font-weight: 500;
+  color: #155724;
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  border-radius: 3px;
+}
+
+.component-input,
+.imagesThumb {
+  input[type="file"] {
+    display: none;
+  }
+}
+
+.imagesThumb {
+  $wh: 110px;
+  width: $wh;
+  height: $wh;
+  display: inline-block;
+
+  > div {
+    width: $wh;
+    height: $wh;
+    position: relative;
+    border: 1.5px dashed rgb(220, 222, 227);
+    background-color: whitesmoke;
+    overflow: hidden;
+    text-align: center;
+    display: inline-block;
+  }
+
+  > div img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    padding: 1px;
+  }
+
+  > div span.del {
+    position: absolute;
+    right: 3px;
+    top: 0px;
+    opacity: 0.8;
+    cursor: pointer;
+
+    .mat-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 20px;
+    }
+  }
+
+  > div span.change,
+  > div span > .add {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    opacity: 0.4;
+    cursor: pointer;
+  }
+}
+
+.mat-form-field-appearance-outline.mat-form-field-invalid.mat-form-field-invalid
+  .mat-form-field-outline-thick {
+  /* color: #f44336; */
+  color: #3f51b5;
+}
+
+.input-price {
+  .mat-form-field-infix {
+    display: flex;
+  }
+}
+
+.mat-form-field-appearance-outline.mat-form-field-disabled
+  .mat-form-field-label {
+  color: rgba(0, 0, 0, 0.6) !important ;
+}

@@ -1,0 +1,21 @@
+$w: 85px;
+.menu {
+    width: 200px;
+}
+
+::ng-deep .list-item-title {
+    height: 40px !important;
+    line-height: 40px;
+    font-size: 14px;
+    color: #000;
+    outline: none;
+    .mat-icon {
+        font-size: 20px !important;
+        height: 20px !important;
+        width: 20px !important;
+        line-height: 20px !important;
+    }
+    .mat-list-item-content {
+        padding: 0 5px 0 10px !important;
+    }
+}

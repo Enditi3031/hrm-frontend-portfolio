@@ -1,0 +1,43 @@
+<mat-card>
+  <ng-container *ngIf="!loading; else loadingTpl">
+    <!-- Organization Chart View -->
+
+    <div class="org-chart-container" style="padding-bottom: 20px !important">
+      <svg #svgLines class="connection-lines"></svg>
+
+      <div class="nodes-container">
+        <ng-container *ngFor="let node of allNodes; trackBy: trackByNodeId">
+          <!-- Node -->
+          <div
+            [ngClass]="getNodeClass(node.level)"
+            [ngStyle]="getNodeStyle(node.id)"
+            tabindex="0"
+            role="button"
+            [attr.aria-label]="'Node: ' + node.name + ', Level: ' + node.level"
+            [attr.data-node-id]="node.id"
+          >
+            {{ node.name || "..." }}
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <h3 class="legend-title">Sơ đồ tổ chức</h3>
+        <div class="legend-items">
+          <div
+            *ngFor="let item of legendItems; trackBy: trackByLegendLevel"
+            class="legend-item"
+          >
+            <div class="legend-color" [ngClass]="item.colorClass"></div>
+            <span>{{ item.label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loadingTpl>
+    <component-loading-basic></component-loading-basic>
+  </ng-template>
+</mat-card>

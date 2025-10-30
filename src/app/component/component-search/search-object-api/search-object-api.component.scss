@@ -1,0 +1,16 @@
+.search-options {
+    border-bottom: 1px solid #dee2e6 !important;
+    font-size: 14px;
+    line-height: unset !important;
+    &-item {
+        div:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 14px;
+        }
+        div:last-child>span {
+            font-size: 12px;
+            flex: 1;
+        }
+    }
+}

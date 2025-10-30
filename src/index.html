@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+
+<head>
+  <meta name="google" content="notranslate">
+  <meta charset="utf-8">
+  <title>ERP</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    const companyOption = 'chips'; // Thay thế bằng tùy chọn công ty tương ứng
+    const faviconPath = `assets/favicon/favicon.ico`;
+    const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    link.type = 'image/x-icon';
+    link.rel = 'icon';
+    link.href = faviconPath;
+    document.getElementsByTagName('head')[0].appendChild(link);
+  </script>
+</head>
+
+<body class="mat-typography">
+  <app-root></app-root>
+
+  <script src="./assets/ckeditor/ckeditor.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+.mat-expansion-indicator::after {
+    border-style: solid;
+    border-width: 0 2px 2px 0;
+    content: "";
+    display: inline-block;
+    padding: 3px;
+    transform: rotate(45deg);
+    vertical-align: middle;
+    display: flex !important;
+}
+
+.open {
+    font-weight: 500;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    /* Điều chỉnh width của thanh cuộn */
+    border-radius: 8px;
+    /* Điều chỉnh border radius */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    /* Màu nền track của thanh cuộn */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #e0dddd;
+    /* Màu của thanh cuộn */
+    border-radius: 4px;
+    /* Điều chỉnh border radius của thanh cuộn */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #3f51b5;
+    /* Màu của thanh cuộn khi hover */
+}
+
+
+/* Điều chỉnh các thuộc tính khi sử dụng trình duyệt Firefox */
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}

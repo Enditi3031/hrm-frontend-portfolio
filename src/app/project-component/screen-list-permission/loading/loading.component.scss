@@ -1,0 +1,21 @@
+.common-text-update-info {
+    color: #007bff;
+    text-decoration: none;
+    background-color: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.common-text-update-info:hover .common-text-update-info-name {
+    color: #0056b3;
+    text-decoration: underline;
+    user-select: none;
+}
+
+.common-text-update-info mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}

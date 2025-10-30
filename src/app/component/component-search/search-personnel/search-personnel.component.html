@@ -1,0 +1,30 @@
+
+<div [ngClass]="{'component-input':outline}" class="component-search">
+    <form class="example-form">
+        <mat-form-field appearance="{{outline?'outline':''}}" class="w-100">
+            <mat-label>{{label | translate}} </mat-label>
+            <div matSuffix>
+                <!-- <mat-icon [color]="'warn'" [tooltip]="'canQR'">qr_code_scanner</mat-icon> -->
+            </div>
+
+            <input [required]="validator.required" [disabled]="disabled" d-debounce-time-key-search-input (keyup_event_debounce_time)="onChangeValueSearch($event)" type="text" [placeholder]="placeholder" [(ngModel)]="search" [ngModelOptions]="{standalone: true}"
+         #viewChild   (focus)="isFocus=true" (keydown)="isAutoComplete=true" (e_data_scan)="scanQR($event)"
+                    (focusout)="isFocus=false"  (e_data_scan)="scanQR($event)"   [matAutocomplete]="auto" class="example-input" matInput>
+        </mat-form-field>
+        <small *ngIf="code" class="note-input text-success">{{code}}</small>
+
+        <mat-autocomplete #auto="matAutocomplete" class="component-search">
+            <mat-option *ngFor="let data of data_list" [value]="data.name" (click)="selectPersonnel(data)">
+                <small class="mx-2 text-success">{{data.code}} / </small>
+                <small>{{data.name}}</small>
+            </mat-option>
+            <mat-option *ngIf="flagLoading && isCalled && isAutoComplete">
+                <component-loading-basic></component-loading-basic>
+            </mat-option>
+            <mat-option *ngIf="!flagLoading && data_list.length==0 && search && isCalled && isAutoComplete">
+                <small translate>notFound</small>
+            </mat-option>
+            <mat-progress-bar *ngIf="flagLoading && isCalled" mode="indeterminate"></mat-progress-bar>
+        </mat-autocomplete>
+    </form>
+</div>

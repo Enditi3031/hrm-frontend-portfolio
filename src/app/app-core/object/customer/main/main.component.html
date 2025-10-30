@@ -1,0 +1,27 @@
+<div class="container">
+    <mat-card>
+          <div class="" *ngIf="!loading; else Loading">
+                <component-table [titleList]="'customer'" [cols]="table.cols" [data]="table.data"
+                      [total]="table.total" [keys]="keys" [lastId]="table.lastId" [sendParams]="table.params"
+                      (changeData)="getList($event)" [filterDate]="false">
+                      <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                            <div [(ngSwitch)]="col['field']">
+                                  <div *ngSwitchCase="'action'" class="d-flex justify-content-center"
+                                        style="gap: 10px">
+                                        <component-button (click)="onProcess(item)" [action]="'edit'"
+                                              [type]="'icon'"></component-button>
+                                        <component-button (click)="onDelete(item, index)" [action]="'delete'"
+                                              [type]="'icon'"></component-button>
+                                  </div>
+                            </div>
+                      </ng-template>
+                </component-table>
+          </div>
+    </mat-card>
+
+    <component-button (e_click)="onProcess({})" [action]="'add'" [type]="'mat-fab'"></component-button>
+</div>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

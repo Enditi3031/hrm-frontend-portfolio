@@ -1,0 +1,36 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+  <div mat-dialog-title>
+    <h2 translate>{{ data.id ? "update" : "settingBreakTime" }}</h2>
+  </div>
+  <div mat-dialog-content class="my-3">
+    <div class="py-2">
+      <div class="row">
+        <div class="col-md-6">
+          <component-input [input]="formGroup.controls['day_week']" [label]="'day_week'"[dataList]="dataType" [type]="'select'"></component-input>
+        </div>
+        <div class="col-md-6">
+           <component-input [input]="formGroup.controls['hours_off']" [label]="'hours_off'"></component-input>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+           <component-input [input]="formGroup.controls['start_date']" [label]="'start_date'" [type]="'date'"></component-input>
+        </div>
+        <div class="col-md-6">
+           <component-input [input]="formGroup.controls['endDate']" [label]="'endDate'" [type]="'date'"></component-input>
+        </div>
+      </div>
+      <component-input [input]="formGroup.controls['colors']" [label]="'colors'" [type]="'color'" ></component-input>
+      <component-input [input]="formGroup.controls['note']" [label]="'reason_'" [type]="'textarea'"></component-input>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <div class="d-flex justify-content-end align-items-center w-100" style="gap: 8px;">
+      <div class="">
+        <component-button (e_click)="dialogRef.close(false)" [label]="'close'"></component-button>
+      </div>
+      <component-button [disabled]="!formGroup.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+        [color]="'green'" (click)="onSubmit()"></component-button>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,50 @@
+<div class="menu">
+    <div class="py-3 px-2 bg-light" style="position: sticky; top: 0; z-index: 999;">
+        <div class="d-flex align-items-center">
+            <mat-icon class="icon-header mr-2" *ngIf="items.icon">{{ items.icon }}</mat-icon>
+            <span class="font-weight-500">{{ items.title | translate }} </span>
+        </div>
+    </div>
+    <hr class="my-0" />
+    <div *ngIf="items && items.data && items.data.length > 0">
+        <div *ngFor="let row of items.data">
+            <mat-nav-list  class="p-0" *ngIf=" !row.company || (row.company.includes(company))">
+                <!-- *ngIf="user.per.screen.includes(row.key)|| row.group" -->
+                <div *ngIf="row.group; else menu_sidebar" class="alert-primary px-2 py-1">
+                    <div class="d-flex align-items-center" style="font-size: 14px;">
+                        <span class="text-nowrap" style="font-weight: 500;">{{ row.title | translate }}</span>
+                    </div>
+                </div>
+                <ng-template #menu_sidebar>
+                    <mat-list-item  [routerLink]="[ '/' + row.link ]" routerLinkActive="item-link-active"
+                    class="list-item-title" [ngClass]="{'color-parent': row.data.length > 0 }">
+                    <div class="d-flex align-items-center" style="font-size: 14px; overflow: hidden;">
+                        <mat-icon class="mr-1 icon">{{ row.icon }}</mat-icon>
+                        <span  [matTooltip]="row.title | translate" class="text-nowrap" style="overflow: hidden; text-overflow: ellipsis;">{{ row.title | translate }}</span>
+                    </div>
+                </mat-list-item>
+                </ng-template>
+                <!-- && user.per.screen.includes(row.key) -->
+             
+                <hr class="my-0" />
+            </mat-nav-list>
+        </div>
+        <!-- <mat-nav-list *ngFor="let row of items.data" class="p-0">
+
+            <div *ngIf="row.group" class="alert-primary px-2 py-1">
+                <div class="d-flex align-items-center" style="font-size: 14px;">
+                    <span class="text-nowrap" style="font-weight: 500;">{{ row.title | translate }}</span>
+                </div>
+            </div>
+
+            <mat-list-item *ngIf="!row.group && user.per.screen.includes(row.key)" [routerLink]="[ '/' + row.link ]" routerLinkActive="item-link-active"
+                class="list-item-title" [ngClass]="{'color-parent': row.data.length > 0 }">
+                <div class="d-flex align-items-center" style="font-size: 14px;">
+                    <mat-icon class="mr-1 icon">{{ row.icon }}</mat-icon>
+                    <span class="text-nowrap">{{ row.title | translate }}</span>
+                </div>
+            </mat-list-item>
+            <hr class="my-0" />
+        </mat-nav-list> -->
+    </div>
+</div>

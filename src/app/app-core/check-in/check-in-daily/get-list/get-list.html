@@ -1,0 +1,211 @@
+<mat-card>
+  <div
+    class="d-flex align-items-center justify-content-between mb-2 mt-2 calendar_chips"
+  >
+    <mat-card-header>
+      <mat-card-title translate>checkinList</mat-card-title>
+    </mat-card-header>
+
+    <div class="d-flex align-items-center">
+      <!-- Staff Search -->
+      <div class="d-inline-flex mr-2" style="height: 40px">
+        <mat-form-field style="height: 40px; width: 180px">
+          <input
+            d-debounce-time-key-search-input
+            matInput
+            autocomplete="off"
+            placeholder="Nhập tên hoặc mã nhân viên"
+            [value]="staffSearch"
+            (input)="staffSearch = $any($event.target).value; onStaffSearch()"
+          />
+        </mat-form-field>
+      </div>
+
+      <component-select-view-mode
+        style="width: 120px; height: 40px; margin-right: 8px"
+        [dataList]="dataList"
+        label="Chế độ xem"
+        (e_output)="changeViewMode($event)"
+      ></component-select-view-mode>
+
+      <div
+        class="btn-group mr-2"
+        style="height: 40px"
+        *ngIf="viewMode === 'month'"
+      >
+        <button
+          class="btn border border-right-0 d-flex align-items-center justify-content-center"
+          style="width: 39px; height: 40px"
+          (click)="onPreviousMonth()"
+        >
+          &lt;
+        </button>
+
+        <div class="d-flex align-items-center px-4 border" style="height: 40px">
+          <h4 class="mb-0">{{ getDisplayMonthYear() }}</h4>
+        </div>
+
+        <button
+          class="btn border d-flex align-items-center justify-content-center"
+          style="width: 39px; height: 40px"
+          (click)="onNextMonth()"
+        >
+          &gt;
+        </button>
+      </div>
+
+      <button
+        class="btn border btn-mwlCalendarToday"
+        style="height: 40px; margin-right: 12px; margin-right: 3px"
+        (click)="onToday()"
+        *ngIf="viewMode === 'month'"
+      >
+        <span>{{ "Today" | translate }}</span>
+      </button>
+
+      <!-- Filter controls -->
+      <div class="d-flex align-items-center">
+        <component-select-date
+          *ngIf="viewMode === 'day'"
+          [input]="dayControl"
+          [label]="'Chọn ngày'"
+          [width]="'150px'"
+          
+          [appearance]="'outline'"
+          (e_output)="onDaySelected($event)"
+          class="mr-2"
+        >
+        </component-select-date>
+      </div>
+
+      <div
+        class="d-inline-flex mx-1 mb-1"
+        style="margin-bottom: 0px !important"
+      >
+        <component-button
+          (click)="excel.export()"
+          [tooltip]="'exportExcel'"
+          [icon]="'download'"
+          [class]="'border border-success btn-outline-success'"
+          [color]="'green'"
+          [type]="'icon-custom'"
+          [label]="'exportExcel'"
+        >
+        </component-button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="table; else Loading">
+    <div
+      *ngIf="noDataMessage"
+      class="text-center"
+      style="color: red; margin-top: 100px"
+    >
+      <h4>{{ noDataMessage }}</h4>
+    </div>
+
+    <component-table-checkin
+      *ngIf="!noDataMessage"
+      [labelSearch]="'searchName'"
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [lastId]="table.lastId"
+      [sendParams]="sendParams"
+      (changeData)="getList($event)"
+      [loading]="isLoading"
+      [filterDate]="false"
+      [class]="'border-column'"
+      [isChangeFilterDefault]="false"
+     
+    >
+      <ng-template
+        #templateCustomizeColumn
+        let-col="col"
+        let-item="item"
+        let-index="index"
+      >
+        <!--  customize STT và Tên nhân viên - để component-table tự render -->
+
+        <ng-container [ngSwitch]="col['field']">
+          <!-- Cột ngày động -->
+          <ng-container *ngIf="col['field'].startsWith('day_')">
+            <div *ngSwitchCase="col['field']">
+              <div
+                *ngIf="item[col['field']]"
+                (click)="onEditWorktime(item, col['field'])"
+              >
+                <div
+                  class="d-flex align-items-center gap-2"
+                  style="
+                    font-size: 12px;
+                    line-height: 1.4;
+                    white-space: nowrap;
+                    cursor: pointer;
+                  "
+                >
+                  <span style="color: rgb(0, 76, 255); margin-right: 3px">
+                    {{ extractTimeFromDatetime(item[col['field']].check_in_time)
+                    || '-' }}
+                  </span>
+                  <span style="color: rgb(227, 15, 15)">
+                    {{
+                    extractTimeFromDatetime(item[col['field']].check_out_time)
+                    || '-' }}
+                  </span>
+                </div>
+                <div
+                  style="
+                    font-size: 11px;
+                    color: #666;
+                    text-align: center;
+                    margin-top: 2px;
+                    cursor: pointer;
+                  "
+                >
+                  {{ item[col['field']].confirmation_status }}
+                </div>
+              </div>
+              <div
+                *ngIf="!item[col['field']]"
+                class="text-center text-muted"
+                (click)="onEditWorktime(item, col['field'])"
+              >
+                -
+              </div>
+            </div>
+          </ng-container>
+
+          <div
+            *ngSwitchCase="'action'"
+            class="d-flex justify-content-center"
+            style="gap: 8px"
+          >
+            <!-- <component-button
+              (click)="onOpenPopupConfirm(item)"
+              [action]="'confirm'"
+              [type]="'icon'"
+              [tooltip]="'confirmCheckin'"
+            ></component-button> -->
+            <component-button
+              (click)="onOpenPopupConfirm(item)"
+              [action]="'confirm'"
+              [type]="'icon'"
+              [tooltip]="'confirmCheckin'"
+              [disabled]="checkIsAccept(item) === '1' ? true : false"
+            ></component-button>
+          </div>
+        </ng-container>
+      </ng-template>
+    </component-table-checkin>
+  </div>
+</mat-card>
+
+<ng-template #Loading>
+  <mat-card>
+    <component-loading-basic></component-loading-basic>
+  </mat-card>
+</ng-template>
+
+

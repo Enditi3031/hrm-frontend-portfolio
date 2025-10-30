@@ -1,0 +1,71 @@
+<div class="d-flex justify-content-between align-items-center" style="height: 40px">
+    <h5 class="font-weight-bold mb-1 text-pg">{{'filterData' | translate}}</h5>
+    <div>
+        <app-year *ngIf="filter.active !== 1" [year]="date.start" (yearValue)="yearValue($event)"></app-year>
+    </div>
+</div>
+<mat-dialog-content class="pt-0 component-input" style="height: 250px" *ngIf="!filterYear">
+    <div class="row mt-3 px-2">
+        <div class="col-md-3 px-2">
+            <div class="w-100" *ngFor="let item of filter.options;  last as last" [ngClass]="{'mr-1': !last}">
+                <div *ngIf="data.type!=='months' || (data.type==='months' && item.value ==2)"
+                    class="mb-1  py-1 text-center rounded-0 border" (click)="filter._ini(item)"
+                    [ngClass]="filter.active  !==  item.value ? 'bg-light': 'bg-primary text-white' ">
+                    <span translate>{{ item.name }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9 px-2">
+            <div class="row px-2 mb-3">
+                <div class="col-md-6 px-2">
+                    <mat-form-field class="w-100 mb-0" appearance="outline">
+                        <mat-label>{{'filter_from' | translate}}</mat-label>
+                        <input matInput [(ngModel)]="date.start" [min]="filter.active == 1 ? min : filter.min"
+                            [max]="date.end" [matDatepicker]="startDate"
+                            [disabled]="filter.active !== 4 && filter.active !== 1"
+                            (keyup)="keyUpInputDateStart($event)" (blur)="focusoutInputDateStart()"
+                            (dateChange)="processMonthSix(true)">
+                        <mat-datepicker-toggle matSuffix [for]="startDate"> </mat-datepicker-toggle>
+                        <mat-datepicker #startDate></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="col-md-6 px-2">
+                    <mat-form-field class="w-100 mb-0" appearance="outline">
+                        <mat-label>{{'filter_to' | translate}}</mat-label>
+                        <input matInput [(ngModel)]="date.end" [min]="date.start"
+                            [max]="filter.active == 1 ? max : filter.max" [matDatepicker]="endDate"
+                            [disabled]="filter.active !== 4 && filter.active !== 1" (keyup)="keyUpInputDateEnd($event)"
+                            (blur)="focusoutInputDateEnd()" (dateChange)="processMonthSix(false)">
+                        <mat-datepicker-toggle matSuffix [for]="endDate">
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #endDate></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row px-2">
+                <div class="col-md-3 px-2 mb-2" *ngFor="let item of filter.data; let index = index">
+                    <button mat-button class="border w-100 px-1" style="font-size:13px;"
+                        (click)="filter.process(+item.value)"
+                        [ngClass]="{'bg-primary text-white': +item.value == +filter.value }">
+                        {{index+1}}</button>
+                </div>
+            </div>
+            <small class="font-italic" style="font-size: 10px;">* {{'filterNote' | translate}}</small>
+        </div>
+    </div>
+</mat-dialog-content>
+
+
+<!-- <mat-dialog-content class="pt-0 component-input" style="height: 250px" *ngIf="true">
+</mat-dialog-content> -->
+<mat-dialog-actions>
+    <div class="align-items-center d-flex justify-content-end w-100">
+        <button class="bg-light border rounded-0 w-50 text-danger px-4 mr-1" mat-button keyboard-close type="button"
+            mat-dialog-close>
+            <span translate>close</span>
+        </button>
+        <button mat-flat-button class="px-4 w-50 rounded-0" color="primary" (click)="onSubmit()">
+            <span translate>confirm</span>
+        </button>
+    </div>
+</mat-dialog-actions>

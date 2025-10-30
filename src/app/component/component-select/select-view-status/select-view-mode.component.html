@@ -1,0 +1,21 @@
+<div class="component-input">
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>{{
+      (label && label !== "" ? label : "viewMode") | translate
+    }}</mat-label>
+
+    <mat-select
+      [disabled]="disabled"
+      [formControl]="object"
+      (selectionChange)="onSelectionChange($event.value)"
+    >
+      <mat-option *ngFor="let row of dataList" [value]="row.id">
+        {{ row.name | translate }}
+      </mat-option>
+    </mat-select>
+
+    <mat-error *ngIf="validator.required">
+      {{ "messageRequired" | translate }}
+    </mat-error>
+  </mat-form-field>
+</div>

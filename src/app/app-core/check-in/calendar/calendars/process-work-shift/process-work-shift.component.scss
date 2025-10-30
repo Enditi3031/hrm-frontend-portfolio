@@ -1,0 +1,40 @@
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    /* Điều chỉnh width của thanh cuộn */
+    border-radius: 8px;
+    /* Điều chỉnh border radius */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    /* Màu nền track của thanh cuộn */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #e0dddd;
+    /* Màu của thanh cuộn */
+    border-radius: 4px;
+    /* Điều chỉnh border radius của thanh cuộn */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #3f51b5;
+    /* Màu của thanh cuộn khi hover */
+}
+
+
+/* Điều chỉnh các thuộc tính khi sử dụng trình duyệt Firefox */
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+
+.custom-qrcode {
+    width: 100px;
+    height: 100px;
+}
+
+.btn-close:hover {
+    background-color: #ddd;
+}

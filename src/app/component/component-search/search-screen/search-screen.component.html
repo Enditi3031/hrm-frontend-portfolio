@@ -1,0 +1,56 @@
+<ng-container *ngIf="isOutline; else no_outline">
+
+    <div class="component-input">
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label translate>{{label}}</mat-label>
+            <input [disabled]="disabled" d-debounce-time-key-search-input (keyup_event_debounce_time)="onChangeValueSearch($event)" [(ngModel)]="search" [ngModelOptions]="{standalone: true}" type="text" [required]="validator.required" (focus)="isFocus=true" (focusout)="focusout()"
+                [placeholder]="placeholder" [matAutocomplete]="auto" class="example-input" matInput>
+            <mat-error>
+                {{ 'messageRequired' | translate}}
+            </mat-error>
+        </mat-form-field>
+        <small *ngIf="object.value" style="position: absolute; bottom:0; left: 10px;" (click)="viewsInfo(object.value)" class="text-success">{{label | translate}} : {{name}}</small>
+
+        <mat-autocomplete #auto="matAutocomplete" class="component-search">
+            <div class="" *ngFor="let data of dataList">
+                <mat-option (click)="clickSelectOption(data)" [value]="data.name_module" class="account-options">
+                    <div class="text-success mx-1" style="font-weight: 500 !important;">{{data.key_module | translate}} ({{'module' | translate}})</div>
+                </mat-option>
+                <mat-option *ngFor="let screen of data.list_screen" (click)="clickSelectOptionScreen(data, screen)" [value]="screen.key_screen" class="account-options">
+                    <div class="ml-2 mx-1">- {{screen.key_screen | translate}} </div>
+                </mat-option>
+            </div>
+        </mat-autocomplete>
+    </div>
+</ng-container>
+
+
+<ng-template #no_outline>
+    <mat-form-field class="w-100" style="min-width: 200px;" [style.marginBottom]="marginBottom+'px'">
+        <mat-label translate>{{label}}</mat-label>
+        <input [disabled]="disabled" d-debounce-time-key-search-input (keyup_event_debounce_time)="onChangeValueSearch($event)" [(ngModel)]="search" [ngModelOptions]="{standalone: true}" type="text" [required]="validator.required" (focus)="isFocus=true" (focusout)="focusout()"
+            [placeholder]="placeholder" [matAutocomplete]="auto" class="example-input" matInput>
+        <mat-error>
+            {{ 'messageRequired' | translate}}
+        </mat-error>
+    </mat-form-field>
+    <mat-autocomplete #auto="matAutocomplete" class="component-search">
+        <div class="" *ngFor="let data of dataList">
+            <mat-option (click)="clickSelectOption(data)" [value]="data.name_module" class="account-options">
+                <div class="text-success mx-1" style="font-weight: 500 !important;">{{data.key_module | translate}} ({{'module' | translate}})</div>
+            </mat-option>
+            <mat-option *ngFor="let screen of data.list_screen" (click)="clickSelectOptionScreen(data, screen)" [value]="screen.key_screen" class="account-options">
+                <div class="ml-2 mx-1">- {{screen.key_screen | translate}} </div>
+            </mat-option>
+        </div>
+        <!-- Nếu dữ liệu trống -->
+        <mat-option class="account-options" *ngIf="dataList.length === 0">
+            <small class="text-danger">{{'emptyData' |translate}}</small>
+        </mat-option>
+    </mat-autocomplete>
+</ng-template>
+<style>
+    mat-select:disabled {
+        color: #000000;
+    }
+</style>

@@ -1,0 +1,100 @@
+::ng-deep {
+    .btn-30 {
+        width: 30px !important;
+        height: 30px !important;
+        line-height: 30px !important;
+        border-radius: 5px;
+        .custom-icon {
+            font-size: 18px !important;
+            height: 18px !important;
+            width: 18px !important;
+            line-height: 18px !important;
+        }
+    }
+
+    .btn-40 {
+        width: 40px !important;
+        height: 40px !important;
+        line-height: 40px !important;
+        border-radius: 5px;
+        margin-bottom: 0px !important;
+        .custom-icon {
+            font-size: 18px !important;
+            height: 18px !important;
+            width: 18px !important;
+            line-height: 18px !important;
+        }
+        
+    }
+
+
+    .mat-button-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    button.mat-success {
+        color: #f0fff3;
+        background-color: #28a745;
+    }
+    button:disabled{
+        border-color: #c6cace !important;
+    }
+}
+
+.custom-icon {
+    font-size: 16px !important;
+    height: 16px !important;
+    width: 16px !important;
+    line-height: 16px !important;
+}
+
+.custom-span {
+    font-weight: 400;
+    font-size: 12px !important;
+}
+
+.template-menu-{
+    position: absolute; 
+    bottom: 60px;
+    right: 0;
+  //  animation-name: animation_bottom_to_top;
+  //  animation-duration:0.3s;
+}
+
+.template-menu-left{
+    position: absolute; 
+    top: 45px;
+    right: 0px;
+  animation-name: animation_right_to_left;
+    animation-duration:0.3s;
+}
+
+
+// @keyframes animation_bottom_to_top {
+//     from {
+//         bottom: 0;
+//         opacity: 0;
+//         scale: 0;
+//         right: -100px;
+//     }
+
+//     to {
+//         bottom: 60px;
+//         opacity: 1;
+//         scale: 1;
+//         right: 0;
+//     }
+// }
+
+@keyframes animation_right_to_left {
+    from {
+        opacity: 0;
+        right: -100px;
+    }
+
+    to {
+        opacity: 1;
+        right: 0px;
+    }
+}

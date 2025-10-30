@@ -1,0 +1,121 @@
+<div class="mb-3">
+    <app-list-module-component (output)="changeSelectingModule($event)"></app-list-module-component>
+    <!-- <div *ngIf="selectingGroupId === 0" class="text-danger font-italic my-1">
+            {{ 'pleaseSelectAGroupToView' | translate }}
+        </div> -->
+    <!-- [subTitle]="table.data?.length > 0 ? ('Nhóm: ' + group_name) : ''" -->
+    <div class="mb-3 position-relative">
+        <component-table (e_list_original)="table.list_original=$event" [titleList]="'screenList'" [cols]="table.cols"
+            [data]="table.data" [total]="table.total" [lastId]="table.lastId" [sendParams]="table.params"
+            (changeData)="getList($event)" [filterDate]="false" [footer]="true">
+            <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                <div [(ngSwitch)]="col['field']">
+                    <!-- view -->
+                    <div *ngSwitchCase="'client_tp'" class="d-flex justify-content-center align-items-center"
+                        style="gap: 8px">
+
+                        <ng-container *ngIf="this.table_new.data && this.table_new.data.length">
+                            <ng-container *ngIf="!isExistScreenSys(item); else old_element">
+                                <component-button [color]="'green'" [label]="'Dư'"
+                                    (e_click)="onConfigApi.emit(item)"></component-button>
+                            </ng-container>
+
+                        </ng-container>
+
+                        <ng-template #old_element>
+                            <component-button [label]="'Đã thêm'" [disabled]="true"></component-button>
+                        </ng-template>
+                    </div>
+                    <div *ngSwitchCase="'view'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        <mat-checkbox [color]="'primary'"
+                            [disabled]="item[col['field']] == '2' || processFlag || loading"
+                            [indeterminate]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'"
+                            (change)="changePermission(item, col['field'])">
+                        </mat-checkbox>
+                    </div>
+                    <div *ngSwitchCase="'key_screen'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        {{item.key_screen}}
+                    </div>
+                    <!-- insert -->
+                    <div *ngSwitchCase="'insert'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        <mat-checkbox [color]="'primary'"
+                            [disabled]="item[col['field']] == '2' || processFlag || loading"
+                            [indeterminate]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'"
+                            (change)="changePermission(item, col['field'])">
+                        </mat-checkbox>
+                    </div>
+                    <!-- update -->
+                    <div *ngSwitchCase="'update'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        <mat-checkbox [color]="'primary'"
+                            [disabled]="item[col['field']] == '2' || processFlag || loading"
+                            [indeterminate]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'"
+                            (change)="changePermission(item, col['field'])">
+                        </mat-checkbox>
+                    </div>
+                    <!-- delete -->
+                    <div *ngSwitchCase="'delete'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        <mat-checkbox [color]="'primary'"
+                            [disabled]="item[col['field']] == '2' || processFlag || loading"
+                            [indeterminate]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'"
+                            (change)="changePermission(item, col['field'])">
+                        </mat-checkbox>
+                    </div>
+                    <!-- import -->
+                    <div *ngSwitchCase="'import'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        <mat-checkbox [color]="'primary'"
+                            [disabled]="item[col['field']] == '2' || processFlag || loading"
+                            [indeterminate]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'"
+                            (change)="changePermission(item, col['field'])">
+                        </mat-checkbox>
+                    </div>
+                    <!-- export -->
+                    <div *ngSwitchCase="'export'" class="d-flex justify-content-start px-2" style="gap: 8px">
+                        <mat-checkbox label="all" [color]="'primary'"
+                            [disabled]="item[col['field']] == '2' || processFlag || loading"
+                            [indeterminate]="item[col['field']] == '2'" [checked]="item[col['field']] == '1'"
+                            (change)="changePermission(item, col['field'])">
+                        </mat-checkbox>
+                    </div>
+                    <!-- action -->
+                    <div *ngSwitchCase="'action'" class="d-flex justify-content-center align-items-center"
+                        style="gap: 8px">
+                        <mat-checkbox [color]="'warn'" [disabled]="loading" [indeterminate]="isCheckAll(item) == '2'"
+                            [checked]="isCheckAll(item) == '1'" (change)="clickCheckAll(item)">
+                        </mat-checkbox>
+                        <!-- onConfigApi -->
+                        <component-button [type]="'icon'" [tooltip]="'listAPI' | translate" [icon]="'list_alt'"
+                            (e_click)="onConfigApi.emit(item)"></component-button>
+                        <!-- Update -->
+                        <component-button (e_click)="onUpdate.emit(item)" [action]="'edit'" [type]="'icon'">
+                        </component-button>
+                        <!-- delete -->
+                        <component-button [action]="'delete'" [type]="'icon'" (e_click)="onDelete.emit(item)"> </component-button>  
+                    </div>
+                </div>
+            </ng-template>
+        </component-table>
+    </div>
+    <div class="mb-3 pt-3 position-relative">
+        <component-table [titleList]="'Client'" [search]="false" [filterDate]="false" [cols]="table_new.cols"
+            [data]="table_new.data" [footer]="false">
+            <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                <div [(ngSwitch)]="col['field']">
+                    <!-- action -->
+                    <div *ngSwitchCase="'icon'" class="d-flex justify-content-center align-items-center"
+                        style="gap: 8px">
+                        <ng-container *ngIf="!isExistScreen(item); else old_element">
+                            <component-button [color]="'green'" [label]="'Mới'"
+                                (e_click)="clickAdd(item)"></component-button>
+                        </ng-container>
+                        <ng-template #old_element>
+                            <component-button [label]="'Đã thêm'" [disabled]="true"></component-button>
+                        </ng-template>
+                    </div>
+                </div>
+            </ng-template>
+        </component-table>
+    </div>
+</div>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

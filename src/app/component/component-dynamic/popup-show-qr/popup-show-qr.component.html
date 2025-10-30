@@ -1,0 +1,25 @@
+<mat-dialog-content class="mx-0" style="position: relative;">
+    <div class="modal-content-qr" #modal_qr_element >
+        <div class="qr-e">
+            <ngx-qrcode  [value]="data.code"
+            [cssClass]="'custom-qrcode-'+300 + ' ' + (keyClassQRcode+data.code)"
+            errorCorrectionLevel="L">
+        </ngx-qrcode>
+        <div class="d-flex cursor-pointer justify-content-center"
+            [matTooltip]="'download' | translate" matTooltipPosition="left"
+            (click)="QRCodeDownload(modal_qr_element)">
+            <div class="font-weight-500 text-primary ml-1 d-flex align-items-center"
+                style=" white-space: nowrap; gap:10px">
+             <mat-icon>download</mat-icon>  
+             <span style="text-decoration: underline;"> {{ data.code }}</span>
+            </div>
+        </div>
+        </div>
+        <div (click)="dialogRef.close()"  class="shadow d-flex justify-content-center align-items-center icon-close">
+            <mat-icon>close</mat-icon>
+        </div>
+      
+    </div>
+
+  
+</mat-dialog-content>

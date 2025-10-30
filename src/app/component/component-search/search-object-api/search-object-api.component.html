@@ -1,0 +1,41 @@
+<ng-container *ngIf="isOutline; else no_outline">
+
+    <div class="component-input">
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label translate>Object API</mat-label>
+            <input [disabled]="disabled" d-debounce-time-key-search-input (keyup_event_debounce_time)="onChangeValueSearch($event)" [(ngModel)]="search" [ngModelOptions]="{standalone: true}" type="text" [required]="validator.required" (focus)="isFocus=true" (focusout)="focusout()"
+                [placeholder]="placeholder" [matAutocomplete]="auto" class="example-input" matInput>
+            <mat-error>
+                {{ 'messageRequired' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-autocomplete #auto="matAutocomplete" class="component-search">
+            <mat-option [hidden]="id > 0" *ngFor="let data of dataList" (click)="clickSelectOption(data)" [value]="data.object" class="account-options">
+                <small>{{data.object}}</small>
+            </mat-option>
+        </mat-autocomplete>
+    </div>
+</ng-container>
+
+
+<ng-template #no_outline>
+    <mat-form-field class="w-100" [style.marginBottom]="marginBottom+'px'">
+        <mat-label translate>{{label}}</mat-label>
+        <input [disabled]="disabled" d-debounce-time-key-search-input (keyup_event_debounce_time)="onChangeValueSearch($event)" [(ngModel)]="search" [ngModelOptions]="{standalone: true}" type="text" [required]="validator.required" (focus)="isFocus=true" (focusout)="focusout()"
+            [placeholder]="placeholder" [matAutocomplete]="auto" class="example-input" matInput>
+        <mat-error>
+            {{ 'messageRequired' | translate}}
+        </mat-error>
+    </mat-form-field>
+    <mat-autocomplete #auto="matAutocomplete" class="component-search">
+        <mat-option [hidden]="id > 0" *ngFor="let data of dataList" (click)="clickSelectOption(data)" [value]="data.object" class="account-options">
+            <small>{{data.object}}</small>
+        </mat-option>
+    </mat-autocomplete>
+</ng-template>
+<style>
+    mat-select:disabled {
+        color: #000000;
+    }
+</style>

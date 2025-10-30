@@ -1,0 +1,128 @@
+<div class="table-body">
+    <!-- <div class="pt-2 table-body"> -->
+    <div class="d-flex gap-10">
+        <div style="flex:1">
+            <h2>{{title | translate}}</h2>
+            <div *ngIf="isDate">
+                <span *ngIf="!filterYear && table?.params">
+                        {{'fromDate' | translate}} {{ formatDate(table.params.date_start) }}
+                        {{('to'|translate).toLocaleLowerCase()}}
+                        {{ formatDate(table.params.date_end) }}
+                    </span>
+            </div>
+        </div>
+
+        <div *ngIf="isSearch">
+            <component-input [isOutline]="false" [input]="search_control" [label]="'search'"></component-input>
+        </div>
+        <div *ngIf="isYear" style="width: 100px;">
+            <component-input [type]="'year'" [input]="year_control" [label]="'year'"></component-input>
+        </div>
+        <div *ngIf="isYearEnd" style="width: 100px;">
+        </div>
+        <div *ngIf="isDate">
+            <component-button (click)="openFilterDate()" [tooltip]="'searchFlowDate'" [icon]="'calendar_month'" [class]="'border border-success btn-outline-success'" [color]="'green'" [type]="'icon'" [label]="''">calendar_month</component-button>
+        </div>
+        <ng-container *ngTemplateOutlet="template_header"></ng-container>
+        <div class="d-inline-flex mx-1 mb-1">
+            <div>
+                <component-button [tooltip]="'showCol'" (e_click)="isShowSetupCol=!isShowSetupCol" [type]="'icon'" [action]="'action'"></component-button>
+            </div>
+            <div d-click-outside-close-popup (outsideClick)="isShowSetupCol=false" *ngIf="isShowSetupCol" class="d-flex alert-light border item-col">
+                <div *ngFor="let c of table.cols">
+                    <mat-checkbox [color]="'primary'" [(ngModel)]="c.show">{{c.title | translate}} {{!c.hinTitle?'':' ('+(c.hinTitle |translate)+')'}}</mat-checkbox>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <!-- <component-button 
+            (e_click)="clickEventPrint1()" 
+            [tooltip]="'print'" 
+            [type]="'icon'"
+            [icon]="'print'" 
+            [color]="'green'">
+            </component-button> -->
+    </div>
+    <!-- <div >
+        <component-button
+        (e_click)="clickEventExportExcel()"
+        [tooltip]="'exportExcel'"
+        [type]="'icon'"
+        [icon]="'file_download'" 
+        [color]="'green'">
+        </component-button>
+        </div> -->
+    <div class="overflow-auto table-chips-erp custom-scrollbar " [style.maxHeight]="'calc(100vh - ' + dynamicOffset + 'px)'">
+        <table class="data-table  table-chips-erp custom-scrollbar" [style.maxHeight]="'calc(100vh - ' + dynamicOffset + 'px)'" *ngIf="table">
+            <thead>
+                <tr>
+                    <ng-container *ngFor="let col of table.cols">
+                        <th [rowSpan]="col.rowspan || 1" [colSpan]="col.colspan || 1" [hidden]="!col.show">
+                            {{col.title | translate}}
+                            <span *ngIf="col.hinTitle" class="ml-1"> ({{col.hinTitle | translate }})</span>
+                        </th>
+                    </ng-container>
+                </tr>
+                <tr>
+                    <ng-container *ngFor="let col of table.cols">
+                        <ng-container *ngFor="let colc of (col.child || [])">
+                            <th [rowSpan]="colc.rowspan || 1" [colSpan]="colc.colspan || 1" [hidden]="!col.show">
+                                {{colc.title | translate}}
+                            </th>
+                        </ng-container>
+
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let data of table.list_original; let rowIndex = index;  trackBy: trackByFn">
+                    <tr [class]="data.class || ''" *ngFor="let f of [].constructor(maxFieldRow); let index_f = index">
+                        <ng-container *ngFor="let col of table.cols">
+                            <ng-container *ngIf="!col.child; else tb_child_element">
+                                <td *ngIf="!!col.child_field || index_f == 0" [hidden]="!col.show" [rowSpan]="!col.child_field?maxFieldRow :1" [stickyEnd]="col['stickyEnd'] == true" [sticky]="col['stickyEnd'] == true">
+                                    <!-- {{col['stickyEnd']}} -->
+                                    <app-item-td (on_action)="on_action.emit($event)" [action]="action" [index]="rowIndex" [data]="data" [col]="col" [maxFieldRow]="maxFieldRow" [index_field]="index_f" [currencyCode]="currencyCode"></app-item-td>
+                                </td>
+                            </ng-container>
+
+
+                            <ng-template #tb_child_element>
+                                <ng-container *ngFor="let colc of col.child">
+                                    <td *ngIf="!!colc.child_field || index_f == 0" [hidden]="!col.show" [rowSpan]="!colc.child_field?maxFieldRow :1">
+                                        <app-item-td (on_action)="on_action.emit($event)" [action]="action" [index]="rowIndex" [data]="data" [col]="colc" [maxFieldRow]="maxFieldRow" [index_field]="index_f" [symbol]="symbol"></app-item-td>
+                                    </td>
+                                </ng-container>
+
+                            </ng-template>
+
+
+                        </ng-container>
+                    </tr>
+                </ng-container>
+                <tr *ngIf="!table.list_original.length && !loading">
+                    <td [attr.colspan]="table.cols.length" class="text-center">
+                        <span class="text-danger">{{ labelEmpty | translate }}</span>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+        <component-loading-basic *ngIf="loading"></component-loading-basic>
+
+
+
+        <!-- </div> -->
+    </div>
+</div>
+<div [ngClass]="{'bg-light':true}" [class]="'position-sticky-bottom'" *ngIf="isFooter">
+    <div class="d-flex align-items-center px-3 py-1">
+        <span translate>total</span>:
+        <span class="mx-2"> {{( table.qty_current || table.list_original.length) }}/{{ table.total || 0 }} </span>
+        <component-button [disabled]="table.total <=( table.qty_current || table.list_original.length)  " [loading]="loadingNext" [class]="'border-0'" (e_click)="getMore()" [tooltip]="'loadMore'" [icon]="'last_page'" [type]="'icon'">last_page</component-button>
+
+        <ng-container *ngTemplateOutlet="template_footer"></ng-container>
+    </div>
+</div>

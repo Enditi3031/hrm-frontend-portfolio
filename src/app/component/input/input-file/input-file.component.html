@@ -1,0 +1,69 @@
+<div class="" *ngIf="object " >
+    <!-- START Single file -->
+    <div class="mb-4" *ngIf="+object.type == 1 && object.multiple == false">
+        <div class="mb-2" translate>{{ label }}</div>
+        <div class="imagesThumb">
+            <div>
+                <img [src]="object.data[0]?.localUrl || object.data[0]?.src" *ngIf="object.data[0]?.src" />
+                <!-- <img [src]="item.src" *ngIf="item.src" /> -->
+                 <!-- <img *ngIf="item.localUrl" [src]="item.localUrl"> -->
+                <span (click)="object._change($event,object.data[0])" class="">
+                    <mat-icon class="add text-success" *ngIf="!object.data[0]?.src ">add_photo_alternate</mat-icon>
+                </span>
+                <span (click)="object._del(i)" class="del" *ngIf="object.data[0]?.src">
+                    <mat-icon>clear</mat-icon>
+                </span>
+            </div>
+            <input type='file' (change)="object._onchange($event)" [accept]="object.allowed_types.image.toString()">
+        </div>
+    </div>
+
+    <div class=" component-input" *ngIf="+object.type == 2 && object.multiple == false && !view">
+        <div class="border file rounded py-1 px-2 d-flex justify-content-between"
+            style="height: 35px; overflow: hidden;">
+            <small class="mb-2" translate>{{ label }}</small>
+            <div style="overflow: hidden; " class="d-flex align-items-center justify-content-between">
+                <a class="text-primary w-100"
+                    style="cursor: pointer; text-decoration: underline; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;"
+                    (click)="clickOpenFile( object.data[0]?.src || 'javascript:void(0);', object.data[0]?.localUrl || '')">
+                    {{ object.data[0]?.name }} </a>
+                <div *ngIf="(object.data[0]?.name)" (click)="clickDelete()" class="del d-flex">
+                    <mat-icon class="text-danger">clear</mat-icon>
+                </div>
+            </div>
+            <!-- <div class=""></div> -->
+            <div (click)="object._change($event, object.data[0] || {})"
+                class="d-flex alert-secondary justify-content-center align-items-center alert-primary"
+                style="min-width: 30px; padding: 3px 5px; border-radius: 5px; cursor: pointer;" mat-flat-button>
+
+                <mat-icon>upload</mat-icon>
+            </div>
+            <!-- <component-button (e_click)="object._change($event, object.data[0] || {})"[type]="'icon'" [icon]="'upload'"></component-button> -->
+        </div>
+        <input [disabled]="disabled" type='file' (change)="object._onchange($event)">
+    </div>
+    <!-- END Single file -->
+
+
+    <!-- START View file -->
+    <div class="p-1 mb-3 d-flex align-items-center cursor-pointer border rounded" *ngIf="view"
+        (click)="onSubmit(object)">
+        <mat-icon style="font-size: 20px; color: rgb(179, 174, 174);" matBadgeColor="warn"
+            [matBadge]="object.data?.length || 0" [matBadgeHidden]="object.data?.length == 0" matBadgePosition="before"
+            matBadgeSize="small">
+            folder</mat-icon>
+        <small>{{ label || 'attachmentName' | translate}}</small>
+    </div>
+    <!-- END View file -->
+
+    <!--START Upload mutiple -->
+    <div class="p-1 d-flex align-items-center cursor-pointer border rounded" (click)="onSubmit(object)"
+        *ngIf="object.multiple == true && !view" matBadgeColor="warn" [matBadge]="object.data?.length || 0"
+        [matBadgeHidden]="object.data?.length == 0" matBadgePosition="before" matBadgeSize="small">
+        <mat-icon style="font-size: 20px; color: rgb(179, 174, 174);">
+            file_upload</mat-icon>
+        <small>{{ label | translate}}</small>
+    </div>
+    <!-- END Upload mutiple -->
+
+</div>

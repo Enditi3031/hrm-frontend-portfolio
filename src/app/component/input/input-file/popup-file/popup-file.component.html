@@ -1,0 +1,85 @@
+<mat-dialog>
+    <div class="position-relative mb-3">
+        <h1 class="text-center mb-1 title">{{(!data.view ? 'uploadFile' : 'attachmentList') | translate}}</h1>
+        <div class="text-center subtitle" *ngIf="!data.view">
+            {{ 'messageUploadFile' | translate }}
+        </div>
+    </div>
+
+    <mat-dialog-content>
+
+        <div class="frame-upload" *ngIf="!data.view">
+            <div class="w-100 position-relative">
+                <input type="file" (change)='uploadFile._onchange($event)' #inputFile class="input-file" multiple>
+                <div class="d-flex align-items-center justify-content-center h-100 w-100">
+                    <div class="text-center subtitle">
+                        <mat-icon class="icon-upload">
+                            cloud_upload
+                        </mat-icon>
+                        <div>{{ 'attachmentDropFile' | translate }}</div>
+                        <div>
+                            {{ 'or' | translate }} <a href="#">{{ 'attachmentChoose' | translate }}</a>
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center font-italic">
+                            <small *ngIf="uploadFile.data.length" class="text-success mr-1">
+                                {{ 'selected' | translate }} {{uploadFile.data.length}} file {{uploadFile.del.length > 0 ?
+                                '&' : ''}}
+                            </small>
+    
+                            <small *ngIf="uploadFile.del.length" class="text-danger">
+                                {{ 'deleted' | translate }} {{uploadFile.del.length}} file
+                            </small>
+                        </div>
+    
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="">
+            <div *ngFor="let item of uploadFile.data; let i = index" class="mt-1 mb-2 p-1"
+                style="box-shadow: rgba(37, 37, 37, 0.24) 0px 1px 3px; border-radius: 5px;">
+                <div class="d-flex" *ngIf="item['name']" style="gap: 5px;">
+                    <div style="width: 35px;">
+                        <div class="d-flex align-items-center justify-content-start w-100 h-100">
+                            <img src="''" style="width: 35px; height: 35px;" alt="image"
+                                (error)="errorEventLoadImageError($event, item)" />
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+                        <a class="text-file-name" download target="_blank" (click)="clickOpenFile( item?.src || 'javascript:void(0);', item?.localUrl || '', i)"> {{item['name'] || ''}}
+                        </a>
+                        <!-- [href]="item.src" -->
+                        <div class="d-flex justify-content-between">
+                            <small style="color: #bfc3d6"> {{ 'attachmentFormat' | translate }}: {{ getExtention(item)
+                                }}</small>
+                            <small *ngIf="item['time']" style="color: #bfc3d6"
+                                class="d-flex justify-content-center align-items-center mr-2"> <mat-icon class="icon-clock"
+                                    style="font-size: 14px; width: 14px; height: 14px; padding-right: 3px;">schedule</mat-icon>
+                                <span class="pl-1">{{item['time'] || ''}} </span></small>
+                        </div>
+                    </div>
+                    <button class="small-icon-button" mat-icon-button color="warn" (click)="uploadFile._del(i)"
+                        *ngIf="!data.view"><mat-icon>delete</mat-icon> </button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" *ngIf="(!uploadFile.data || uploadFile.data.length === 0 )">
+            <img class="my-3 h-100" src="./assets/img/paperless.png">
+            <div>
+                {{ 'emptyAttachmentFile' | translate }}
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-action>
+        <div class="d-flex justify-content-end pt-3" style="gap: 8px;">
+            <component-button [label]="uploadFile.del?.length == 0 ? 'close' : 'cancel' " icon="close" color="none"
+                (click)="onClose()"></component-button>
+            <component-button [label]="'confirm'" icon="check" color="success" *ngIf="!data.view "
+                [disabled]="uploadFile.data.length == 0 && uploadFile.del.length == 0"
+                (click)="onClose(true)"></component-button>
+        </div>
+    </mat-dialog-action>
+   
+</mat-dialog>

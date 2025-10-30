@@ -1,0 +1,8 @@
+<ng-container *ngIf="!loading; else Loading">
+    <app-component-print-array [widthQR]="80" [codePrint]="CODE_PRINT.QR_NHAN_VIEN" [title]="'print'" [isFlex]="true"
+        (e_close)="dialogRef.close()" [data]="data_print">
+    </app-component-print-array>
+</ng-container>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

@@ -1,0 +1,8 @@
+<div class="row px-2">
+    <div class="col-md-3 px-2">
+        <app-get-list-department (filter)="departmentId=$event"></app-get-list-department>
+    </div>
+    <div class="col-md-9 px-2">
+        <app-get-list-staff [departmentId]="departmentId"></app-get-list-staff>
+    </div>
+</div>

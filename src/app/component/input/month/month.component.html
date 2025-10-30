@@ -1,0 +1,6 @@
+<mat-form-field [appearance]="isOutline ? 'outline' : ''" [class]="'w-100 ' + class">
+    <mat-label>{{ label | translate }} {{hinLabel ? '(' + hinLabel + ')' : ''}}</mat-label>
+    <input matInput readonly [(ngModel)]="monthYear" (focus)="dp.open()" [matDatepicker]="dp">
+    <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+    <mat-datepicker #dp startView="year" (monthSelected)="chosenMonthHandler($event, dp)" panelClass="custom-datepicker"></mat-datepicker>
+</mat-form-field>

@@ -1,0 +1,39 @@
+<div class="row align-items-center">
+  <div class="col-11">
+    <div cdkDropList class="example-list" cdkDropListOrientation="horizontal" (cdkDropListDropped)="drop($event)">
+      <!-- ✅ Vòng for hiện task -->
+      <div *ngFor="let item of list_step; let index = index; trackBy: trackByFn"
+        [class]="'example-box '+StatusStepColor[+item.status]" cdkDrag style="position: relative;">
+        <div>
+          <small>{{ item.name }}</small>
+          <div *ngIf="item.status==StatusStep.DONE"> <small>{{item.staff_name}}</small>
+          </div>
+          <div style="font-size: 10px; max-width: 100px" *ngIf="item.status!=StatusStep.DONE">
+
+            <app-search [fontSize]="'12px'" [type]="'staff'" [label]="''" [code]="item.staff_code"
+              [name]="item.staff_name" (e_output)="onChangeStaff($event, index)"></app-search>
+          </div>
+
+        </div>
+        <div style="position: absolute; right: 0; top: 0; cursor: pointer;" class="text-danger"
+          (click)="onDelete(index)" *ngIf="item.status!=StatusStep.DONE">
+          <mat-icon>cancel</mat-icon>
+        </div>
+      </div>
+
+      <!-- ✅ Nút thêm task -->
+      <ng-container *ngIf="item.status!=StatusTask.hoan_thanh">
+        <div class="d-flex align-items-center justify-content-center ml-3 mr-2 mt-3">
+          <app-search [isGetFirst]="true" [type]="'step'" [label]="'configProcessStep'" [isRemoveValue]="true"
+            (e_output)="onChangeStep($event)"></app-search>
+        </div>
+
+        <div class="col-1 d-flex justify-content-center align-items-center">
+          <component-button [action]="'save'" [loading]="loadingBtn" [label]="'Lưu thay đổi'"
+            (e_click)="onSave()"></component-button>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

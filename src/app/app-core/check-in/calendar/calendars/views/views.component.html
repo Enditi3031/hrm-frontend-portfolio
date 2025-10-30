@@ -1,0 +1,23 @@
+<div mat-dialog-title>
+   <h2> {{ items.start | date : "dd/MM/YYYY" }}</h2>
+</div>
+<div mat-dialog-content>
+   <div class="" *ngFor="let item of dataList">
+      <div class="bg-light p-2 mb-3">
+         <h4 class="title mr-2 mb-0" *ngIf="item.type == '0'" translate>ly do off</h4>
+         <span>{{ item.title }}</span>
+      </div>
+   </div>
+</div>
+<div mat-dialog-actions>
+   <div class="d-flex justify-content-end mb-2 w-100">
+      <div class="d-flex" *ngIf="items.date_off > today">
+         <component-button [label]="'settingWorkShift'" [icon]="'add'" [color]="'green'"
+            (click)="onProcessWorkShift(items.date_off)"></component-button>
+         <div class="mx-1"></div>
+         <component-button  *ngIf="flags"  (click)="onDelete()" [action]="'cancel'"></component-button>
+      </div>
+      <div class="mx-1"></div>
+      <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+   </div>
+</div>

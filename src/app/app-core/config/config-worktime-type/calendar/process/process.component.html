@@ -1,0 +1,23 @@
+<form [formGroup]="fm" *ngIf="fm && !loading; else Loading">
+    <app-header-mat [title]="'add_calender'" [type]="'dialog'"></app-header-mat>
+    <div mat-dialog-content class="pt-1">
+        <component-input [type]="'date'" [label]="'date'" [disabled]="disabled" [minDate]="today"
+            [input]="fm.controls.date_off"></component-input>
+        <component-input [type]="'number'" [label]="'hours'" [disabled]="disabled" 
+            [input]="fm.controls.hours_off"></component-input>
+        <component-input [type]="'textarea'" [label]="'note'" [input]="fm.controls.note"></component-input>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end mb-2 w-100">
+            <div class="mx-2">
+                <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onProcess()"></component-button>
+        </div>
+    </div>
+</form>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

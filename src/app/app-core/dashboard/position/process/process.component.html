@@ -1,0 +1,58 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+  <div mat-dialog-title style="margin-bottom: 15px">
+    <h2 translate>
+      {{
+        data.id !== undefined && data.id !== null
+          ? "updatePosition"
+          : "addPosition"
+      }}
+    </h2>
+  </div>
+
+  <div mat-dialog-content class="mt-3">
+    <component-input
+      [input]="formGroup.controls['code']"
+      [label]="'codePosition' | translate"
+    >
+    </component-input>
+    <component-input
+      [autofocus]="true"
+      [input]="formGroup.controls['name']"
+      [label]="'namePosition' | translate"
+    >
+    </component-input>
+
+  
+    <component-select-position
+      [input]="formGroup.controls['parent_id']"
+      [label]="'parent_name' | translate"
+      [type]="'number'"
+    >
+    </component-select-position>
+    <component-input *ngIf="!data.id"
+    [type]="'select-checkbox'" [label]="'allowance' | translate" 
+    [input]="formGroup.controls['config_allowance_ids']"
+    [dataList]="dataList"
+    >
+    </component-input>
+  </div>
+
+  <div mat-dialog-actions style="display: flex; flex-direction: row-reverse">
+    <div class="d-flex justify-content-end mb-2">
+      <div class="mx-2">
+        <component-button (e_click)="dialogRef.close(false)" [label]="'close'">
+        </component-button>
+      </div>
+
+      <component-button
+        [disabled]="!formGroup.valid"
+        [loading]="loadingBtn"
+        [label]="'save'"
+        [icon]="''"
+        [color]="'green'"
+        (click)="onSubmit()"
+      >
+      </component-button>
+    </div>
+  </div>
+</form>

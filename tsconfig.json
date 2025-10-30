@@ -1,0 +1,52 @@
+{
+    "compileOnSave": false,
+    "compilerOptions": {
+        "baseUrl": "./",
+        "outDir": "./dist/out-tsc",
+        "paths": {
+        //   "my-angular-lib": [
+        //     "dist/my-angular-lib/my-angular-lib",
+        //     "dist/my-angular-lib"
+        //   ],
+            "menu": [
+                "dist/menu/menu",
+                "dist/menu"
+            ],
+            "~/*": [
+                "src/app/*"
+            ], // TODO: Add new paths for easy import
+        },
+        "types": [],
+        "forceConsistentCasingInFileNames": true,
+        "strict": false,
+        "strictPropertyInitialization": false,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "sourceMap": true,
+        "declaration": false,
+        "downlevelIteration": true,
+        "experimentalDecorators": true,
+        "moduleResolution": "node",
+        "importHelpers": true,
+        "target": "es5",
+        "module": "es2020",
+        "lib": [
+            "es2020",
+            "dom"
+        ],
+        "allowJs": true,
+        "checkJs": false
+        // "noImplicitAny": false
+    },
+    "exclude": [
+        "node_modules",
+        "**.*.spec.ts",
+        "plugins/**"
+    ],
+    "angularCompilerOptions": {
+        "enableI18nLegacyMessageIdFormat": true,
+        "strictInjectionParameters": true,
+        "strictInputAccessModifiers": true,
+        "strictTemplates": false,
+    }
+}

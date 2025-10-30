@@ -1,0 +1,88 @@
+<div class="app-core d-flex overflow-hidden w-100vh" *ngIf="glb_sv.sessionInfo.user_id !== ''" #fullscreenContainer>
+    <div style="width: 85px; top: 0;height: 100vh;" *ngIf="toggle > 0">
+        <app-header-right class="app-header-right" [width]="85" [data]="data"></app-header-right>
+    </div>
+    <mat-drawer-container style="width: 100vw">
+        <mat-drawer #drawer mode="side" [opened]="opened && toggle > 1">
+            <app-component-layout-sidebar [items]="list"></app-component-layout-sidebar>
+        </mat-drawer>
+        <mat-drawer-content class="h-100vh">
+            <div class="header bg-light d-flex align-items-sm-center justify-content-between position-sticky px-3 mb-2 w-100"
+                style="height: 57px;">
+                <div class="w-100 px-1 py-1 d-flex justify-item-center align-items-center">
+                    <!-- Icon toggle -->
+                    <div class="mr-3 py-2">
+                        <button (click)="changeToggle(toggle)" mat-icon-button
+                            aria-label="Example icon button with a menu icon">
+                            <mat-icon>menu</mat-icon>
+                        </button>
+                    </div>
+                    <!-- data link -->
+                    <div class="d-inline-block">
+                        <ng-container *ngFor="let r of item.data; let last = last">
+                            <div *ngIf=" !r.company || (r.company.includes(company))"
+                                class=" d-inline-flex py-1 px-2 mr-3 slide-bottom-border item-link"
+                                [routerLink]="[ '/' + r.link ]" routerLinkActive="item-link-active-border">
+                                <div translate> {{ r.title }} </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="w-100 px-1 py-2 d-inline-flex align-items-center justify-content-end">
+                    <!-- <div class="" style="width: 200px;">
+                        <component-search-screen [isOutline]="false" [marginBottom]="-12" [input]="searchScreen"></component-search-screen>
+                    </div> -->
+                    <div class="ml-2" style="scale:0.8">
+                        <component-select-language [isLocal]="true"
+                            (e_type_output)="onSetTranslateApp($event)"></component-select-language>
+                    </div>
+                    <div class="d-inline-flex align-items-center" style=" white-space: nowrap; ">
+                        <h3 class="px-2 mb-0" [matMenuTriggerFor]="profilemenu">{{ info.name }}</h3>
+                        <div avatar [background]="'orange'" [matMenuTriggerFor]="profilemenu" class="avatar-hover"
+                            [width]="26" [color]="'white'" [title]="info.name || ''" style="line-height: 26px;">
+                        </div>
+                        <mat-menu #profilemenu="matMenu" class="profile-menu">
+                            <div class="noti-list">
+                                <div class="menu pl-2 pr-2">
+                                    <div class="item d-flex align-items-center p-2"
+                                        style="border-bottom: 1px solid #ccc;">
+                                        <div avatar [background]="'orange'" class="avatar-hover" [width]="26"
+                                            [src]="info.avatar && info.avatar.length > 4 ? info.avatar : ''"
+                                            [color]="'white'" [title]="info.name || ''" style="line-height: 26px"></div>
+                                        <span style="font-weight: 500;" class="ml-2  text-success">{{info.name ||
+                                            ''}}</span>
+                                    </div>
+                                    <div class="item d-flex align-items-center p-2">
+                                        <span>{{'account' | translate}}:</span>
+                                        <span class="">{{info.user_nm|| ''}}</span>
+                                    </div>
+                                    <div class="item d-flex align-items-center p-2">
+                                        <span>{{'Email' | translate}}:</span>
+                                        <span class="ml-2">{{ info.email || ''}}</span>
+                                    </div>
+                                    <div class="item d-flex align-items-center p-2"
+                                        style="border-bottom: 1px solid #ccc;">
+                                        <span>{{'phone' | translate}}:</span>
+                                        <span class="ml-2">{{ info.phone || ''}}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between p-2" style="gap: 10px;">
+                                        <component-button color="success" type="" (e_click)="onChangePassword()"
+                                            icon="key" label="changePassword"></component-button>
+                                        <component-button color="error" class="bg-danger text-white"
+                                            style="font-weight: 500; border-radius: 5px;" type="" icon="logout"
+                                            label="logout"
+                                            (e_click)="globals.localStorageUSER.logout.submit()"></component-button>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-menu>
+                    </div>
+                </div>
+            </div>
+            <main class="px-3">
+                <router-outlet></router-outlet>
+                <app-component-layout-footer [isLogin]="true"></app-component-layout-footer>
+            </main>
+        </mat-drawer-content>
+    </mat-drawer-container>
+</div>

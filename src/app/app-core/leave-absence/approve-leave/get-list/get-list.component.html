@@ -1,0 +1,63 @@
+<mat-card>
+  <div class="d-flex align-items-center w-100" style="gap: 10px; height: 55px">
+    <app-header-mat [title]="'listHrmAbsentMe'"></app-header-mat>
+    <div class="d-flex align-items-center ml-auto" style="gap: 10px">
+      <div class="d-inline-flex mr-2 mt-3">
+        <mat-form-field style="width: 200px; height: 56px" [matTooltip]="">
+          <mat-label translate>{{ "search" | translate }}</mat-label>
+          <input
+            d-debounce-time-key-search-input
+            matInput
+            autocomplete="off"
+            matInput
+            [value]="table.valueSearch"
+            (keyup)="onSearch($event)"
+          />
+        </mat-form-field>
+      </div>
+      <component-select-view-mode
+        style="width: 150px; height: 40px; margin-right: 8px"
+        [dataList]="dataList"
+        label="{{ 'status' | translate }}"
+        (e_output)="changeViewStatus($event)"
+      ></component-select-view-mode>
+    </div>
+  </div>
+  <div *ngIf="!loading; else Loading">
+    <component-table
+      [titleList]="''"
+      [labelSearch]="'searchNameCode'"
+      (changeData)="getList($event)"
+      [lastId]="table.lastId"
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [filterDate]="false"
+      [isFilter]="false"
+      [sendParams]="table.params"
+      [hearder]="false"
+      [header]="false"
+    >
+      <ng-template #templateCustomizeColumn let-col="col" let-item="item">
+        <div [(ngSwitch)]="col['field']">
+          <div
+            *ngSwitchCase="'action'"
+            class="d-flex justify-content-center"
+            style="gap: 8px"
+          >
+            <!-- <component-button (e_click)="onProcess(item)" [action]="'edit'"
+                            [type]="'icon'"></component-button>
+                        <component-button (e_click)="onOpenPopupConfirmDelete(item)" [action]="'delete'"
+                            [type]="'icon'"></component-button> -->
+          </div>
+        </div>
+      </ng-template>
+    </component-table>
+  </div>
+</mat-card>
+
+<!-- <component-button (e_click)="onProcess({})" [action]="'add'" [type]="'mat-fab'"></component-button> -->
+
+<ng-template #Loading>
+  <component-loading-basic></component-loading-basic>
+</ng-template>

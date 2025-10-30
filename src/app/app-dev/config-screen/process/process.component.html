@@ -1,0 +1,58 @@
+<div *ngIf="!loading; else Loading">
+    <form [formGroup]="fm" *ngIf="fm">
+        <mat-card-content>
+            <h2>
+                {{ id > 0 ? ("Update" | translate) : ("Add new" | translate) }} {{ "screen" | translate }}
+            </h2>
+            <div class="row px-2">
+                <div class="col-md-3 px-2">
+                    <component-input [isTranslate]="true" [type]="'select'" [dataList]="module" [input]="fm.controls.module_key" [label]="'Module Key'"></component-input>
+                </div>
+                <div class="col-md-9 px-2">
+                    <component-input [input]="fm.controls.module_name" [label]="'Module Name'"></component-input>
+                </div>
+                <div class="col-md-3 px-2">
+                    <component-input [input]="fm.controls.screen_key" [label]="'Screen Key'"></component-input>
+                </div>
+                <div class="col-md-9 px-2">
+                    <component-input [input]="fm.controls.screen_name" [label]="'Screen Name'"></component-input>
+                </div>
+                <!-- <div class="col-md-3 px-2">
+                    <component-input [disabled]="true" [value]="fm.controls.link.value" [label]="'Link'"></component-input>
+                </div> -->
+                <div class="col-md-8 px-2">
+                    <component-input [input]="fm.controls.linkScreen" [label]="'Link Screen'"></component-input>
+                </div>
+                <div class="col-md-4 px-2">
+                    <component-input [input]="fm.controls.is_only_admin" type="checkbox" [label]="'Is only Admin'"></component-input>
+                </div>
+                <!-- action -->
+                <div class="col-md-2 px-2">
+                    <component-input [input]="fm.controls.view" [label]="'view'" [type]="'checkbox'" [checked]="fm.controls.view.value"></component-input>
+                </div>
+                <div class="col-md-2 px-2">
+                    <component-input [input]="fm.controls.insert" [label]="'add'" [type]="'checkbox'" [checked]="fm.controls.insert.value"></component-input>
+                </div>
+                <div class="col-md-2 px-2">
+                    <component-input [input]="fm.controls.update" [label]="'update'" [type]="'checkbox'" [checked]="fm.controls.update.value"></component-input>
+                </div>
+                <div class="col-md-2 px-2">
+                    <component-input [input]="fm.controls.delete" [label]="'delete'" [type]="'checkbox'" [checked]="fm.controls.delete.value"></component-input>
+                </div>
+                <div class="col-md-2 px-2">
+                    <component-input [input]="fm.controls.import" [label]="'import'" [type]="'checkbox'" [checked]="fm.controls.import.value"></component-input>
+                </div>
+                <div class="col-md-2 px-2">
+                    <component-input [input]="fm.controls.export" [label]="'export'" [type]="'checkbox'" [checked]="fm.controls.export.value"></component-input>
+                </div>
+                <div class="px-2 col-12 d-flex justify-content-end align-items-center pt-3" style="gap: 8px">
+                    <component-button (e_click)="dialogRef.close()" [label]="'close'" [icon]="''" [color]="''"></component-button>
+                    <component-button color="success" [loading]="processFlag" [disabled]="fm.invalid" (click)="process()" type="" action="save"></component-button>
+                </div>
+            </div>
+        </mat-card-content>
+    </form>
+</div>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

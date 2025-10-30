@@ -1,0 +1,44 @@
+<form [formGroup]="fm" *ngIf="fm && !loading ; else Loading">
+    <div mat-dialog-title>
+        <span translate>{{ data.id ? 'update' : 'add' }}</span>
+        <h2 translate>project</h2>
+    </div>
+    <div mat-dialog-content>
+        <div class="row px-2 mt-3">
+            <div class="col-md-3 px-2">
+                <component-input translate [label]="'code'" [input]="fm.controls.code"></component-input>
+
+            </div>
+            <div class="col-md-9 px-2">
+                <component-input translate [label]="'name'" [input]="fm.controls.name"></component-input>
+            </div>
+            <div class="col-md-12 px-2">
+                <app-search [type]="'customer'" [label]="'customer'" [input]="fm.controls.customer_id" [code]="detail.customer_code" [name]="detail.customer_name" (e_output)="onChangeCustomer($event)"></app-search>
+            </div>
+            <div class="col-md-12 px-2">
+                <app-search  [type]="'staff'" [label]="'PM'" [input]="fm.controls.leader_id" [code]="detail.leader_code" [name]="detail.leader_name" (e_output)="onChangeLeader($event)"></app-search>
+            </div>
+            <div class="col-md-12 px-2">
+                <app-search [isGetFirst]="true" [type]="'stage'" [label]="'stage'" [input]="fm.controls.stage_id" [code]="detail.stage_code" [name]="detail.stage_name" (e_output)="onChangeStage($event)"></app-search>
+            </div>
+            
+            <div class="col-md-12 px-2">
+                <component-input translate [label]="'note'" [input]="fm.controls.note" [type]="'textarea'"></component-input>
+
+            </div>
+        </div>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end mb-2">
+            <div class="mx-2">
+                <component-button (click)="dialogRef.close(false)" [action]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'save'" [icon]="'save'"
+                [color]="'green'" (click)="onProcess()"></component-button>
+        </div>
+    </div>
+</form>
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

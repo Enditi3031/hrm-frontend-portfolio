@@ -1,0 +1,145 @@
+<div >
+    <div *ngIf="data" class="row px-2 check-box-price-quotation" style="font-size: 10px; position: absolute; top: 0;right: 0;background-color: #fff; border-radius: 10px; bottom: 0; overflow: scroll;">
+        <div class="col-md-12 px-2">
+            <div class="text-success">{{'costPrice' | translate}}</div>
+            <div class="d-flex mb-2" style="gap: 10px;flex-wrap: wrap;flex-direction: column;">
+                <div *ngFor="let cost of ((data || {}).key_cost || [])">
+                    <mat-checkbox (click)="clickCheck(cost)" [color]="'primary'" [(ngModel)]="cost.show">{{cost.name | translate}}</mat-checkbox>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 px-2">
+            <div  class="text-success">     {{'price' | translate}} ({{'amountOfSet' | translate}})</div>
+            <div class="d-flex mb-2" style="gap:10px; flex-wrap: wrap;flex-direction: column;">
+                <div *ngFor="let cost of ((data || {}).key_cost_amount_of_set || [])">
+                    <mat-checkbox [color]="'primary'" [(ngModel)]="cost.show">{{cost.name | translate}}</mat-checkbox>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+    
+    <div  >
+        <div #template_element class="border-printed-form" style="border-radius: 5px;">
+            <ng-container *ngIf="data">
+                <!-- <div style="text-align: center;">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr>
+                                <td contenteditable="true">&nbsp;</td>
+                                <td contenteditable="true"><span style="font-size:24px;"><strong>御 見 積 書</strong></span>
+                                </td>
+                                <td contenteditable="true" style="text-align: right;">
+                                    <p><strong><span style="font-size:14px;">{{data.year}} 年&nbsp;
+                                                &nbsp;{{data.month}}&nbsp;月&nbsp; &nbsp;{{data.day}} 日&nbsp; &nbsp; &nbsp;
+                                                &nbsp; &nbsp; &nbsp; No: {{data.quotation_code}}</span></strong></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td contenteditable="true" style="text-align: left;"><strong><span
+                                            style="font-size:14px;"><span
+                                                style="font-family:Times New Roman,Times,serif;"><u>{{data.customer_name}}</u>&nbsp;
+                                                御中</span></span></strong><br />
+                                    <span style="font-size:14px;">下記のとおりお見積り申し上げます。<br />
+                                        <span style="font-family:Times New Roman,Times,serif;">受渡場所：貴社指定場所<br />
+                                            取引方法：従来通り</span><br />
+                                        有効期限：１ヶ月<br />
+                                        件名: <strong>{{data.personal}}</strong></span>
+                                </td>
+                                <td colspan="2" contenteditable="true" rowspan="1">
+                                    <p style="text-align: right;"><br />
+                                        <span style="font-size:18px;"><strong><span
+                                                    style="font-family:Times New Roman,Times,serif;">SKMVIETNAM Co.,&nbsp;
+                                                    LTD.</span></strong></span><br />
+                                        &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<strong>&nbsp; &nbsp;<span
+                                                style="font-size: 14px;">Lot I-3, Road N1, Nam Tan Uyen Industrial Park,
+                                                Khanh</span><br />
+                                            &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span
+                                                style="font-size: 14px;">&nbsp;Binh Ward, Tan Uyen city,&nbsp;Binh Duong
+                                                Province, Viet Nam</span><br />
+                                            <span style="font-family:Times New Roman,Times,serif;"><span
+                                                    style="font-size:14px;">Tel : (0650) 363 - 9173&nbsp;&nbsp; Fax : (0650)
+                                                    363 - 9175&nbsp;</span></span><br />
+                                            &nbsp; &nbsp; &nbsp; &nbsp;</strong>
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> -->
+    
+                <!-- <hr style="border:1px solid; " />
+                <div><span style="font-size:14px;">合計金額： {{data.total_ex}} ({{data.currencyCode}})</span></div>
+    
+     -->
+    
+    
+                <table cellpadding="1" cellspacing="0" style="width: 100%; font-size: 10px;text-align: center; border-top: 1px solid #000; ">
+    
+                    <thead>
+                        <tr>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 ; border-left:1px solid #000"  colspan="1" rowspan="2">No</th>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 "  colspan="1" rowspan="2"><span style="white-space: nowrap;">Part Number</span></th>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 "  colspan="1" rowspan="2">Qty</th>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 "  *ngIf="data.key_cost.length"
+                                [hidden]="!lengthPrice(data.key_cost)" [attr.colspan]="lengthPrice(data.key_cost)"
+                                rowspan="1">&nbsp;</th>
+    
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 "  colspan="1" rowspan="2"><span style="white-space: nowrap;">Unit Price</span><br />
+                                ({{data.currencyCode}})</th>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 " 
+                                *ngFor="let n of data.key_cost_amount_of_set" colspan="1" rowspan="2" [hidden]="!n.show">
+                                <span style="white-space: nowrap;">{{n.name}}</span><br />
+                                ({{data.currencyCode}})</th>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 "  colspan="1" rowspan="2">Note</th>
+                        </tr>
+                        <tr>
+                            <th contenteditable="true" style="border-bottom: 1px solid #000;border-right: 1px solid #000 " *ngFor="let n of data.key_cost" [hidden]="!n.show"
+                                >{{n.name | translate}}</th>
+    
+                        </tr>
+                    </thead>
+    
+                    <tbody>
+                        <tr *ngFor="let item of data.list_detail; let index = index">
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000; border-left:1px solid #000 " >{{index+1}}</td>
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >{{item.draw_code}}</td>
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >{{item.amount}}</td>
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000 " *ngFor="let n of data.key_cost" 
+                                [hidden]="!n.show">{{findCost(n.name, item.process_cost) | translate}}</td>
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >{{item.price}}</td>
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000 " *ngFor="let n of data.key_cost_amount_of_set"
+                                 [hidden]="!n.show">{{findCost(n.name, item.process_cost) | translate}}</td>
+                            <td style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >{{item.note}}</td>
+                        </tr>
+                        <!-- <tr>
+                            <td contenteditable="true"  rowspan="3" [attr.colspan]="3+lengthPrice(data.key_cost)" style="border-right: 1px solid #000;"></td>
+                            <td contenteditable="true"  style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >Total</td>
+                            <td contenteditable="true"  style="border-bottom: 1px solid #000;border-right: 1px solid #000 "   *ngFor="let n of data.key_cost_amount_of_set"></td>
+                            <td contenteditable="true"  rowspan="3"  ></td>
+                        </tr>
+                        <tr>
+                            <td contenteditable="true"  style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >Discount (apply for those set after FAI unit)</td>
+                            <td contenteditable="true"  style="border-bottom: 1px solid #000;border-right: 1px solid #000 "   *ngFor="let n of data.key_cost_amount_of_set"></td>
+                        </tr>
+                        <tr>
+                            <td contenteditable="true"  style="border-bottom: 1px solid #000;border-right: 1px solid #000 " >Grand total:</td>
+                            <td contenteditable="true"  style="border-bottom: 1px solid #000;border-right: 1px solid #000 "   *ngFor="let n of data.key_cost_amount_of_set"></td>
+                        </tr> -->
+                    </tbody>
+                </table>
+    
+                <p><span style="font-size:14px;"><span contenteditable="true">*備考: {{data.note}}</span></span></p>
+            </ng-container>
+    
+    
+    
+        </div>
+ 
+    
+    </div>
+
+
+</div>

@@ -1,0 +1,62 @@
+<div class="container">
+    <mat-card>
+        <form [formGroup]="fm" *ngIf="fm && !loading ; else Loading">
+            <mat-card-header class="mb-2 mx-1 justify-content-between">
+                <mat-card-title translate>{{ id > 0 ? "templateUpdate" : "templateAdd" }} </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="row px-2">
+                    <div class="px-2 col-md-3">
+                        <component-input  [label]="'group'"
+                            [input]="fm.controls.group"></component-input>
+                    </div>
+                    <div class="px-2 col-md-3">
+                        <component-input [type]="'templateCode'" [label]="'templateCode'"
+                            [input]="fm.controls.code"></component-input>
+                    </div>
+                    <div class="px-2 col-md-3">
+                        <component-input translate [label]="'templateName'"
+                            [input]="fm.controls.name"></component-input>
+                    </div>
+                    <div class="px-2 col-md-3">
+                        <component-select-language [input]="lang"></component-select-language>
+                    </div>
+                    <div class="col-md-12 px-2">
+                        <component-input [label]="'description'" [input]="fm.controls.note"></component-input>
+                    </div>
+                    <div class="col-mf-12 px-2">
+                        <small>
+                            text(key)": Dùng cho key Text <br>
+                            quantity(key)": Dùng cho key number, hoặc  "quantity(key,-)": Nếu giá trị rỗng sẽ hiển thị "-"<br>
+                            money(key)": Dùng cho key tiền tệ, hoặc  "money(key,-)": Nếu giá trị rỗng sẽ hiển thị "-"<br>
+                            date(key)": Dùng cho key ngày tháng năm | day(key), month(key), year(key)<br>
+                            file(key)": Dùng cho key hiển thị tên file - data la một Object File<br>
+                            qr(key)": Dùng render QR<br>
+                        </small>
+
+                    </div>
+                </div>
+                <ckeditor *ngIf="lang.value==Lang.vi" formControlName="detail_vi" [config]="ck_editor" skin="moono-lisa" language="en"
+                    [fullPage]="true"></ckeditor>
+
+                <ckeditor *ngIf="lang.value==Lang.en"  formControlName="detail_en" [config]="ck_editor" skin="moono-lisa" language="en"
+                    [fullPage]="true"></ckeditor>
+
+                <ckeditor *ngIf="lang.value==Lang.jp"  formControlName="detail_jp" [config]="ck_editor" skin="moono-lisa" language="en"
+                    [fullPage]="true"></ckeditor>
+            </mat-card-content>
+            <mat-card-actions>
+                <div class="row px-2">
+                    <div class="px-2 d-flex justify-content-end col-md-12" style="gap: 10px">
+                        <component-button [routerLink]="'../'" [label]="'back'"></component-button>
+                        <component-button [loading]="loadingBtn" (e_click)="onProcess()" [label]="'save'"
+                            [color]="'green'"></component-button>
+                    </div>
+                </div>
+            </mat-card-actions>
+        </form>
+    </mat-card>
+</div>
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

@@ -1,0 +1,167 @@
+<form [formGroup]="fm" *ngIf="fm && !loading; else Loading">
+  <div mat-dialog-title>
+    <span translate>{{ data.item.id ? "updateTask" : "addTask" }} </span>
+    <span>{{
+      data.task_master_code ? "con " + data.task_master_code : ""
+    }}</span>
+  </div>
+  <div mat-dialog-content>
+    <div class="row px-2 mt-3">
+      <div
+        class="px-2"
+        [ngClass]="{ 'col-md-12': data.item?.id, 'col-md-9': !data.item?.id }"
+      >
+        <div class="row px-2">
+          <div class="col-md-3 mb-1 px-2">
+            <app-search
+              [label]="'project'"
+              [type]="'project'"
+              [code]="detail.project_code"
+              [name]="detail.project_name"
+              [input]="fm.controls.project_id"
+              [isGetFirst]="!data.item.id && true"
+              (e_output)="changeProject($event)"
+            ></app-search>
+          </div>
+          <div class="col-md-3 mb-1 px-2" *ngIf="data.item?.id">
+            <component-input
+              [label]="'code'"
+              [input]="fm.controls.code"
+              [disabled]="true"
+            ></component-input>
+          </div>
+          <div
+            class="mb-1 px-2"
+            [ngClass]="{
+              'col-md-9': !data.item?.id,
+              'col-md-6': data.item?.id
+            }"
+          >
+            <component-input
+              [label]="'title'"
+              [input]="fm.controls.name"
+              [disabled]="data.item?.id && data.isDisable"
+            ></component-input>
+          </div>
+
+          <div class="col-md-4 mb-1 px-2">
+            <component-select-taskgroup
+              [isAddNull]="false"
+              [input]="fm.controls.tb_type_task_id"
+            ></component-select-taskgroup>
+          </div>
+
+          <div class="col-md-4 mb-1 px-2">
+            <app-search
+              [label]="'process'"
+              [type]="'config-processor'"
+              [code]="detail.tb_config_processor_code"
+              [name]="detail.tb_config_processor_name"
+              [input]="fm.controls.tb_config_process_procedure_id"
+              (e_output)="changeProcessor($event)"
+              [isGetFirst]="!data.item.id && true"
+            ></app-search>
+          </div>
+          <div class="col-md-4 mb-1 px-2">
+            <component-input-file
+              [input]="file"
+              [label]="'attachmentName'"
+            ></component-input-file>
+          </div>
+          <div class="col-md-4 mb-1 px-2">
+            <app-search
+              [label]="'staff'"
+              [type]="'staff'"
+              [code]="detail.admin_account_staff_code"
+              [name]="detail.admin_account_staff_name"
+              [input]="fm.controls.hrm_staff_id"
+              (e_output)="changeStaff($event)"
+              [isGetFirst]="!data.item.id && true"
+            ></app-search>
+          </div>
+
+          <div class="col-md-4 mb-1 px-2">
+            <component-input
+              [label]="'start_date'"
+              type="date"
+              [input]="fm.controls.start_date"
+            ></component-input>
+          </div>
+          <div class="col-md-4 mb-1 px-2">
+            <component-input
+              [label]="'expected_date'"
+              type="date"
+              [input]="fm.controls.expected_date"
+            ></component-input>
+          </div>
+          <div class="col-md-12 mb-1 px-2">
+            <component-input
+              [label]="'solution'"
+              type="textarea"
+              [input]="fm.controls.solution"
+            ></component-input>
+          </div>
+          <div class="col-md-12 mb-1 px-2">
+            <ckeditor
+              formControlName="note"
+              language="vn"
+              [fullPage]="true"
+              [(config)]="ck_editor"
+            >
+            </ckeditor>
+          </div>
+        </div>
+      </div>
+      <div
+        class="col-md-3 px-2"
+        style="border-left: 1px solid #d2d2d2"
+        *ngIf="!data.item?.id"
+      >
+        <h3 class="text-primary">Task tương đồng</h3>
+        <div class="flex-grow-1 overflow-auto" style="max-height: 100%">
+          <div
+            *ngFor="let item of list_task_similar"
+            class="mb-2 p-3 border rounded shadow-sm bg-light text-dark"
+            style="min-height: 60px; cursor: pointer"
+            (click)="viewTask(item)"
+          >
+            <small class="mb-2" style="white-space: pre-line">
+              {{ item.name }}
+            </small>
+            <div
+              class="text-muted small d-flex justify-content-between flex-wrap"
+            >
+              <span>{{ item.code }}</span>
+              <span>
+                {{ item.create_time | date : "HH:mm dd/MM/yyyy" }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions>
+    <div class="d-flex justify-content-end mb-2 w-100">
+      <div class="mx-2">
+        <component-button
+          (click)="dialogRef.close(false)"
+          [action]="'close'"
+        ></component-button>
+      </div>
+      <component-button
+        [disabled]="!fm.valid"
+        [loading]="loadingBtn"
+        [label]="'save'"
+        [icon]="'save'"
+        [color]="'green'"
+        (click)="onProcess()"
+      ></component-button>
+    </div>
+  </div>
+</form>
+
+<ng-template #Loading>
+  <component-loading-basic></component-loading-basic>
+</ng-template>

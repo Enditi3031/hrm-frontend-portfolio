@@ -1,0 +1,73 @@
+<mat-card>
+  <div *ngIf="table; else Loading">
+    <component-table
+      [titleList]="'profileCertificate'"
+      [labelSearch]="'searchNameStaff'"
+      [cols]="table.cols"
+      [data]="table.data"
+      [total]="table.total"
+      [lastId]="table.lastId"
+      [sendParams]="sendParams"
+      (changeData)="getList($event)"
+      [loading]="isLoading"
+      [filterDate]="false"
+      [class]="'border-column'"
+      [isChangeFilterDefault]="false"
+      [showfilter]="false"
+    >
+      <ng-template
+        #templateCustomizeColumn
+        let-col="col"
+        let-item="item"
+        let-index="index"
+      >
+        <div [ngSwitch]="col['field']">
+          <div
+            *ngSwitchCase="'action'"
+            class="d-flex justify-content-center"
+            style="gap: 8px"
+          >
+            <component-button
+              (click)="onProcess(item)"
+              [action]="'edit'"
+              [type]="'icon'"
+            ></component-button>
+            <component-button
+              (e_click)="onOpenPopupConfirmDelete(item)"
+              [action]="'delete'"
+              [type]="'icon'"
+            ></component-button>
+          </div>
+        </div>
+      </ng-template>
+    </component-table>
+  </div>
+</mat-card>
+
+<ng-template #Loading>
+  <mat-card>
+    <component-loading-basic></component-loading-basic>
+  </mat-card>
+</ng-template>
+
+<ng-template #CustomFilter>
+  <component-input
+    style="margin-bottom: -1.5rem"
+    [disabled]="isLoading"
+    [input]="dateFilter"
+    [type]="'date'"
+  ></component-input>
+  <component-button
+    (e_click)="getList({})"
+    [type]="'icon'"
+    [icon]="'refresh'"
+    style="margin-top: 1.2rem; margin-left: 0.5rem"
+    [color]="'green'"
+  >
+  </component-button>
+</ng-template>
+<component-button
+  (e_click)="onProcess({})"
+  [action]="'add'"
+  [type]="'mat-fab'"
+></component-button>

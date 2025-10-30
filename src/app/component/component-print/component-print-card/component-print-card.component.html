@@ -1,0 +1,29 @@
+<mat-card class="mb-3 container" >
+    <div class="mb-3 d-flex justify-content-between">
+        <div>
+            <app-header-mat [title]="title"></app-header-mat>
+        </div>
+        <div class="">
+            <div class="d-flex screen-print-none px-2" style="gap:20px">
+                <component-select-template-print [style.minWidth]="'400px'" [code]="codePrint" [validator]="{required:true}" [language]="language"
+                (e_output)="changeTemplatePrint($event)"></component-select-template-print>
+                    <component-select-language [input]="lang" (e_output)="changeLang($event)"></component-select-language>
+                </div>
+        </div>
+    </div>
+    <mat-card-content>
+        <div class="bg-white border-printed-form pt-5 pb-5">
+            <!-- <app-form-inner [event_send_mail$]="$event_send_mail.asObservable()" [event_print$]="$event_print.asObservable()" (e_template_inner)="e_template_inner.emit($event)" (e_template)="template=$event" [keys]="keys"  [inner]="form" [data]="dataPrint"></app-form-inner> -->
+            <div style="padding: 20px;">
+                <div #template_element></div>
+            </div>
+        </div>
+    </mat-card-content>
+    <mat-card-actions>
+        <div class="d-flex justify-content-end mt-3 w-100" style="margin:0; gap: 8px;">
+            <ng-container *ngTemplateOutlet="template_btn"></ng-container>
+        
+            <component-button *ngIf="print" icon="print" [label]="'print'" (click)="detectPrint()"  color="success"></component-button>
+        </div>
+    </mat-card-actions>
+</mat-card>

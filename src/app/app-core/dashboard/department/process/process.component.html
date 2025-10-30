@@ -1,0 +1,54 @@
+<form [formGroup]="formGroup" *ngIf="formGroup">
+  <div mat-dialog-title style="margin-bottom: 15px">
+    <h2 translate>
+      {{
+        data.id !== undefined && data.id !== null
+          ? "updateDepartment"
+          : "addDepartment"
+      }}
+    </h2>
+  </div>
+
+  <div mat-dialog-content class="mt-3">
+    <component-input
+      [autofocus]="true"
+      [input]="formGroup.controls['name']"
+      [label]="'nameDepartment' | translate"
+    >
+    </component-input>
+
+    <component-input
+      [input]="formGroup.controls['code']"
+      [label]="'codeDepartment' | translate"
+    >
+    </component-input>
+
+    <component-select-department
+      [input]="formGroup.controls['parent_id']"
+      [label]="'parent_name' | translate"
+      [type]="'number'"
+    >
+    </component-select-department>
+
+    
+  </div>
+
+  <div mat-dialog-actions style="display: flex; flex-direction: row-reverse">
+    <div class="d-flex justify-content-end mb-2">
+      <div class="mx-2">
+        <component-button (e_click)="dialogRef.close(false)" [label]="'close'">
+        </component-button>
+      </div>
+
+      <component-button
+        [disabled]="!formGroup.valid"
+        [loading]="loadingBtn"
+        [label]="'save'"
+        [icon]="''"
+        [color]="'green'"
+        (click)="onSubmit()"
+      >
+      </component-button>
+    </div>
+  </div>
+</form>

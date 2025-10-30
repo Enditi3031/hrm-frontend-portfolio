@@ -1,0 +1,52 @@
+<div class="row px-2">
+    <div class="col-md-3 px-2">
+        <div class="">
+            <app-get-list-permission-groups (filter)="receiveGroupId($event)"></app-get-list-permission-groups>
+        </div>
+    </div>
+    <div class="col-md-9 px-2">
+        <mat-card class="mb-3">
+            <div>
+                <component-table *ngIf="hrm_department_id > 0" [filterDate]="false" [titleList]="'listhrm_department'" [footer]="true" [lastId]="table.lastId" [cols]="table.cols" [data]="table.data" [total]="table.total" [keys]="keys" [header]="true" [isFilter]="false"
+                    [search]="false" (changeData)="getList($event)">
+                    <ng-template #templateCustomizeColumn let-col="col" let-item="item" let-index="index">
+                        <div [(ngSwitch)]="col['field']">
+                            
+                            <div *ngSwitchCase="'action'" class="d-flex justify-content-center align-items-center" style="gap: 8px">
+                                <!-- <mat-checkbox [color]="'warn'" [disabled]="loading" [indeterminate]="isCheckAll(item) == '2'" [checked]="isCheckAll(item) == '1'" (change)="clickCheckAll(item)">
+                                </mat-checkbox> -->
+<mat-checkbox
+  [checked]="checkedDepartmentIds.includes(item.id)"
+  [disabled]="loading"
+  (change)="clickCheckAll(item)">
+</mat-checkbox>
+
+
+                            </div>
+                        </div>
+                    </ng-template>
+                </component-table>
+
+                <component-emty-data *ngIf="hrm_department_id == 0" content="warningChooselistConfig_screen"></component-emty-data>
+            </div>
+        </mat-card>
+    </div>
+
+    <!-- <div class="col-md-9 px-2 ">
+
+        <mat-card-content>
+            <div class="" style="margin: 2px;">
+                <div class="row px-2" *ngIf="account['permission_level'] != '1'">
+                    <div class="col-4 px-1 mb-2" *ngFor="let item of dataListGroupPermission">
+                        <component-permission-module [accountID]="account['id'] || 0" (click_checkbox)="configPermissionAccount($event)" [data]="item"></component-permission-module>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center align-items-center mt-5" *ngIf="account['permission_level'] == '1'">
+                    <div translate class="p-5 text-center font-weight-bold alert-success" style="border-radius: 5px;">accountIsAdmin</div>
+                </div>
+            </div>
+        </mat-card-content>
+
+    </div> -->
+
+</div>

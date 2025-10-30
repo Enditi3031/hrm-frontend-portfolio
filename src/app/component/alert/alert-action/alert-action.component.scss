@@ -1,0 +1,122 @@
+.alert {
+    width: 300px;
+    min-width: 280px;
+    min-height: 100px;
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) !important;
+    animation-name: animation_tran;
+    animation-duration: 0.3s;
+    position: relative;
+    &.warn {
+        border-color: #ffe58f;
+        background-color: #fffbe6;
+
+        & > .title {
+            border-color: #957200;
+
+            & > span {
+                color: #957200;
+                font-size: 10px;
+            }
+
+            svg {
+                path {
+                    fill: #957200;
+                }
+            }
+        }
+
+        &>.content{
+                &>span{
+                    color: #957200;
+                }
+        }
+    }
+
+    &.error {
+        // border-color: #ffccc7;
+        // background-color: #fff2f0;
+
+        // & > .title {
+        //     border-color: #721c24;
+
+        //     & > span {
+        //         color: #721c24;
+        //     }
+
+        //     svg {
+        //         path {
+        //             fill: #721c24;
+        //         }
+        //     }
+        // }
+        border-color: #ffe58f;
+        background-color: #fffbe6;
+
+        & > .title {
+            border-color: #957200;
+
+            & > span {
+                color: #957200;
+                font-size: 10px;
+            }
+
+            svg {
+                path {
+                    fill: #957200;
+                }
+            }
+        }
+
+        &>.content{
+                &>span{
+                    color: #957200;
+                }
+        }
+    }
+
+    &.success {
+        border-color: #b7eb8f;
+        background-color: #d4edda;
+
+        & > .title {
+            border-color: #28a745;
+            & > span {
+                color: #28a745;
+            }
+
+            svg {
+                path {
+                    fill: #28a745;
+                }
+            }
+        }
+    }
+
+    & > .title {
+        font-size: 16px;
+        text-transform: uppercase;
+        border-bottom: 2px solid #ffffff;
+    }
+
+    & > p {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@keyframes animation_tran {
+    from {
+        margin-right: -30px;
+    }
+    to {
+        margin-right: 0px;
+    }
+}

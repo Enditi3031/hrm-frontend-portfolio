@@ -1,0 +1,5 @@
+<mat-chip-list class="custom-chips-inline mr-2 mb-3">
+    <mat-chip (click)="onChangeModule(item)" [class]="keyModule == item.key ? 'bg-success text-white' :'bg-light text-dark'" style="border: 0.3px solid #ddd;" selected *ngFor="let item of module">
+        <mat-icon style="width: 16px; height: 16px; font-size: 16px; margin-right: 6px;" [class]="keyModule == item.key ? 'text-white' : 'text-secondary'">{{item.icon}}</mat-icon> {{item.title | translate}}
+    </mat-chip>
+</mat-chip-list>

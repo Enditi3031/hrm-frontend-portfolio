@@ -1,0 +1,55 @@
+import { IO } from "~/utils/sendRequest";
+
+export { IO };
+
+export const servicePersonnel = {
+  getList: {
+    biz: "personnel",
+    object: "personnel",
+    functNm: "get_list",
+  },
+};
+
+export enum KeyPersonnel {
+  id = "o_1",
+  partner_id = "o_2",
+  dept_id = "o_3",
+  position_id = "o_4",
+  staff_cd = "o_5",
+  staff_nm = "o_6",
+  start_wk_dt = "o_7",
+  address = "o_8",
+  email = "o_9",
+  phone = "o_10",
+  create_time = "o_11",
+  create_userid = "o_12",
+  face_img_nm = "o_13",
+  card_no = "o_14",
+  dept_nm = "o_15",
+  position_nm = "o_16",
+  user_nm = "o_17",
+  gender_staff = "o_18",
+  workshiftnm = "o_19",
+  salary_tp_level_nm = "o_20",
+  start_tm = "o_21",
+  end_tm = "o_22",
+  total_relax_tm = "o_23",
+  days = "o_24",
+  hours = "o_25",
+  minutes = "o_26",
+  end_wk_dt = "o_27",
+  start_probation_dt = "o_28",
+  end_probation_dt = "o_29",
+  work_shift_id = "o_30",
+  date_of_birth = "o_31",
+  start_relax_tm = "o_32",
+  end_relax_tm = "o_33",
+  social_insurance_num = "o_34",
+  healthcare_insurance_num = "o_35",
+  is_insurance = "o_36",
+  insurance_apply_dt = "o_37",
+  insurance_config_id = "o_38",
+  rate = "o_39",
+  insurance_tp_id = "o_40",
+  insurance_nm = "o_41",
+}

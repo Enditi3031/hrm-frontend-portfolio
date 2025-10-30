@@ -1,0 +1,25 @@
+<form [formGroup]="fm" *ngIf="fm && !loading ; else Loading">
+    <div mat-dialog-title>
+        <h2 translate>sendTest</h2>
+    </div>
+    <div mat-dialog-content>
+        <component-input [type]="'email'" [label]="'email'" [input]="fm.controls.email"></component-input>
+        <component-input [type]="'text'" [label]="'title'" [input]="fm.controls.subject"></component-input>
+        <component-input [type]="'textarea'" [label]="'content'" [input]="fm.controls.content"></component-input>
+    </div>
+    <div mat-dialog-actions>
+        <div class="d-flex justify-content-end mb-2">
+            <div class="mx-2">
+                <component-button (e_click)="dialogRef.close(false)"
+                    [action]="'close'"></component-button>
+            </div>
+            <component-button [disabled]="!fm.valid" [loading]="loadingBtn" [label]="'send'" [icon]="'send'"
+                [color]="'green'" (e_click)="onProcess()"></component-button>
+        </div>
+    </div>
+</form>
+
+
+<ng-template #Loading>
+    <component-loading-basic></component-loading-basic>
+</ng-template>

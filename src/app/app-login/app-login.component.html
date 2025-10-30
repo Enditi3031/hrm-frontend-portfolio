@@ -1,0 +1,16 @@
+<div class="py-3 w-100 h-100" style="background-color: rgba(93,121,173,0.3);">
+  <div style="display: flex;justify-content: end;scale:0.8">
+    <component-select-language [isLocal]="true" (e_type_output)="onSetTranslateApp($event)"></component-select-language>
+  </div>
+  <div class="d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 200px);">
+    <mat-card>
+      <div class="p-3 " style="width: 350px;">
+        <img (error)="errorEventLoadAvatarError($event)" [src]="globals.app.logo" class="bg-white w-100 mb-4" height="50px"
+          style="object-fit: contain; scale:1.2">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-card>
+  </div>
+
+  <app-component-layout-footer></app-component-layout-footer>
+</div>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ĐỀ NGHỊ THANH TOÁN & BÙ TRỪ CÔNG NỢ</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11px;
+            margin: 40px;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        .bold {
+            font-weight: bold;
+        }
+        
+        .underline {
+            text-decoration: underline;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        th,
+        td {
+            border: 1px solid #000;
+            text-align: center;
+            padding: 6px;
+            vertical-align: middle;
+        }
+        
+        .no-border {
+            border: none;
+        }
+        
+        .left {
+            text-align: left;
+        }
+        
+        .signature-table td {
+            height: 60px;
+            text-align: center;
+        }
+        
+        .footer-note {
+            margin-top: 20px;
+        }
+        
+        .money {
+            text-align: right;
+            padding-right: 20px;
+        }
+        
+        .double-line {
+            border-top: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="center bold">
+        <h2 class="bold">NAKANO PRECISION COMPANY LIMITED.</h2>
+        <div style="font-weight: normal; font-size: 12px;">
+            Workshop No.10, Cluster 3, Industrial Group H, Road No.13, Tan Binh Industrial Park, Tay Thanh Ward, Tan Phu Dist., HCMC City, Vietnam<br> (028) 22532352 - (028) 22532381
+        </div>
+        <br>
+        <h2 class="bold">REQUEST OF PAYMENT & DEBIT SUBTRACTION</h2>
+        <h2 class="bold">ĐỀ NGHỊ THANH TOÁN & BÙ TRỪ CÔNG NỢ</h2>
+    </div>
+    <table class="no-border">
+        <tr class="no-border">
+            <td class="no-border" style="width: 20%; padding: 0;"></td>
+            <td class="no-border" style="width: 20%; padding: 0;"></td>
+            <td class="no-border" style="width: 20%; padding: 0;"></td>
+            <td class="no-border" style="width: 30%; padding: 0;">
+                <table class="no-border" style="margin: 0;">
+                    <tr style="padding: 0;">
+                        <td class="no-border" style="padding: 2px; font-weight:600;text-align:  right;">No:</td>
+                        <td class="no-border" style="padding: 2px; font-weight:600;text-align:  left;">text(no)</td>
+                    </tr>
+                    <tr style="padding: 0;">
+                        <td class="no-border" style="padding: 2px; font-weight:600;text-align:  right;">Date:</td>
+                        <td class="no-border" style="padding: 2px; font-weight:600;text-align:  left;">date(date)</td>
+                    </tr>
+                </table>
+            </td>
+            <td class="no-border" style="width: 10%; padding: 0;"></td>
+        </tr>
+    </table>
+
+    <table class="no-border">
+        <tr class="no-border">
+            <td class="no-border left" style="font-size: 12px;width: 10%;"><strong>To:</strong></td>
+            <td class="no-border left" style="font-size: 12px;width: 90%;font-weight:600">text(customerName)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border left" style="font-size: 12px;width: 10%;"><strong>Kính gửi:</strong></td>
+            <td class="no-border left" style="font-size: 12px;width: 90%;font-weight:600">text(customerName)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border left" style="font-size: 12px;width: 10%;"><strong>Address:</strong></td>
+            <td class="no-border left" style="font-size: 12px;width: 90%;font-weight:600">text(address)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border left" style="font-size: 12px;width: 10%;"><strong>Địa chỉ:</strong></td>
+            <td class="no-border left" style="font-size: 12px;width: 90%;font-weight:600">text(address)</td>
+        </tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%; font-size: 10px;">No<br>STT</th>
+                <th style="width: 15%; font-size: 10px;">Invoice Date<br>Ngày hoá đơn/tờ khai</th>
+                <th style="width: 24%; font-size: 10px;">Commercial Invoice/Customs Declaration<br><br>Số hoá đơn thương mại (Xuất khẩu)/<br/>Tờ khai hải quan (Nhập khẩu)</th>
+                <th style="width: 20%; font-size: 10px;">Amount<br>(Commercial Invoice)<br><br>Thành tiền (Tờ khai xuất khẩu)</th>
+                <!-- <th style="width: 20%; font-size: 10px;">Amount<br>(Customs Declaration)<br><br>Thành tiền (Tờ khai nhập khẩu)</th> -->
+                <th style="width: 20%; font-size: 10px;">Note<br>(Ghi chú)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Empty rows for writing -->
+            <tr>
+                <td style="height: 30px;">quantity(index)</td>
+                <td style="height: 30px;">date(invoice_date)</td>
+                <td style="height: 30px;">text(invoice_number)</td>
+                <td style="height: 30px;">quantity(moneyInvoiceExport)</td>
+                <!-- <td style="height: 30px;">quantity(moneyInvoiceImport)</td> -->
+                <td style="height: 30px;">text(note)</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="bold left" style="text-align: center;">Total<br>Tổng cộng</td>
+                <td class="money bold" style="text-align: center;">text(symbol) quantity(totalMoneyInvoiceExport)</td>
+                <!-- <td class="money bold" style="text-align: center;">text(symbol) quantity(totalMoneyInvoiceImport)</td> -->
+                <td rowspan="2"></td>
+            </tr>
+            <!-- <tr>
+                <td colspan="3" class="bold left" style="text-align: center;">DEBIT<br>Công nợ cần bù trừ (A-B)</td>
+                <td colspan="2" class="money bold" style="font-size: 16px;text-align: center;">text(symbol) quantity(debt)</td>
+            </tr> -->
+        </tfoot>
+    </table>
+
+    <table class="no-border" style="width: 100%;">
+        <tr class="no-border">
+            <td class="no-border" style="width: 20%;text-align: left; padding-left: 20px;"><i>Country of origin:</i></td>
+            <td class="no-border" style="width: 20%;text-align: left;"><i>VIET NAM</i></td>
+            <td class="no-border" style="width: 20%;text-align: left;"></td>
+            <td class="no-border" style="width: 20%;text-align: left;"></td>
+            <td class="no-border" style="width: 20%;text-align: left;"></td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border" style="width: 20%;text-align: left;padding-left: 20px;"><i>Nơi xuất xứ hàng hóa:</i></td>
+            <td class="no-border" style="width: 20%;text-align: left;"><i>VIET NAM</i></td>
+            <td class="no-border" style="width: 20%;text-align: right;"></td>
+            <td class="no-border" style="width: 20%;text-align: right;"></td>
+            <td class="no-border" style="width: 20%;text-align: right;"></td>
+        </tr>
+        <tr class="no-border">
+            <td colspan="5" class="no-border" style="width: 20%;text-align: left;padding-left: 20px;">Please kindly transfer to our account until date(date)</td>
+        </tr>
+        <tr class="no-border">
+            <td colspan="5" class="no-border" style="width: 20%;text-align: left;padding-left: 20px;">Đề nghị quý công ty thanh toán bằng chuyển khoản chậm nhất ngày date(date)</td>
+        </tr>
+    </table>
+    <table class="no-border">
+        <tr class="no-border">
+            <td class="no-border" style="width:15%;text-align: left;font-weight: 600;">Beneficiary Name:</td>
+            <td class="no-border" style="width: 85%;text-align: left;">text(beneficiaryName)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border" style="width:15%;text-align: left;font-weight: 600;">Account Number:</td>
+            <td class="no-border" style="width: 85%;text-align: left;">text(accountNumber)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border" style="width:15%;text-align: left;font-weight: 600;">Swift Code:</td>
+            <td class="no-border" style="width: 85%;text-align: left;">text(swiftCode)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border" style="width:15%;text-align: left;font-weight: 600;">Bank Name:</td>
+            <td class="no-border" style="width: 85%;text-align: left;">text(bankName)</td>
+        </tr>
+        <tr class="no-border">
+            <td class="no-border" style="width:15%;text-align: left;font-weight: 600;">Branch Name:</td>
+            <td class="no-border" style="width: 85%;text-align: left;">text(branchName)</td>
+        </tr>
+    </table>
+
+    <table class="signature-table no-border" style="width: 100%; ">
+        <tr class="no-border">
+            <td class="no-border" style="text-align:center ;vertical-align: top; font-weight: 600;">
+                NAKANO SEISAKUSHO COMPANY LIMITED<br><br> Ngày &nbsp;&nbsp;&nbsp;&nbsp;Tháng &nbsp;&nbsp;&nbsp;&nbsp;Năm
+                <br><br> Director/Giám Đốc <br><br><br><br><br><br><br>
+                <div style="border-bottom: 1px solid #000; margin-left: 35%; margin-right: 35%; padding-top:10px ;"></div>
+            </td>
+            <td class="no-border" style="text-align:center ;vertical-align: top; font-weight: 600;">
+                NAKANO PRECISION COMPANY LIMITED
+                <br><br>Ngày &nbsp;&nbsp;&nbsp;&nbsp;Tháng &nbsp;&nbsp;&nbsp;&nbsp;Năm<br><br>Director/Giám Đốc
+                <br><br><br><br><br><br> HỒ ĐĂNG NAM
+                <div style="border-bottom: 1px solid #000; margin-left: 35%; margin-right: 35%; padding-top:10px ;"></div>
+            </td>
+        </tr>
+    </table>
+
+    <br><br>
+    <div class="center bold"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+<div *ngIf="col['field'] != 'action'"  [class]="(col.child_field || [])[this.index_field]?.class || ''+' '+(col.class || '')">
+    {{getValue(data,col['field']) | translate}}
+</div>
+<div class=" d-flex flex-nowrap text-nowrap" style="gap: 8px; position: sticky; right: 0;" *ngIf="col['field'] == 'action'">
+    <div *ngFor="let item of action">
+        <component-button (click)="onEmit(data, item.action, col )" [action]="item.action" [type]="item.type" [icon]="item.icon" [disabled]="item.disabled" [label]="item.label">
+        </component-button>
+    </div>
+</div>

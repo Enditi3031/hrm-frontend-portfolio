@@ -1,0 +1,21 @@
+<div style="min-width: 100px; position: relative; gap: 10px;" class="d-flex">
+
+
+    <div *ngFor="let type of dataList; let index = index">
+        <div  [ngClass]="{'border border-info':object.value==type.value}" style="cursor: pointer;  border-radius: 3px; padding: 2px 8px;"
+        (click)="select(type)"
+        >
+            <ng-container [ngSwitch]="type.value">
+                <ng-container *ngSwitchCase="Lang.vi">
+                    <img  src="../../../assets/img/flag-vietnam.svg" width="32px">
+                </ng-container>
+                <ng-container *ngSwitchCase="Lang.jp">
+                    <img  src="../../../assets/img/flag-japan.svg" width="32px">
+                </ng-container>
+                <ng-container *ngSwitchCase="Lang.en">
+                    <img  src="../../../assets/img/flag-en.svg" width="32px">
+                </ng-container>
+            </ng-container>
+        </div>
+    </div>
+</div>
